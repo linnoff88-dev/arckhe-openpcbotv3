@@ -1,5 +1,5 @@
-// Publicação: histórico do yt-pubx (só o fim do JSONL) e filas de publicação
-// (espanhol, cidades, r7ex). Registros antigos sem todos os campos são aceitos.
+// Publicaçêo: histórico do yt-pubx (só o fim do JSONL) e filas de publicaçêo
+// (espanhol, cidades, r7ex). Registros antigos sem todos os campos sêo aceitos.
 import type { DepsPainel } from '../tipos.js';
 import { coletarFilas } from './filas.js';
 import { corta, inicioDoDia, lerFim, lerJson, linhasJson, paraEpoch } from '../util.js';

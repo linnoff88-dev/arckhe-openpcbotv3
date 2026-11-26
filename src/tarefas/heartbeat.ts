@@ -1,5 +1,5 @@
 // Heartbeat (30 min): recupera leases vencidos, detecta zumbi (job rodando
-// > 2× o timeout), grava o pulso e devolve alertas. Padrão openclaw/Hermes.
+// > 2× o timeout), grava o pulso e devolve alertas. Padrêo openclaw/Hermes.
 import type Database from 'better-sqlite3';
 
 import type { FilaSqlite } from '../fila/store.js';

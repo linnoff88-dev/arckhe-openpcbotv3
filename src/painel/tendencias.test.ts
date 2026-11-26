@@ -44,7 +44,7 @@ function resposta() {
 }
 
 describe('tendências de rede (youtube-bombando)', () => {
-  it('resume o dados.json: vídeos, erros, assuntos, conclusão e o mais quente de cada nicho (sem indisponível)', () => {
+  it('resume o dados.json: vídeos, erros, assuntos, conclusêo e o mais quente de cada nicho (sem indisponível)', () => {
     const { dados, ausentes } = coletarTendencias(deps(pasta()));
     expect(ausentes).toEqual([]);
     expect(dados.videos).toBe(3);
@@ -95,7 +95,7 @@ describe('radar de oportunidades (painel.json do wifi)', () => {
     expect(itens[0].texto).toContain('1) kit-a');
     expect(itens[1].texto).toContain('guia — 404');
   });
-  it('arquivo de ontem depois das 09:45 = não rodou (erro); antes = aguardando 08:15', async () => {
+  it('arquivo de ontem depois das 09:45 = nêo rodou (erro); antes = aguardando 08:15', async () => {
     const { normalizarOportunidades } = await import('./fontes/tendencias.js');
     expect(normalizarOportunidades({ data: '2026-11-13', estado: 'aprovado' }, AGORA).estado).toBe('nao rodou');
     expect(normalizarOportunidades(null, AGORA - 4 * 3600).estado).toBe('aguardando 08:15');

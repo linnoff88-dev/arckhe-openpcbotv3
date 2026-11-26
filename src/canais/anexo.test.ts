@@ -16,7 +16,7 @@ describe('extrairAnexo', () => {
   it('documento mantém o nome, sem caracteres perigosos', () => {
     expect(extrairAnexo({ message_id: 1, document: { file_id: 'd', file_name: '../meu vídeo.mov' } })?.nome).toBe('.._meu_vídeo.mov');
   });
-  it('GIF vem como gif, não documento', () => {
+  it('GIF vem como gif, nêo documento', () => {
     expect(extrairAnexo({ message_id: 1, animation: { file_id: 'a' }, document: { file_id: 'd' } })?.tipo).toBe('gif');
   });
   it('só texto → null', () => {
@@ -37,7 +37,7 @@ describe('baixarAnexo', () => {
     expect(readFileSync(r.caminho as string, 'utf8')).toBe('abc');
     expect(url).toBe('https://api.telegram.org/file/botTK/videos/x.mp4');
   });
-  it('acima de 20 MB não chama o Telegram e diz o motivo', async () => {
+  it('acima de 20 MB nêo chama o Telegram e diz o motivo', async () => {
     let chamou = false;
     const r = await baixarAnexo({ tipo: 'vídeo', fileId: 'v', nome: 'v.mp4', tamanho: LIMITE_BOT_API + 1 }, 1, 'TK', '/nao', {
       getFile: async () => { chamou = true; return {}; }, buscar: async () => new ArrayBuffer(0),
@@ -45,7 +45,7 @@ describe('baixarAnexo', () => {
     expect(chamou).toBe(false);
     expect(r.motivo).toMatch(/20 MB/);
   });
-  it('erro não vaza o token', async () => {
+  it('erro nêo vaza o token', async () => {
     const r = await baixarAnexo({ tipo: 'foto', fileId: 'f', nome: 'foto.jpg', tamanho: 1 }, 1, 'SEGREDO', '/tmp', {
       getFile: async () => { throw new Error('falhou em /botSEGREDO/getFile'); }, buscar: async () => new ArrayBuffer(0),
     });
@@ -57,6 +57,6 @@ describe('linhaAnexo', () => {
   it('com caminho e sem', () => {
     const a = { tipo: 'vídeo' as const, fileId: 'v', nome: 'v.mp4', tamanho: 5 * 1024 * 1024 };
     expect(linhaAnexo(a, { caminho: '/x/v.mp4' })).toBe('[anexo recebido: vídeo · 5,0 MB · salvo em /x/v.mp4]');
-    expect(linhaAnexo(a, { motivo: 'grande' })).toContain('NÃO baixado: grande');
+    expect(linhaAnexo(a, { motivo: 'grande' })).toContain('NêO baixado: grande');
   });
 });

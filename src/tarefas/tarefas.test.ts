@@ -27,7 +27,7 @@ describe('cron', () => {
     expect(cron.tick()).toBe(0);
     rel.t = (c.proxima_em as number) + 1;
     expect(cron.tick()).toBe(1);
-    expect(cron.tick()).toBe(0); // mesma ocorrência não repete
+    expect(cron.tick()).toBe(0); // mesma ocorrência nêo repete
     expect(fila.listar({ fila: 'cron' }).length).toBe(1);
     expect(cron.listar()[0].proxima_em).toBeGreaterThan(rel.t);
   });
@@ -43,13 +43,13 @@ describe('cron', () => {
 });
 
 describe('tarefas do usuário', () => {
-  it('parseia "em 2h", "amanhã 9h", "15/09 14h"', () => {
+  it('parseia "em 2h", "amanhê 9h", "15/09 14h"', () => {
     const agora = Math.floor(new Date(2026, 8, 6, 22, 0).getTime() / 1000);
     expect(parsearQuando('em 2h ligar pro dentista', agora)).toEqual({ quando: agora + 7200, resto: 'ligar pro dentista' });
-    const a = parsearQuando('amanhã 9h revisar PR', agora);
+    const a = parsearQuando('amanhê 9h revisar PR', agora);
     expect(new Date((a.quando as number) * 1000).getHours()).toBe(9);
     expect(a.resto).toBe('revisar PR');
-    const d = parsearQuando('15/09 14:30 reunião', agora);
+    const d = parsearQuando('15/09 14:30 reuniêo', agora);
     expect(new Date((d.quando as number) * 1000).getDate()).toBe(15);
     expect(parsearQuando('só texto', agora)).toEqual({ quando: null, resto: 'só texto' });
   });

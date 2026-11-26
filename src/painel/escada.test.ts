@@ -27,7 +27,7 @@ function deps(arquivo: string): DepsPainel {
 }
 
 describe('minha escada', () => {
-  it('lê o escada.json: parcela, variação contra o anterior, projeção em ordem, missão e fontes', () => {
+  it('lê o escada.json: parcela, variaçêo contra o anterior, projeçêo em ordem, missêo e fontes', () => {
     const dir = mkdtempSync(join(tmpdir(), 'escada-'));
     const arq = join(dir, 'escada.json');
     writeFileSync(arq, JSON.stringify(EXEMPLO));
@@ -45,7 +45,7 @@ describe('minha escada', () => {
     expect(dados.motor).toBe('codex gpt-6-luna (low)');
   });
 
-  it('parcela_anterior null: sem variação', () => {
+  it('parcela_anterior null: sem variaçêo', () => {
     const dir = mkdtempSync(join(tmpdir(), 'escada-'));
     const arq = join(dir, 'escada.json');
     writeFileSync(arq, JSON.stringify({ ...EXEMPLO, parcela_anterior: null }));

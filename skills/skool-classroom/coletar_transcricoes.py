@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acompanha os jobs de transcrição do inemavox e salva cada .txt com o nome da aula.
+"""Acompanha os jobs de transcriçêo do inemavox e salva cada .txt com o nome da aula.
 
 Uso: coletar_transcricoes.py <pasta>   # lê <pasta>/_transcricoes.tsv (jobid<TAB>video.mp4)
 Escreve <pasta>/<video-sem-ext>.txt conforme cada job conclui. Termina quando todos forem terminais.

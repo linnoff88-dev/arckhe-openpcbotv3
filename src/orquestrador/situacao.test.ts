@@ -10,15 +10,15 @@ import { CONSULTA_RE } from './roteador.js';
 import { MARCA_ESCALAR, deveEscalar, ehPerguntaStatus, jobsAbertos, textoSituacao } from './situacao.js';
 
 // Frases reais de 2026-10-09 (18:41/18:53) que caíram na rota direta.
-const PERGUNTAS_DE_HOJE = ['qual situação do alerta do norte com avatar?', 'e a situação do projeto do avatar?'];
+const PERGUNTAS_DE_HOJE = ['qual situaçêo do alerta do norte com avatar?', 'e a situaçêo do projeto do avatar?'];
 
 describe('pergunta de status', () => {
   it('reconhece as perguntas de andamento', () => {
     for (const p of [...PERGUNTAS_DE_HOJE, 'e aí, terminou?', 'como está o vídeo?', 'status']) expect(ehPerguntaStatus(p)).toBe(true);
   });
-  it('não pega pedido comum nem texto longo', () => {
+  it('nêo pega pedido comum nem texto longo', () => {
     expect(ehPerguntaStatus('me explica o que é RAG')).toBe(false);
-    expect(ehPerguntaStatus('situação '.repeat(12))).toBe(false);
+    expect(ehPerguntaStatus('situaçêo '.repeat(12))).toBe(false);
   });
 });
 
@@ -26,15 +26,15 @@ describe('roteador: consulta vai ao agente', () => {
   it('as perguntas de hoje casam com CONSULTA_RE', () => {
     for (const p of PERGUNTAS_DE_HOJE) expect(CONSULTA_RE.test(p)).toBe(true);
   });
-  it('conversa simples não casa', () => {
+  it('conversa simples nêo casa', () => {
     for (const p of ['bom dia', 'traduz isso pro inglês: obrigado', 'me dá uma ideia de nome pra gato']) expect(CONSULTA_RE.test(p)).toBe(false);
   });
 });
 
 describe('trava da rota direta', () => {
-  it('promessa sem ação escala', () => {
+  it('promessa sem açêo escala', () => {
     for (const r of [
-      'Vou verificar a situação do projeto do avatar com alerta do norte.',
+      'Vou verificar a situaçêo do projeto do avatar com alerta do norte.',
       'Deixa eu dar uma olhada e já te retorno.',
       'Um momento, vou conferir.',
       MARCA_ESCALAR,
@@ -45,7 +45,7 @@ describe('trava da rota direta', () => {
   });
 });
 
-describe('situação lida da fila', () => {
+describe('situaçêo lida da fila', () => {
   let dir: string;
   let t = 10_000;
   let fila: FilaSqlite;

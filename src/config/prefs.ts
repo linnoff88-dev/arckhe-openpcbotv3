@@ -13,7 +13,7 @@ export class Prefs {
     return l?.valor;
   }
 
-  /** Valor do chat, senão o global, senão `padrao`. */
+  /** Valor do chat, senêo o global, senêo `padrao`. */
   resolver(chatId: string, chave: string, padrao: string): string {
     return this.obter(chatId, chave) ?? this.obter(GLOBAL, chave) ?? padrao;
   }

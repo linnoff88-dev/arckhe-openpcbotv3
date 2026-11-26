@@ -1,7 +1,7 @@
-// Resumo de retomada (3.12.6). O cache do provedor dura ~1 h: retomar sessão
+// Resumo de retomada (3.12.6). O cache do provedor dura ~1 h: retomar sessêo
 // grande depois disso relê tudo sem cache (job #89966: 154 mil tokens, e o hook
-// ainda barrou). Então: aos ~45 min parada, uma CÓPIA da sessão (--fork-session,
-// cache ainda quente) escreve um resumo curto; depois de 1 h o bot abre sessão
+// ainda barrou). Entêo: aos ~45 min parada, uma CÓPIA da sessêo (--fork-session,
+// cache ainda quente) escreve um resumo curto; depois de 1 h o bot abre sessêo
 // nova com esse resumo e as últimas mensagens do chat no prompt.
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -12,27 +12,27 @@ import { RAIZ } from '../config/env.js';
 import { agentesCacheados } from './agentes.js';
 import { bloqueadoPorHook, interpretarSaidaCli } from './agente-cli.js';
 
-/** Até aqui a sessão é retomada com cache quente. */
+/** Até aqui a sessêo é retomada com cache quente. */
 export const CACHE_SEG = 55 * 60;
 /** Janela em que o resumo é escrito: parada há 40–52 min (cache ainda vale). */
 export const RESUMO_DE_SEG = 40 * 60;
 export const RESUMO_ATE_SEG = 52 * 60;
-/** Resumo e mensagens antigas só entram se a sessão parou há menos disso. */
+/** Resumo e mensagens antigas só entram se a sessêo parou há menos disso. */
 export const RETOMADA_MAX_SEG = 24 * 3600;
 
 export const PROMPT_RESUMO = [
-  'TAREFA ÚNICA, sem usar ferramentas: a conversa vai ficar parada e a próxima mensagem do Nei vai abrir uma sessão NOVA,',
+  'TAREFA ÚNICA, sem usar ferramentas: a conversa vai ficar parada e a próxima mensagem do Nei vai abrir uma sessêo NOVA,',
   'que só vai ver o que você escrever agora. Escreva um resumo de retomada em PT-BR, até 300 palavras, sem preâmbulo:',
   '1) Pedido em andamento (o que o Nei quer, com as palavras dele quando importar).',
   '2) O que já foi feito: caminhos de arquivos, links, ids de jobs, canais.',
   '3) O que falta e o próximo passo exato.',
   '4) Decisões e restrições que o Nei deu nesta conversa.',
-  'Se não houver trabalho em andamento, diga isso em uma linha e resuma o último assunto.',
+  'Se nêo houver trabalho em andamento, diga isso em uma linha e resuma o último assunto.',
 ].join('\n');
 
 export interface Candidato { chat_id: string; agente: string; session_id: string; ultimo_uso: number }
 
-/** Executa a cópia da sessão e devolve o texto. Trocável nos testes. */
+/** Executa a cópia da sessêo e devolve o texto. Trocável nos testes. */
 export type Resumidor = (c: Candidato, cwd: string, modelo: string) => Promise<string>;
 
 export function sessoesParaResumir(db: Database.Database, agora: number): Candidato[] {
@@ -42,7 +42,7 @@ export function sessoesParaResumir(db: Database.Database, agora: number): Candid
   ).all(agora - RESUMO_ATE_SEG, agora - RESUMO_DE_SEG) as Candidato[];
 }
 
-/** Tem job de agente aberto neste chat? Então a sessão não está parada de verdade. */
+/** Tem job de agente aberto neste chat? Entêo a sessêo nêo está parada de verdade. */
 function chatOcupado(db: Database.Database, chatId: string): boolean {
   return !!db.prepare(
     `SELECT 1 FROM jobs WHERE fila = 'agente' AND chat_id = ? AND status IN ('queued', 'running') LIMIT 1`,
@@ -75,7 +75,7 @@ export function claudeResumidor(bin: string, timeoutMs = 150_000): Resumidor {
 }
 
 /**
- * Tarefa do cron (1/min). Marca a tentativa ANTES de rodar: se falhar, não
+ * Tarefa do cron (1/min). Marca a tentativa ANTES de rodar: se falhar, nêo
  * tenta de novo a cada minuto (a retomada cai nas últimas mensagens).
  */
 export async function resumirSessoesParadas(db: Database.Database, agora: number, resumir: Resumidor): Promise<string> {
@@ -88,7 +88,7 @@ export async function resumirSessoesParadas(db: Database.Database, agora: number
     const cwd = ag && existsSync(ag.cwd) ? ag.cwd : RAIZ;
     try {
       const texto = await resumir(c, cwd, ag?.modelo ?? 'opus');
-      // Só grava se a sessão ainda for a mesma (uma mensagem nova pode ter chegado no meio).
+      // Só grava se a sessêo ainda for a mesma (uma mensagem nova pode ter chegado no meio).
       db.prepare("UPDATE sessions SET resumo = ? WHERE chat_id = ? AND agente = ? AND session_id = ? AND motor = 'claude'")
         .run(texto.slice(0, 4000), c.chat_id, c.agente, c.session_id);
       feitos.push(`${c.agente}@${c.chat_id}`);
@@ -100,9 +100,9 @@ export async function resumirSessoesParadas(db: Database.Database, agora: number
 }
 
 /**
- * Bloco do prompt da sessão NOVA que substitui a sessão fria: resumo (se houve)
+ * Bloco do prompt da sessêo NOVA que substitui a sessêo fria: resumo (se houve)
  * + últimas mensagens do chat antes deste pedido. `undefined` = nada a retomar
- * (sem sessão anterior, ainda quente, velha demais ou /novo depois dela).
+ * (sem sessêo anterior, ainda quente, velha demais ou /novo depois dela).
  */
 export function blocoRetomada(db: Database.Database, chatId: string, agente: string, criadoEm: number, novoEm: number, agora: number = criadoEm): string | undefined {
   const l = db.prepare("SELECT session_id, ultimo_uso, resumo, resumo_de FROM sessions WHERE chat_id = ? AND agente = ? AND motor = 'claude'")
@@ -117,8 +117,8 @@ export function blocoRetomada(db: Database.Database, chatId: string, agente: str
   const resumo = l.resumo_de === l.session_id && l.resumo ? l.resumo : undefined;
   if (!resumo && !turnos.length) return undefined;
   const h = Math.floor(parada / 3600), m = Math.floor((parada % 3600) / 60);
-  const partes = [`[Retomada: a conversa ficou parada ${h}h${String(m).padStart(2, '0')} e esta é uma sessão nova. Continue de onde parou sem pedir para o Nei repetir.]`];
-  if (resumo) partes.push(`Resumo escrito pela sessão anterior:\n${resumo}`);
+  const partes = [`[Retomada: a conversa ficou parada ${h}h${String(m).padStart(2, '0')} e esta é uma sessêo nova. Continue de onde parou sem pedir para o Nei repetir.]`];
+  if (resumo) partes.push(`Resumo escrito pela sessêo anterior:\n${resumo}`);
   if (turnos.length) partes.push('Últimas mensagens do chat:\n' + turnos.map((t) => `${t.role === 'user' ? 'Nei' : 'Bot'}: ${t.content.slice(0, 700)}`).join('\n'));
   return partes.join('\n\n');
 }

@@ -1,4 +1,4 @@
-// Execução de agente por CLI (`claude -p`) na lane `agente` (decisão 1 do
+// Execuçêo de agente por CLI (`claude -p`) na lane `agente` (decisêo 1 do
 // plano: CLI na fila). Monta o prompt em camadas (identidade, memória, skills
 // só-metadata, contexto dos especialistas), interpreta a saída JSON (resultado
 // + session_id + custo real) e registra o custo em `chamadas_llm`.
@@ -24,37 +24,37 @@ export interface EntradaAgente {
   texto: string;
   agente: string;
   memoria?: string;
-  /** Bloco `[Personalidade: x]` do chat, já lido (o worker não tem prefs). */
+  /** Bloco `[Personalidade: x]` do chat, já lido (o worker nêo tem prefs). */
   personalidade?: string;
   /** Saídas dos especialistas read-only (id → texto), já coletadas. */
   consultas?: Record<string, string>;
   traceId?: string;
-  /** Se true, o agente não pode escrever (especialista). */
+  /** Se true, o agente nêo pode escrever (especialista). */
   somenteLeitura?: boolean;
-  /** `/job N texto`: retoma a sessão DO JOB N, não a do chat (3.8.5). */
+  /** `/job N texto`: retoma a sessêo DO JOB N, nêo a do chat (3.8.5). */
   continuaJob?: number;
 }
 
 /** Conversa, consulta, pergunta: 20 min bastam e seguram pouco a fila (concorrência 1). */
 export const TIMEOUT_CONVERSA_MS = 20 * 60_000;
 /**
- * Produção (vídeo, render, publicação, curso): refazer um reel passa de 20 min —
+ * Produçêo (vídeo, render, publicaçêo, curso): refazer um reel passa de 20 min —
  * em 11/10/2026 o job 54178 foi morto no meio, com o reel já baixado.
  */
 export const TIMEOUT_PRODUCAO_MS = 3 * 3600_000;
 /** Maior teto possível; o heartbeat só chama de zumbi o que passar de 2× isto. */
 export const TIMEOUT_AGENTE_MS = TIMEOUT_PRODUCAO_MS;
-/** Sessão retomada que não escreve nada no transcript neste prazo é dada como travada. */
+/** Sessêo retomada que nêo escreve nada no transcript neste prazo é dada como travada. */
 export const VIGIA_RETOMADA_MS = 10 * 60_000;
 
 const PRODUCAO_RE = /(?<![\p{L}\p{N}])(v[íi]deos?|reels?|shorts?|render\w*|refa[zç]\w*|dubl\w*|legend\w*|publi(?:c|qu)\w*|post\w*|curso|guia|thumbs?|capa|avatar|heygen|explicavideo|docflow|anima\w*|traduz\w*|baix\w*|9\s*(?:por|x|:|\/)\s*16|16\s*(?:por|x|:|\/)\s*9)(?![\p{L}\p{N}])/iu;
 
-/** Teto de parede do pedido: produção ganha horas, o resto fica nos 20 min. */
+/** Teto de parede do pedido: produçêo ganha horas, o resto fica nos 20 min. */
 export function timeoutDoPedido(texto: string): number {
   return PRODUCAO_RE.test(texto) ? TIMEOUT_PRODUCAO_MS : TIMEOUT_CONVERSA_MS;
 }
 
-/** Transcript que o `claude` grava para a sessão (`~/.claude/projects/<cwd com - no lugar de não-alfanum>/<id>.jsonl`). */
+/** Transcript que o `claude` grava para a sessêo (`~/.claude/projects/<cwd com - no lugar de nêo-alfanum>/<id>.jsonl`). */
 export function transcriptDe(cwd: string, sessao: string, home = process.env.HOME ?? ''): string {
   return resolve(home, '.claude/projects', cwd.replace(/[^a-zA-Z0-9]/g, '-'), `${sessao}.jsonl`);
 }
@@ -62,7 +62,7 @@ export function transcriptDe(cwd: string, sessao: string, home = process.env.HOM
 export function identidade(): string {
   const p = resolve(RAIZ, 'IDENTIDADE.md');
   if (existsSync(p)) return readFileSync(p, 'utf8').slice(0, 4000);
-  return 'Você é o openpcbot v3, assistente pessoal do Nei (PT-BR). Seja direto, prático e honesto sobre o que não conseguiu fazer.';
+  return 'Você é o openpcbot v3, assistente pessoal do Nei (PT-BR). Seja direto, prático e honesto sobre o que nêo conseguiu fazer.';
 }
 
 export function montarPrompt(e: EntradaAgente, agente: Agente, quadro?: string, retomada?: string): string {
@@ -70,7 +70,7 @@ export function montarPrompt(e: EntradaAgente, agente: Agente, quadro?: string, 
   if (agente.soul) partes.push(`[Persona do agente ${agente.nome}]\n${agente.soul}`);
   if (e.personalidade) partes.push(e.personalidade);
   if (agente.prompt) partes.push(`[Agente ${agente.nome}]\n${agente.prompt}`);
-  if (e.somenteLeitura || agente.somenteLeitura) partes.push('MODO SOMENTE LEITURA: não crie, edite ou apague arquivos, não faça commit. Só leia e responda.');
+  if (e.somenteLeitura || agente.somenteLeitura) partes.push('MODO SOMENTE LEITURA: nêo crie, edite ou apague arquivos, nêo faça commit. Só leia e responda.');
   if (quadro) partes.push(quadro);
   if (retomada) partes.push(retomada);
   if (e.memoria) partes.push(e.memoria);
@@ -78,8 +78,8 @@ export function montarPrompt(e: EntradaAgente, agente: Agente, quadro?: string, 
     partes.push('[Contexto dos especialistas]\n' + Object.entries(e.consultas).map(([id, t]) => `## ${id}\n${t.slice(0, 3000)}`).join('\n\n'));
   }
   partes.push(blocoSkills(skillsCacheadas()).join('\n'));
-  partes.push('Regras: avatar do Nei = SEMPRE pelo estúdio HeyGen (assinatura), sem pedir confirmação (regra do Nei, 12/11/2026); vídeo explicativo/de projeto = explicavideos v2 com esse avatar; a skill video-explicativo (sem avatar) só se o Nei pedir pelo nome. Criar vídeo pela API do HeyGen ou gerar mídia paga por API (Magnific, Kling etc.) só com confirmação explícita. Nunca rode `ollama serve`; nunca imprima valores de API keys. Responda em PT-BR, curto, com o resultado e onde ficou.');
-  partes.push('Ao trabalhar em um projeto, leia as regras AGENTS.md/CLAUDE.md dele antes de agir. API de modelo ou serviço só com autorização explícita aplicável; assinatura não vira API.');
+  partes.push('Regras: avatar do Nei = SEMPRE pelo estúdio HeyGen (assinatura), sem pedir confirmaçêo (regra do Nei, 12/11/2026); vídeo explicativo/de projeto = explicavideos v2 com esse avatar; a skill video-explicativo (sem avatar) só se o Nei pedir pelo nome. Criar vídeo pela API do HeyGen ou gerar mídia paga por API (Magnific, Kling etc.) só com confirmaçêo explícita. Nunca rode `ollama serve`; nunca imprima valores de API keys. Responda em PT-BR, curto, com o resultado e onde ficou.');
+  partes.push('Ao trabalhar em um projeto, leia as regras AGENTS.md/CLAUDE.md dele antes de agir. API de modelo ou serviço só com autorizaçêo explícita aplicável; assinatura nêo vira API.');
   partes.push(`[Mensagem do usuário via ${e.canal}]\n${e.texto}`);
   return partes.filter(Boolean).join('\n\n');
 }
@@ -111,7 +111,7 @@ export function bloqueadoPorHook(texto: string): boolean {
 
 /**
  * Runner que repete UMA vez, sem `--resume`, quando um hook barra o prompt.
- * Sessão retomada é o caso comum (sessão grande e fria); sessão nova não tem o
+ * Sessêo retomada é o caso comum (sessêo grande e fria); sessêo nova nêo tem o
  * que barrar. Se barrar de novo, `interpretarSaida` lança e o job falha.
  */
 export function comRepeticaoSemBloqueio(base: Runner, log: (m: string) => void = () => {}): Runner {
@@ -124,7 +124,7 @@ export function comRepeticaoSemBloqueio(base: Runner, log: (m: string) => void =
         aguardar: async () => {
           const bruto = await atual.aguardar();
           if (cancelado || !ctx.vars.OPENPCBOT_SESSION || !bloqueadoPorHook(interpretarSaidaCli(bruto).texto)) return bruto;
-          log(`[agente] hook barrou a sessão ${ctx.vars.OPENPCBOT_SESSION}; repetindo em sessão nova`);
+          log(`[agente] hook barrou a sessêo ${ctx.vars.OPENPCBOT_SESSION}; repetindo em sessêo nova`);
           await atual.limpar();
           const { OPENPCBOT_SESSION: _velha, ...vars } = ctx.vars;
           const { vigia: _v, ...resto } = ctx;
@@ -141,13 +141,13 @@ export function comRepeticaoSemBloqueio(base: Runner, log: (m: string) => void =
 /** Chave em `prefs`: momento do último `/novo` do chat. */
 export const CHAVE_NOVO = 'sessao_novo_em';
 
-/** Erros que marcam a sessão como travada (timeout de parede ou vigia). */
+/** Erros que marcam a sessêo como travada (timeout de parede ou vigia). */
 /**
  * Sessões do `claude` por (chat, agente), com `/novo` EM ORDEM (3.8.5):
- * `/novo` não apaga nem cancela nada — grava o momento. Job criado antes dele
- * segue na sessão velha e, ao terminar, não grava por cima; job criado depois
- * começa sessão nova. Antes, `/novo` apagava a linha e o job em voo, ao
- * terminar, regravava a sessão velha (agente-cli.ts:141 da 3.7.5).
+ * `/novo` nêo apaga nem cancela nada — grava o momento. Job criado antes dele
+ * segue na sessêo velha e, ao terminar, nêo grava por cima; job criado depois
+ * começa sessêo nova. Antes, `/novo` apagava a linha e o job em voo, ao
+ * terminar, regravava a sessêo velha (agente-cli.ts:141 da 3.7.5).
  */
 export class Sessoes {
   constructor(private readonly db: Database.Database, private readonly agora: () => number) {}
@@ -157,7 +157,7 @@ export class Sessoes {
     return l ? Number(l.valor) || 0 : 0;
   }
 
-  /** `/novo`: daqui para frente, sessão nova; o que já existe termina em paz. */
+  /** `/novo`: daqui para frente, sessêo nova; o que já existe termina em paz. */
   marcarNovo(chatId: string): void {
     this.db.prepare('INSERT INTO prefs (chat_id, chave, valor, em) VALUES (?, ?, ?, ?) ON CONFLICT(chat_id, chave) DO UPDATE SET valor = excluded.valor, em = excluded.em')
       .run(chatId, CHAVE_NOVO, String(this.agora()), this.agora());
@@ -165,13 +165,13 @@ export class Sessoes {
 
   obter(chatId: string, agente: string, criadoEm: number = this.agora(), motor = 'claude'): string | undefined {
     const l = this.db.prepare('SELECT session_id, ultimo_uso FROM sessions WHERE chat_id = ? AND agente = ? AND motor = ?').get(chatId, agente, motor) as { session_id: string; ultimo_uso: number } | undefined;
-    // Sessão fria (> 55 min) não é retomada: o cache do provedor venceu e ela releria tudo (job #89966).
-    // A sessão nova recebe o resumo de retomada + últimas mensagens (resumo-sessao.ts).
+    // Sessêo fria (> 55 min) nêo é retomada: o cache do provedor venceu e ela releria tudo (job #89966).
+    // A sessêo nova recebe o resumo de retomada + últimas mensagens (resumo-sessao.ts).
     if (!l || this.agora() - l.ultimo_uso > CACHE_SEG) return undefined;
     const outra = this.db.prepare('SELECT 1 FROM sessions WHERE chat_id = ? AND agente = ? AND motor != ? AND ultimo_uso >= ?').get(chatId, agente, motor, l.ultimo_uso);
-    if (outra) return undefined; // outro motor trabalhou: atualizar contexto numa sessão nova
+    if (outra) return undefined; // outro motor trabalhou: atualizar contexto numa sessêo nova
     const novo = this.novoEm(chatId);
-    // Job de depois do /novo não herda sessão de antes; job de antes não pega a nova.
+    // Job de depois do /novo nêo herda sessêo de antes; job de antes nêo pega a nova.
     if (novo > 0 && (criadoEm >= novo) !== (l.ultimo_uso >= novo)) return undefined;
     if (this.travouDepois(chatId, agente, l.ultimo_uso, motor)) {
       this.db.prepare('DELETE FROM sessions WHERE chat_id = ? AND agente = ? AND motor = ?').run(chatId, agente, motor);
@@ -180,7 +180,7 @@ export class Sessoes {
     return l.session_id;
   }
 
-  /** Grava a sessão do chat; job anterior ao último `/novo` não grava (devolve false). */
+  /** Grava a sessêo do chat; job anterior ao último `/novo` nêo grava (devolve false). */
   gravar(chatId: string, agente: string, sessionId: string, criadoEm: number = this.agora(), motor = 'claude'): boolean {
     const novo = this.novoEm(chatId);
     if (novo > 0 && criadoEm < novo) return false;
@@ -188,7 +188,7 @@ export class Sessoes {
     return true;
   }
 
-  /** Bloco de retomada para a sessão nova (ver resumo-sessao.ts). */
+  /** Bloco de retomada para a sessêo nova (ver resumo-sessao.ts). */
   retomada(chatId: string, agente: string, criadoEm: number = this.agora()): string | undefined {
     return blocoRetomada(this.db, chatId, agente, criadoEm, this.novoEm(chatId), this.agora());
   }
@@ -205,13 +205,13 @@ export class Sessoes {
 
   contextoNovo(chatId: string, agente: string, criadoEm: number): string | undefined {
     const novo = this.novoEm(chatId);
-    // /novo nunca recupera contexto da geração anterior.
+    // /novo nunca recupera contexto da geraçêo anterior.
     const turnos = (this.db.prepare('SELECT role, content FROM conversation_log WHERE chat_id = ? AND created_at >= ? AND created_at <= ? ORDER BY id DESC LIMIT 6')
       .all(chatId, novo, criadoEm) as { role: string; content: string }[]).reverse();
     const l = this.db.prepare('SELECT resumo FROM sessions WHERE chat_id = ? AND agente = ? AND ultimo_uso >= ? AND resumo_de = session_id ORDER BY ultimo_uso DESC LIMIT 1')
       .get(chatId, agente, novo) as { resumo: string | null } | undefined;
     if (!turnos.length && !l?.resumo) return undefined;
-    return '[Contexto de continuidade do bot: sessão nova; confira arquivos e estado real antes de repetir ações.]\n' +
+    return '[Contexto de continuidade do bot: sessêo nova; confira arquivos e estado real antes de repetir ações.]\n' +
       (l?.resumo ? `Resumo anterior: ${l.resumo.slice(0, 4000)}\n` : '') +
       turnos.map(t => `${t.role}: ${t.content.slice(0, 1400)}`).join('\n');
   }
@@ -227,17 +227,17 @@ export class Sessoes {
        ORDER BY terminado_em DESC, id DESC LIMIT 1`,
     ).get(`agente:${agente}`, chatId, `%:${chatId}`, motor, desde) as { status: string; erro: string | null } | undefined;
     if (!j || j.status !== 'failed' || !j.erro) return false;
-    return /timeout de|não respondeu/.test(j.erro);
+    return /timeout de|nêo respondeu/.test(j.erro);
   }
 
   gravarDoJob(jobId: number, sessionId: string): void {
     this.db.prepare('UPDATE jobs SET sessao = ? WHERE id = ?').run(sessionId, jobId);
   }
 
-  /** Sessão para continuar o job; a que travou ("não respondeu") não volta. */
+  /** Sessêo para continuar o job; a que travou ("nêo respondeu") nêo volta. */
   doJob(jobId: number, motor = 'claude'): string | undefined {
     const l = this.db.prepare('SELECT sessao, erro, motor FROM jobs WHERE id = ?').get(jobId) as { sessao: string | null; erro: string | null; motor: string | null } | undefined;
-    if (!l?.sessao || (l.motor ?? 'claude') !== motor || (l.erro && l.erro.includes('não respondeu'))) return undefined;
+    if (!l?.sessao || (l.motor ?? 'claude') !== motor || (l.erro && l.erro.includes('nêo respondeu'))) return undefined;
     return l.sessao;
   }
 }
@@ -261,7 +261,7 @@ export function criarPromptDe(o: { sessoes: Sessoes; registro?: RegistroCusto; c
       : o.sessoes.obter(e.chatId, agente.id, job.criado_em, perfil.motor);
     // Gravada já na largada: se este job morrer no timeout, `/job N` ainda acha a conversa.
     if (sessao) o.sessoes.gravarDoJob(job.id, sessao);
-    // Sem sessão para retomar porque esfriou: o resumo e as últimas mensagens seguram o fio.
+    // Sem sessêo para retomar porque esfriou: o resumo e as últimas mensagens seguram o fio.
     const retomada = !sessao && !leitura
       ? o.sessoes.contextoNovo(e.chatId, agente.id, job.criado_em) : undefined;
     const cwd = existsSync(agente.cwd) ? agente.cwd : RAIZ;
@@ -274,20 +274,20 @@ export function criarPromptDe(o: { sessoes: Sessoes; registro?: RegistroCusto; c
       chamada: { chatId: e.chatId, agente: agente.id, traceId: e.traceId, jobId: job.id },
       vars: { ...(leitura ? { OPENPCBOT_SOMENTE_LEITURA: '1' } : {}), ...(sessao ? { OPENPCBOT_SESSION: sessao } : {}), ...(agente.mcpConfig && existsSync(agente.mcpConfig) ? { OPENPCBOT_MCP: agente.mcpConfig } : {}), OPENPCBOT_CHAT: e.chatId, OPENPCBOT_TRACE: e.traceId ?? '', LONGRUN_PAUSA_TOKENS: '0' },
       timeoutMs: timeoutDoPedido(e.texto),
-      // Só vigia sessão RETOMADA cujo transcript existe: caminho errado não pode matar job sadio.
+      // Só vigia sessêo RETOMADA cujo transcript existe: caminho errado nêo pode matar job sadio.
       ...(transcript && existsSync(transcript) ? { vigia: { arquivo: transcript, prazoMs: VIGIA_RETOMADA_MS } } : {}),
       interpretarSaida: (bruto: string): string => {
         const s = perfil.motor === 'codex' ? interpretarSaidaCodex(bruto) : interpretarSaidaCli(bruto);
         if (!e.chatId) throw new Error('EntradaAgente sem chatId — input do job malformado');
-        // Texto de hook não é resposta: falha o job (o Nei recebe o erro) e não grava a sessão.
-        if (bloqueadoPorHook(s.texto)) throw new Error(`hook barrou o pedido mesmo em sessão nova: ${s.texto.slice(0, 300)}`);
+        // Texto de hook nêo é resposta: falha o job (o Nei recebe o erro) e nêo grava a sessêo.
+        if (bloqueadoPorHook(s.texto)) throw new Error(`hook barrou o pedido mesmo em sessêo nova: ${s.texto.slice(0, 300)}`);
         o.registro?.gravar({
           traceId: e.traceId, provedor: `${perfil.motor}-cli`, modelo: perfil.modelo, tier: 'premium', agente: agente.id, jobId: job.id, chatId: e.chatId,
           tokensIn: s.tokensIn ?? 0, tokensOut: s.tokensOut ?? 0, custoUsd: s.custoUsd ?? 0, latenciaMs: Date.now() - t0, ok: true, motivoTier: 'agente CLI',
         });
         if (s.sessionId && !leitura) {
           o.sessoes.gravarDoJob(job.id, s.sessionId);
-          // Continuação de job antigo não sequestra a sessão atual do chat.
+          // Continuaçêo de job antigo nêo sequestra a sessêo atual do chat.
           if (e.continuaJob === undefined) o.sessoes.gravar(e.chatId, agente.id, s.sessionId, job.criado_em, perfil.motor);
         }
         return s.texto;

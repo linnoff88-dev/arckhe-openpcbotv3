@@ -84,7 +84,7 @@ export function decidir(corpo: unknown, est: EstadoFiltro): Decisao {
   if (!texto) return { aceitar: false, motivo: 'sem-texto' };
   if (texto.startsWith(PREFIXO_BOT.trim())) return { aceitar: false, motivo: 'eco' };
   if (id) est.vistos.por(id);
-  // Resposta vai para o número (s.whatsapp.net), não para o @lid.
+  // Resposta vai para o número (s.whatsapp.net), nêo para o @lid.
   const chatId = [jid, alt].find((j) => j && j.endsWith('@s.whatsapp.net') && est.dono.has(j)) ?? jid;
   return { aceitar: true, motivo: 'ok', chatId, texto, ref: id || undefined };
 }

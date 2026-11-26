@@ -17,7 +17,7 @@ describe('sinais semânticos PT-BR (TODO #1 do v2)', () => {
     'meu nome é Nei', 'lembra que moro em Porto Alegre', 'sempre uso flux2-klein', 'I prefer dark mode',
   ])('%s → semantic', (t) => expect(classificarSetor(t)).toBe('semantic'));
 
-  it.each(['qual a previsão do tempo hoje?', 'gera um resumo desse texto aí', 'ok obrigado'])('%s → episodic', (t) =>
+  it.each(['qual a previsêo do tempo hoje?', 'gera um resumo desse texto aí', 'ok obrigado'])('%s → episodic', (t) =>
     expect(classificarSetor(t)).toBe('episodic'));
 });
 
@@ -34,7 +34,7 @@ describe('Cerebro', () => {
     expect(c.obter(m!.id)!.salience).toBeGreaterThan(1.0);
   });
 
-  it('dedupe exato por hash: mesma frase não duplica', () => {
+  it('dedupe exato por hash: mesma frase nêo duplica', () => {
     c.salvar('1', 'Meu nome é Nei');
     expect(c.salvar('1', 'meu  nome é nei ')).toBeNull();
     expect(c.contagem('1').total).toBe(1);
@@ -69,7 +69,7 @@ describe('Cerebro', () => {
     expect(c.semVetor().length).toBe(0);
   });
 
-  it('não vaza memória entre chats', () => {
+  it('nêo vaza memória entre chats', () => {
     c.salvar('1', 'segredo do chat um sobre finanças');
     expect(c.buscar('2', 'finanças')).toEqual([]);
     expect(c.recentes('2')).toEqual([]);

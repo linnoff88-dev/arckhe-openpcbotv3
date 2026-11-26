@@ -48,7 +48,7 @@ describe('gateway — único ponto de chamada de LLM', () => {
     expect(registro.mesPago().chamadas).toBe(0);
     expect(barato.chamadas).toBe(0);
   });
-  it('falha de cota Codex é erro, não resultado concluído nem fallback pago', async () => {
+  it('falha de cota Codex é erro, nêo resultado concluído nem fallback pago', async () => {
     const { gw, registro, barato } = montar();
     const base = new FakeRunner({ respostas: [JSON.stringify({ type: 'turn.failed', error: { message: 'usage limit' } })] });
     await expect(gw.runnerAssinatura(base).iniciar(ctxCodex).aguardar()).rejects.toThrow(/usage limit/);
@@ -91,7 +91,7 @@ describe('gateway — único ponto de chamada de LLM', () => {
     expect(local.chamadas).toBe(1);
   });
 
-  it('custo de assinatura (claude-cli) fica no registro mas não trava o orçamento', async () => {
+  it('custo de assinatura (claude-cli) fica no registro mas nêo trava o orçamento', async () => {
     const { gw, registro, barato } = montar({ mensal: 1 });
     registro.gravar({ provedor: 'claude-cli', modelo: 'claude-opus-5-5', tier: 'premium', tokensIn: 0, tokensOut: 0, custoUsd: 5, latenciaMs: 1, ok: true });
     expect(registro.mes().custoUsd).toBe(5);
@@ -101,7 +101,7 @@ describe('gateway — único ponto de chamada de LLM', () => {
     expect(barato.chamadas).toBe(1);
   });
 
-  it('sem RAM para o modelo local não residente → cai para barato (nunca carrega)', async () => {
+  it('sem RAM para o modelo local nêo residente → cai para barato (nunca carrega)', async () => {
     const { gw, local, barato } = montar({ ram: 12, residente: false });
     const r = await gw.chamar({ tier: 'local', mensagens: [] });
     expect(r.tier).toBe('barato');
@@ -111,7 +111,7 @@ describe('gateway — único ponto de chamada de LLM', () => {
 
   it('sem RAM e orçamento travado → erro explícito, sem chamar ninguém', async () => {
     const { gw, local, barato } = montar({ ram: 12, residente: false, mensal: 1, gastoInicial: 2 });
-    await expect(gw.chamar({ tier: 'local', mensagens: [] })).rejects.toThrow(/não pode carregar/);
+    await expect(gw.chamar({ tier: 'local', mensagens: [] })).rejects.toThrow(/nêo pode carregar/);
     expect(local.chamadas + barato.chamadas).toBe(0);
   });
 
@@ -124,7 +124,7 @@ describe('gateway — único ponto de chamada de LLM', () => {
   });
 });
 
-describe('orçamento — alertas por transição', () => {
+describe('orçamento — alertas por transiçêo', () => {
   it('avisa a 70 % uma vez e trava a 100 % uma vez', () => {
     const { registro } = montar();
     const o = new Orcamento(registro, { mensal_usd: 10, aviso_pct: 70, trava_pct: 100 });
@@ -155,14 +155,14 @@ describe('gateway Jev — orçamento e custo',()=>{
     const r=await gw.decidirJev(pedido);
     expect(r.custoUsdInformado).toBe(.0000042);expect(registro.hoje().custoUsd).toBeCloseTo(.0000042,10);expect(barato.chamadas).toBe(0);
   });
-  it('orçamento bloqueado não chama Jev nem substitui por chat local',async()=>{
+  it('orçamento bloqueado nêo chama Jev nem substitui por chat local',async()=>{
     const {gw,local,barato}=montar({mensal:1,gastoInicial:2});
-    let chamadas=0;Object.assign(barato,{decidirJev:async()=>{chamadas++;throw new Error('não deveria chamar');}});
+    let chamadas=0;Object.assign(barato,{decidirJev:async()=>{chamadas++;throw new Error('nêo deveria chamar');}});
     await expect(gw.decidirJev(pedido)).rejects.toThrow('esgotado');expect(chamadas).toBe(0);expect(local.chamadas+barato.chamadas).toBe(0);
   });
-  it('falha de decisão gera registro de chamada sem vazar erro externo',async()=>{
+  it('falha de decisêo gera registro de chamada sem vazar erro externo',async()=>{
     const {gw,registro,barato}=montar();Object.assign(barato,{decidirJev:async()=>{throw new Error('segredo');}});
-    await expect(gw.decidirJev(pedido)).rejects.toThrow('custo não confirmado');expect(registro.hoje().chamadas).toBe(1);
+    await expect(gw.decidirJev(pedido)).rejects.toThrow('custo nêo confirmado');expect(registro.hoje().chamadas).toBe(1);
   });
 });
 
@@ -181,7 +181,7 @@ describe('gateway — trava de cota da assinatura', () => {
     expect(() => r.iniciar(ctxClaude(dir))).toThrow(/claude sem cota/);
     expect(aberturas).toBe(1);
   });
-  it('erro comum do Claude não trava', async () => {
+  it('erro comum do Claude nêo trava', async () => {
     const { gw } = montar();
     const dir = mkdtempSync(join(tmpdir(), 'gw-cota-'));
     const base = { nome: 'claude', iniciar: () => ({

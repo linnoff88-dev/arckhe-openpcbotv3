@@ -139,7 +139,7 @@ Especialistas en paralelo (estándar grokky): cuando el enrutador indica `consul
 | `/health` | Ollama (modelos cargados, latencia), RAM/swap, RSS del proceso, cola, heartbeat, canales |
 | `/ollama status\|preflight <m>\|descarregar <m>` | gestor de Ollama (rechaza descargar modelos que no sean del v3) |
 | `/memoria lista\|buscar <t>\|salvar <t>\|esquecer <id>\|propostas\|aprovar <id>\|descartar <id>` | cerebro y vault |
-| `/tarefa add [quando] <texto>` · `/tarefa lista` · `/tarefa feita <id>` | tus tareas; `quando` = `em 2h`, `amanhã 9h`, `sex 10h`, `15/09 14:30` |
+| `/tarefa add [quando] <texto>` · `/tarefa lista` · `/tarefa feita <id>` | tus tareas; `quando` = `em 2h`, `amanhê 9h`, `sex 10h`, `15/09 14:30` |
 | `/daily` | resumen: tareas, completadas en las últimas 24 h, costo del día, cola, Ollama, MEMORY.md |
 | `/cron lista\|on <nome>\|off <nome>` | tareas programadas |
 | `/fontes` · `/fontes ingerir [gmail|agenda]` | chats observados y lo que ya se convirtió en memoria ([docs/CONECTORES.md](docs/CONECTORES.md)) |

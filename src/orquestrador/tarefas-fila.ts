@@ -28,7 +28,7 @@ export function criarTarefas(app: App, orq: () => Orquestrador): Record<string, 
       return 'ok';
     },
 
-    /** Mensagem de outro assunto que chegou com agente trabalhando: espera os jobs `apos` e então é roteada. */
+    /** Mensagem de outro assunto que chegou com agente trabalhando: espera os jobs `apos` e entêo é roteada. */
     'apos-agente': async ({ job, fila, aindaNao }) => {
       const { m, apos, complemento } = JSON.parse(job.input) as { m: MensagemRecebida; apos: number[]; complemento?: { agente: string } };
       const abertos = apos.map((id) => fila.obter(id)).filter((j): j is Job => !!j && (j.status === 'queued' || j.status === 'running'));
@@ -39,7 +39,7 @@ export function criarTarefas(app: App, orq: () => Orquestrador): Record<string, 
       return 'ok';
     },
 
-    /** Espera as consultas dos especialistas e então enfileira o lead com o contexto delas. */
+    /** Espera as consultas dos especialistas e entêo enfileira o lead com o contexto delas. */
     'agente-lead': async ({ job, fila, aindaNao }) => {
       const { entrada, consultas } = JSON.parse(job.input) as { entrada: EntradaAgente; consultas: number[] };
       const jobs = consultas.map((id) => fila.obter(id)).filter((j): j is Job => !!j);
@@ -56,7 +56,7 @@ export function criarTarefas(app: App, orq: () => Orquestrador): Record<string, 
       return `lead enfileirado: #${lead.id}`;
     },
 
-    /** Probe do `doctor --deep`: prova que o worker pega e conclui. Não toca memória. */
+    /** Probe do `doctor --deep`: prova que o worker pega e conclui. Nêo toca memória. */
     'doctor-probe': async () => 'ok',
 
     consolidacao: async () => {
@@ -113,7 +113,7 @@ export function criarTarefas(app: App, orq: () => Orquestrador): Record<string, 
       return r ?? 'comando desconhecido';
     },
 
-    /** Cron que manda uma mensagem ao orquestrador como se fosse o usuário (sessão isolada). */
+    /** Cron que manda uma mensagem ao orquestrador como se fosse o usuário (sessêo isolada). */
     'cron:mensagem': async ({ job }) => {
       const { chatId, canal, input } = JSON.parse(job.input) as { chatId: string | null; canal: string; input: string };
       if (!chatId) return 'sem chat';
@@ -137,7 +137,7 @@ export function criarTarefas(app: App, orq: () => Orquestrador): Record<string, 
 /** `aoTerminar` do worker: entrega resultado/erro de job de agente no chat de origem. */
 export function criarEntregador(app: App) {
   return async (job: Job): Promise<void> => {
-    if (!job.tarefa.startsWith('agente:')) return; // consultas e funções internas não avisam
+    if (!job.tarefa.startsWith('agente:')) return; // consultas e funções internas nêo avisam
     const entrada = JSON.parse(job.input) as EntradaAgente;
     // chat_id da tabela só guarda número (Telegram). Chat de texto (painel "painel", http) vem na entrada:
     // antes o resultado era descartado e o painel só via "job #N" (11/11/2026, job 106706).

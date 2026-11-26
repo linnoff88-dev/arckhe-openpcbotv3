@@ -1,4 +1,4 @@
-// Contrato de execução de UM job. O motor (Claude, Codex, …) é plugável: nada
+// Contrato de execuçêo de UM job. O motor (Claude, Codex, …) é plugável: nada
 // fora deste arquivo e dos runner-*.ts sabe qual agente está por baixo.
 // Ver docs/perfil-de-execucao.md.
 import type { Perfil } from './types.js';
@@ -8,27 +8,27 @@ export interface ContextoExecucao {
   cwd: string;
   perfil: Perfil;
   vars: Record<string, string>;
-  /** Identificação para registro central da execução no gateway. */
+  /** Identificaçêo para registro central da execuçêo no gateway. */
   chamada?: { chatId?: string; agente?: string; traceId?: string; jobId?: number };
   /**
-   * Teto de PAREDE desta execução (vem do registry da skill). Ausente = sem
-   * teto, que é o comportamento que só faz sentido em teste: em produção um
+   * Teto de PAREDE desta execuçêo (vem do registry da skill). Ausente = sem
+   * teto, que é o comportamento que só faz sentido em teste: em produçêo um
    * agente sem prazo ocupa um slot da fila para sempre, porque o heartbeat
    * renova o lease enquanto o processo existir.
    */
   timeoutMs?: number;
   /**
-   * Vigia de INATIVIDADE no começo: se `arquivo` não for modificado em
-   * `prazoMs`, a execução morre com erro próprio ("não respondeu"). Existe
-   * porque um `--resume` de sessão gigante pode ficar mudo (11/10/2026: duas
-   * execuções sem escrever nada por 20 min) e, com teto de produção de horas,
+   * Vigia de INATIVIDADE no começo: se `arquivo` nêo for modificado em
+   * `prazoMs`, a execuçêo morre com erro próprio ("nêo respondeu"). Existe
+   * porque um `--resume` de sessêo gigante pode ficar mudo (11/10/2026: duas
+   * execuções sem escrever nada por 20 min) e, com teto de produçêo de horas,
    * travaria a fila inteira esse tempo todo. Desliga na primeira escrita.
    */
   vigia?: { arquivo: string; prazoMs: number };
   /**
    * Traduz o stdout bruto no RESULTADO do job (para skills: o caminho declarado
-   * em `RESULT:`). Mora aqui, e não no worker, porque o que conta como resultado
-   * é conhecimento do DOMÍNIO — `fila/` não sabe o que é `RESULT:`. Ausente: o
+   * em `RESULT:`). Mora aqui, e nêo no worker, porque o que conta como resultado
+   * é conhecimento do DOMÍNIO — `fila/` nêo sabe o que é `RESULT:`. Ausente: o
    * stdout cru vira o resultado (é o que os testes de fila usam).
    */
   interpretarSaida?: (bruto: string) => string;
@@ -38,7 +38,7 @@ export interface ContextoExecucao {
    * caminho que `interpretarSaida` extraiu e espera aqui — segurando o lease
    * (o heartbeat continua) e, portanto, o SLOT da fila.
    *
-   * Segurar o slot é requisito, não detalhe: liberar a vaga entre um poll e
+   * Segurar o slot é requisito, nêo detalhe: liberar a vaga entre um poll e
    * outro deixaria um segundo render ser reclamado, e os dois escreveriam na
    * mesma GPU — que é exatamente o que a concorrência 1 da fila existe para
    * impedir.
@@ -46,7 +46,7 @@ export interface ContextoExecucao {
   aguardarArtefato?: (alvo: string, sinal: AbortSignal) => Promise<string>;
   /**
    * O trabalho já foi disparado numa tentativa anterior (o serviço caiu no meio
-   * e o processo destacado sobreviveu). O agente NÃO é chamado: vai direto
+   * e o processo destacado sobreviveu). O agente NêO é chamado: vai direto
    * esperar o artefato deste caminho. Sem isto, um restart no meio de um render
    * dispararia um SEGUNDO render sobre o primeiro.
    */
@@ -57,12 +57,12 @@ export interface ContextoExecucao {
    * porque é ele que a próxima tentativa adota.
    *
    * Devolve `true` se havia o que matar — a mensagem no chat depende disso: um
-   * render que continuou rodando não pode ser anunciado como cancelado (§3.7).
+   * render que continuou rodando nêo pode ser anunciado como cancelado (§3.7).
    */
   encerrarTrabalho?: () => Promise<boolean>;
 }
 
-/** Uma execução em curso. `cancelar` encerra a ÁRVORE de processos (spec §3.7). */
+/** Uma execuçêo em curso. `cancelar` encerra a ÁRVORE de processos (spec §3.7). */
 export interface Execucao {
   aguardar(): Promise<string>;
   cancelar(): Promise<void>;
@@ -82,8 +82,8 @@ export interface FakeRunnerOpts {
 }
 
 /**
- * Runner de teste. É a SEGUNDA implementação da interface — por isso a costura
- * de motor plugável não custa nada: ela já é exigida pelos testes.
+ * Runner de teste. É a SEGUNDA implementaçêo da interface — por isso a costura
+ * de motor plugável nêo custa nada: ela já é exigida pelos testes.
  */
 export class FakeRunner implements Runner {
   nome = 'fake';

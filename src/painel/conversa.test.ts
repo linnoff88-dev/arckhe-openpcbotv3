@@ -1,4 +1,4 @@
-// Conversa do painel e "Novo terminal": desligados por padrão, texto limitado, pasta só dentro de ~/projetos.
+// Conversa do painel e "Novo terminal": desligados por padrêo, texto limitado, pasta só dentro de ~/projetos.
 import { mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -37,8 +37,8 @@ describe('conversa do painel', () => {
     expect(c.desde(1).length).toBe(1);
     expect(c.enviar(JSON.stringify({ texto: '' }), 't').status).toBe(400);
     expect(c.enviar(JSON.stringify({ texto: 'x'.repeat(4001) }), 't').status).toBe(413);
-    c.enviar(JSON.stringify({ texto: 'e esse erro?', contexto: 'detalhe aberto: Publicação', voz: true }), 't');
-    expect(entrou[1]).toContain('Na tela agora: detalhe aberto: Publicação');
+    c.enviar(JSON.stringify({ texto: 'e esse erro?', contexto: 'detalhe aberto: Publicaçêo', voz: true }), 't');
+    expect(entrou[1]).toContain('Na tela agora: detalhe aberto: Publicaçêo');
     expect(entrou[1]).toContain('voz alta');
     expect(c.desde(0).filter((x) => x.quem === 'voce').map((x) => x.texto)).toEqual(['status da máquina', 'e esse erro?']);
   });

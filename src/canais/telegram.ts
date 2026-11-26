@@ -18,7 +18,7 @@ export interface OpcoesTelegram {
   bus: Bus;
   log: (m: string) => void;
   agora: () => number;
-  /** Onde salvar anexos recebidos (padrão: store/anexos). */
+  /** Onde salvar anexos recebidos (padrêo: store/anexos). */
   dirAnexos?: string;
 }
 
@@ -27,7 +27,7 @@ export type Papel = 'responder' | 'observar' | 'ignorar';
 /**
  * Decide o que fazer com uma mensagem. `responder` vence `observar` (um chat
  * listado nos dois é chat de conversa). Lista de resposta vazia = o bot ainda
- * não foi restringido, então responde a quem falar com ele.
+ * nêo foi restringido, entêo responde a quem falar com ele.
  */
 export function papelDoChat(chatId: string, responder: string[], observar: string[]): Papel {
   if (responder.length === 0 && observar.length === 0) return 'responder';
@@ -73,11 +73,11 @@ export async function ligarTelegram(o: OpcoesTelegram): Promise<{ parar: () => P
   o.log(`[telegram] responde em: ${o.chatsResponder.join(', ') || '(qualquer chat)'} · observa: ${o.chatsObservar.join(', ') || '(nenhum)'}`);
   const bot = new Bot(o.token as string);
   const me = await bot.api.getMe();
-  // Chats ignorados são logados UMA vez por id: é assim que se descobre o
+  // Chats ignorados sêo logados UMA vez por id: é assim que se descobre o
   // chat_id de um grupo novo (docs/CONECTORES.md §3.3) sem ligar o observador.
   const jaLogados = new Set<string>();
 
-  // `message` (não `message:text`) para pegar também legenda de foto/vídeo —
+  // `message` (nêo `message:text`) para pegar também legenda de foto/vídeo —
   // em grupo é onde mora metade do que se quer lembrar.
   bot.on('message', async (ctx) => {
     let texto = ctx.message.text ?? ctx.message.caption ?? '';
@@ -90,7 +90,7 @@ export async function ligarTelegram(o: OpcoesTelegram): Promise<{ parar: () => P
         getFile: (id) => bot.api.getFile(id),
         buscar: async (url) => { const resp = await fetch(url); if (!resp.ok) throw new Error(`HTTP ${resp.status}`); return resp.arrayBuffer(); },
       });
-      o.log(`[telegram] anexo ${anexo.tipo} msg ${ctx.message.message_id}: ${r.caminho ?? `não baixado (${r.motivo})`}`);
+      o.log(`[telegram] anexo ${anexo.tipo} msg ${ctx.message.message_id}: ${r.caminho ?? `nêo baixado (${r.motivo})`}`);
       texto = [texto, linhaAnexo(anexo, r)].filter(Boolean).join('\n\n');
     }
     if (!texto) return;
@@ -113,7 +113,7 @@ export async function ligarTelegram(o: OpcoesTelegram): Promise<{ parar: () => P
 
   bot.catch((err) => {
     const e = err.error;
-    if (e instanceof GrammyError && e.error_code === 409) o.log('[telegram] 409 Conflict — outro processo usa este token. NÃO reiniciar em loop; verificar tokens.');
+    if (e instanceof GrammyError && e.error_code === 409) o.log('[telegram] 409 Conflict — outro processo usa este token. NêO reiniciar em loop; verificar tokens.');
     else if (e instanceof HttpError) o.log(`[telegram] rede: ${e.message}`);
     else o.log(`[telegram] erro: ${(e as Error).message}`);
   });
@@ -139,8 +139,8 @@ export async function ligarTelegram(o: OpcoesTelegram): Promise<{ parar: () => P
     for (const env of envios) {
       const recusa = motivoRecusa(env);
       if (recusa) {
-        o.log(`[telegram] arquivo não enviado ${env.caminho}: ${recusa}`);
-        try { await bot.api.sendMessage(chat, `⚠️ Não mandei ${basename(env.caminho)}: ${recusa}.`); } catch { /* sem rede */ }
+        o.log(`[telegram] arquivo nêo enviado ${env.caminho}: ${recusa}`);
+        try { await bot.api.sendMessage(chat, `⚠️ Nêo mandei ${basename(env.caminho)}: ${recusa}.`); } catch { /* sem rede */ }
         continue;
       }
       const arq = new InputFile(env.caminho);

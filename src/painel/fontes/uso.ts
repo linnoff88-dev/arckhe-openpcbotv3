@@ -30,9 +30,9 @@ export const coletarPortal = (d: DepsPainel) => coletar(d, 'portal');
 export function alertasUso(p: DadosUso | undefined): { chave: string; nivel: 'erro' | 'aviso'; texto: string }[] {
   if (!p) return [];
   const out: { chave: string; nivel: 'erro' | 'aviso'; texto: string }[] = [];
-  if (p.parado) out.push({ chave: 'uso:parado', nivel: 'aviso', texto: 'INEMA.PRO e Portal: o uso-inema não atualiza há mais de 30 h' });
+  if (p.parado) out.push({ chave: 'uso:parado', nivel: 'aviso', texto: 'INEMA.PRO e Portal: o uso-inema nêo atualiza há mais de 30 h' });
   for (const r of (Array.isArray(p.rotinas) ? p.rotinas : []) as Obj[]) {
-    if (r.estado === 'erro') out.push({ chave: `uso:rotina:${String(r.nome)}:${String(r.quando)}`, nivel: 'aviso', texto: `INEMA.PRO: a rotina ${String(r.nome)} falhou na última execução` });
+    if (r.estado === 'erro') out.push({ chave: `uso:rotina:${String(r.nome)}:${String(r.quando)}`, nivel: 'aviso', texto: `INEMA.PRO: a rotina ${String(r.nome)} falhou na última execuçêo` });
   }
   return out;
 }

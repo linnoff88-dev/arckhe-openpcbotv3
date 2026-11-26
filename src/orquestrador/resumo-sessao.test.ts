@@ -1,5 +1,5 @@
-// 3.12.6 — resumo de retomada: aos ~45 min parada a sessão ganha resumo (cache
-// quente); depois de 55 min o bot não retoma, abre sessão nova com o resumo.
+// 3.12.6 — resumo de retomada: aos ~45 min parada a sessêo ganha resumo (cache
+// quente); depois de 55 min o bot nêo retoma, abre sessêo nova com o resumo.
 import Database from 'better-sqlite3';
 import { describe, expect, it } from 'vitest';
 
@@ -25,7 +25,7 @@ function montar() {
 const resumidorFixo = (texto: string, chamadas: string[] = []): Resumidor => async (c) => { chamadas.push(c.session_id); return texto; };
 
 describe('resumo de retomada', () => {
-  it('antes de 40 min não resume; aos 45 min resume uma vez só', async () => {
+  it('antes de 40 min nêo resume; aos 45 min resume uma vez só', async () => {
     const { db, sessoes, relogio } = montar();
     sessoes.gravar(CHAT, 'lead', 's1');
     const chamadas: string[] = [];
@@ -38,7 +38,7 @@ describe('resumo de retomada', () => {
     expect(chamadas).toEqual(['s1']);
   });
 
-  it('passou da janela (cache já vencido) não resume', async () => {
+  it('passou da janela (cache já vencido) nêo resume', async () => {
     const { db, sessoes, relogio } = montar();
     sessoes.gravar(CHAT, 'lead', 's1');
     relogio.avancar(58 * MIN);
@@ -47,7 +47,7 @@ describe('resumo de retomada', () => {
     expect(chamadas).toEqual([]);
   });
 
-  it('chat com job de agente aberto não resume', async () => {
+  it('chat com job de agente aberto nêo resume', async () => {
     const { db, sessoes, relogio } = montar();
     sessoes.gravar(CHAT, 'lead', 's1');
     db.prepare(`INSERT INTO jobs (fila, kind, tarefa, input, status, chat_id, criado_em, disponivel_em) VALUES ('agente','agent','agente:lead','{}','running', ?, ?, ?)`)
@@ -58,7 +58,7 @@ describe('resumo de retomada', () => {
     expect(chamadas).toEqual([]);
   });
 
-  it('falha do resumidor não repete a cada minuto', async () => {
+  it('falha do resumidor nêo repete a cada minuto', async () => {
     const { db, sessoes, relogio } = montar();
     sessoes.gravar(CHAT, 'lead', 's1');
     relogio.avancar(45 * MIN);
@@ -70,7 +70,7 @@ describe('resumo de retomada', () => {
     expect(n).toBe(1);
   });
 
-  it('até 55 min retoma a sessão; depois abre nova com resumo e últimas mensagens', async () => {
+  it('até 55 min retoma a sessêo; depois abre nova com resumo e últimas mensagens', async () => {
     const { db, sessoes, relogio, turno } = montar();
     turno('user', 'faz o vídeo dos tornados');
     turno('assistant', 'Roteiro em ~/projetos/output/tornados/roteiro.md');
@@ -83,7 +83,7 @@ describe('resumo de retomada', () => {
     relogio.avancar(CACHE_SEG - 50 * MIN + 1);
     expect(sessoes.obter(CHAT, 'lead')).toBeUndefined();
     const b = sessoes.retomada(CHAT, 'lead')!;
-    expect(b).toContain('sessão nova');
+    expect(b).toContain('sessêo nova');
     expect(b).toContain('Pedido: tornados PR/SC. Falta: avatar.');
     expect(b).toContain('Nei: faz o vídeo dos tornados');
     expect(b).toContain('Bot: Roteiro em');
@@ -99,7 +99,7 @@ describe('resumo de retomada', () => {
     expect(b).toContain('Nei: oi');
   });
 
-  it('resumo de sessão antiga não vaza para a sessão seguinte', async () => {
+  it('resumo de sessêo antiga nêo vaza para a sessêo seguinte', async () => {
     const { db, sessoes, relogio } = montar();
     sessoes.gravar(CHAT, 'lead', 's1');
     relogio.avancar(45 * MIN);
@@ -109,7 +109,7 @@ describe('resumo de retomada', () => {
     expect(sessoes.retomada(CHAT, 'lead') ?? '').not.toContain('RESUMO-S1');
   });
 
-  it('/novo depois da sessão e pausa > 24 h: sem retomada', () => {
+  it('/novo depois da sessêo e pausa > 24 h: sem retomada', () => {
     const { sessoes, relogio, turno } = montar();
     turno('user', 'oi');
     sessoes.gravar(CHAT, 'lead', 's1');

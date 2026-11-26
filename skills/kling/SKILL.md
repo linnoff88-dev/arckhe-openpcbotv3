@@ -1,6 +1,6 @@
 ---
 name: kling
-description: Gera imagem e vídeo com o Kling AI pelo CLI oficial (conta Pro do Nei, já logada). Aceita imagem LOCAL no image-to-video (upload automático). Use quando o usuário citar "kling", pedir vídeo cinematográfico, animar uma foto com o Kling, ou personagem falando com áudio nativo. Toda geração é paga e não cancela — nada de job de teste.
+description: Gera imagem e vídeo com o Kling AI pelo CLI oficial (conta Pro do Nei, já logada). Aceita imagem LOCAL no image-to-video (upload automático). Use quando o usuário citar "kling", pedir vídeo cinematográfico, animar uma foto com o Kling, ou personagem falando com áudio nativo. Toda geraçêo é paga e nêo cancela — nada de job de teste.
 ---
 
 # Kling AI
@@ -17,11 +17,11 @@ bash skills/kling/kling.sh i2v "<prompt>" --img <arquivo|URL> [--fim <img>] [--s
 bash skills/kling/kling.sh status <generation_id>
 ```
 
-## Regras que não se negocia
+## Regras que nêo se negocia
 
-1. **Toda geração é cobrada e não cancela.** Não dispare job de teste. Na dúvida sobre um
+1. **Toda geraçêo é cobrada e nêo cancela.** Nêo dispare job de teste. Na dúvida sobre um
    parâmetro, pergunte ao usuário antes de submeter.
-2. **O servidor entrega 4K por padrão** — em vídeo e em imagem. O wrapper força barato: `720p` no
+2. **O servidor entrega 4K por padrêo** — em vídeo e em imagem. O wrapper força barato: `720p` no
    vídeo (`--res`) e `1k` na imagem (`KLING_IMG_RES`). 1080p ou 4K só quando o usuário pedir
    explicitamente. Repare que o parâmetro tem nome diferente nos dois: `resolution` no vídeo,
    `img_resolution` na imagem.
@@ -35,32 +35,32 @@ bash skills/kling/kling.sh status <generation_id>
 ## i2v aceita arquivo local
 
 Diferente da maioria, o CLI faz upload sozinho: `--img /caminho/foto.png` funciona. Foto que chega
-pelo Telegram pode ir direto. Imagem precisa ser PNG/JPG, abaixo de 4K, ≤30MB, proporção não mais
+pelo Telegram pode ir direto. Imagem precisa ser PNG/JPG, abaixo de 4K, ≤30MB, proporçêo nêo mais
 estreita que 1:2.
 
-## Escolha do modelo e o limite de duração
+## Escolha do modelo e o limite de duraçêo
 
 Em vídeo, sem `--model` o wrapper usa **`kling-video-v3_0_omni`** (`KLING_VIDEO_MODEL` muda).
 Motivo: o flag `--omni` do CLI resolve para `kling-video-o1`, que **trava em 10s** e recusa
 `--seg 15` com HTTP 400.
 
-| Modelo | Duração máxima |
+| Modelo | Duraçêo máxima |
 |---|---|
 | `kling-video-v2_5`, `kling-video-v2_6` | só 5 ou 10 |
 | `kling-video-o1` | 3 a 10 |
 | `kling-video-v3_0`, `v3_0_omni`, `v3_0_turbo` | 3 a 15 |
 
-**Nenhum modelo passa de 15s por geração.** Vídeo mais longo é montagem de vários clipes.
-Para escolher outro, rode `modelos` e passe o nome canônico — não invente nome nem valor.
+**Nenhum modelo passa de 15s por geraçêo.** Vídeo mais longo é montagem de vários clipes.
+Para escolher outro, rode `modelos` e passe o nome canônico — nêo invente nome nem valor.
 
 ## Onde está o resto
 
 - `~/projetos/klingaimcp` — guia operacional do MCP/CLI, modelos, limites e créditos.
 - `~/projetos/klingai-nei` — defaults pessoais e o pipeline de **dublagem timeada** (`scripts/dub3.py`):
-  o Kling não aceita áudio de entrada, então lip-sync com a voz do Nei é dublagem por cima, guiada
+  o Kling nêo aceita áudio de entrada, entêo lip-sync com a voz do Nei é dublagem por cima, guiada
   pelos timestamps do áudio nativo.
 
 ## Saída
 
-`~/projetos/output/klingaimcp/` por padrão (`KLING_OUT_DIR` muda). Para entregar no Telegram, use
+`~/projetos/output/klingaimcp/` por padrêo (`KLING_OUT_DIR` muda). Para entregar no Telegram, use
 `[SEND_FILE:/caminho/arquivo.mp4]`.

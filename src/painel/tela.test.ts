@@ -15,7 +15,7 @@ import { caminhosPadrao, type DepsPainel } from './tipos.js';
 import { Cache } from './util.js';
 
 type Desenho = { tile: (d: unknown, g: unknown) => { frase: string; corpo: string }; detalhe: (d: unknown, g: unknown) => string };
-const cliente = new Function(`${JS_AJUDA}\nvar NOMES={producao:'Produção',bots:'Bots'};function tok(){return'x'}\n${JS_GRUPOS}\nreturn {G:G,E:E};`)() as { G: Record<string, Desenho>; E: { modo: string } };
+const cliente = new Function(`${JS_AJUDA}\nvar NOMES={producao:'Produçêo',bots:'Bots'};function tok(){return'x'}\n${JS_GRUPOS}\nreturn {G:G,E:E};`)() as { G: Record<string, Desenho>; E: { modo: string } };
 
 const T = Math.floor(Date.now() / 1000);
 const DADOS: Record<string, unknown> = {

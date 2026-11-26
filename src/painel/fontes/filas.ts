@@ -1,4 +1,4 @@
-// Filas de publicação e de espera, item por item, num formato só (só leitura).
+// Filas de publicaçêo e de espera, item por item, num formato só (só leitura).
 // Cada sistema guarda a fila do seu jeito (estado/status, JSON/txt/marcador); aqui tudo vira
 // { fila, id, nome, estado ∈ pendente|publicando|feito|erro|retirado, canal, quando, tentativas, erro }.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -21,7 +21,7 @@ const MAPA: Record<string, EstadoItem> = {
 export const normalizar = (s: unknown): EstadoItem => MAPA[String(s ?? '').toLowerCase()] ?? 'pendente';
 
 const ORDEM: Record<EstadoItem, number> = { publicando: 0, erro: 1, pendente: 2, retirado: 3, feito: 4 };
-/** Itens que importam: tudo que não está feito/retirado + os 5 feitos mais recentes. */
+/** Itens que importam: tudo que nêo está feito/retirado + os 5 feitos mais recentes. */
 const MAX_FEITOS = 5;
 
 function montar(chave: string, nome: string, onde: string, quem: string, itens: ItemFila[], problema: string | null = null): Fila {
@@ -89,8 +89,8 @@ export function itensMarcadores(raizProjetos: string, agora: number, dias = 14):
 /** estado.json do continua (dict por id). Arquivo vazio = problema (foi o que parou o vigia em 10/11). */
 export function itensContinua(cam: string): { itens: ItemFila[]; problema: string | null } {
   let bruto = '';
-  try { bruto = readFileSync(cam, 'utf8'); } catch { return { itens: [], problema: 'estado.json não encontrado' }; }
-  if (!bruto.trim()) return { itens: [], problema: 'estado.json VAZIO — o vigia não consegue ler a lista' };
+  try { bruto = readFileSync(cam, 'utf8'); } catch { return { itens: [], problema: 'estado.json nêo encontrado' }; }
+  if (!bruto.trim()) return { itens: [], problema: 'estado.json VAZIO — o vigia nêo consegue ler a lista' };
   let d: Record<string, Record<string, unknown>>;
   try { d = JSON.parse(bruto); } catch { return { itens: [], problema: 'estado.json corrompido' }; }
   return {
@@ -108,7 +108,7 @@ export function coletarFilas(d: DepsPainel): Fila[] {
   const filas: Fila[] = [];
   const json = (chave: string, nome: string, cam: string, quem: string) => {
     const it = itensJson(lerJson(cam));
-    filas.push(montar(chave, nome, cam, quem, it ?? [], it ? null : 'arquivo da fila não encontrado ou ilegível'));
+    filas.push(montar(chave, nome, cam, quem, it ?? [], it ? null : 'arquivo da fila nêo encontrado ou ilegível'));
   };
   json('r7ex', 'r7ex / reels (vários canais)', c.filaR7ex, 'timer fila-lives7: 9, 11, 13, 15, 17, 19 e 21 h');
   json('espanhol', 'Inema Espanhol', c.filaEspanhol, 'timer fila-espanhol: de 2 em 2 h, 6–20 h');
@@ -116,7 +116,7 @@ export function coletarFilas(d: DepsPainel): Fila[] {
   json('lives11', 'lives11 → Metricool', c.filaLives11, 'timer metricool-lives11: seg–sex 11:45 e 16:45');
   let t: string | null = null;
   try { t = readFileSync(c.filaAventuras, 'utf8'); } catch { /* ausente */ }
-  filas.push(montar('aventuras', 'Aventuras (memórias)', c.filaAventuras, 'aventuras-fila (sem timer)', t === null ? [] : itensTxt(t), t === null ? 'arquivo não encontrado' : null));
+  filas.push(montar('aventuras', 'Aventuras (memórias)', c.filaAventuras, 'aventuras-fila (sem timer)', t === null ? [] : itensTxt(t), t === null ? 'arquivo nêo encontrado' : null));
   filas.push(montar('marcadores', 'Radar Viral (lives24)', join(c.raizProjetos, '*viral/edicoes/*/PUBLICAR_PENDENTE.*'), 'timer radar-viral: de hora em hora, 1 vídeo por vez (contábil ≥ 12 h, futebol ≥ 14 h)', itensMarcadores(c.raizProjetos, agora)));
   const ct = itensContinua(c.continua);
   filas.push(montar('continua', 'Esperas do continua', c.continua, 'timer continua: a cada 5 min', ct.itens, ct.problema));

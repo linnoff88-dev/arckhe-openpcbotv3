@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Operação da Evolution do v3 (instância "pessoal"). Lê a chave de evolution/.env, nunca a imprime.
+"""Operaçêo da Evolution do v3 (instância "pessoal"). Lê a chave de evolution/.env, nunca a imprime.
 
   python3 evolution/evo.py criar     # cria a instância com grupos ignorados e sem histórico
   python3 evolution/evo.py qr        # mostra o QR no terminal (e salva evolution/qr.png) para ler no celular
@@ -53,7 +53,7 @@ def estado():
     _, lista = chamar('GET', f'/instance/fetchInstances?instanceName={INST}')
     i = lista[0] if isinstance(lista, list) and lista else {}
     dono = (i.get('ownerJid') or '').split('@')[0]
-    print('conexão:', i.get('connectionStatus'), '· número:', (dono[:4] + '…' + dono[-2:]) if dono else '(falta ler o QR)')
+    print('conexêo:', i.get('connectionStatus'), '· número:', (dono[:4] + '…' + dono[-2:]) if dono else '(falta ler o QR)')
     _, cfg = chamar('GET', f'/settings/find/{INST}')
     print('config:', {k: cfg.get(k) for k in CONFIG})
 
@@ -148,7 +148,7 @@ def _telegram_v3(texto):
 
 def grupos():
     """Lista numerada dos grupos (só nomes e nº de pessoas, nenhuma mensagem) → bot v3 + evolution/grupos.json.
-    Os nomes não saem no terminal."""
+    Os nomes nêo saem no terminal."""
     s, d = chamar('GET', f'/group/fetchAllGroups/{INST}?getParticipants=false')
     if s != 200 or not isinstance(d, list):
         sys.exit(f'falhou: HTTP {s}')

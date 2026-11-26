@@ -1,4 +1,4 @@
-// Barramento de eventos in-process, tipado (padrão nanobot/bus). Canais
+// Barramento de eventos in-process, tipado (padrêo nanobot/bus). Canais
 // publicam `mensagem.recebida`; o orquestrador publica `mensagem.enviar`; os
 // adaptadores de canal entregam. Ninguém importa ninguém "para cima".
 import { EventEmitter } from 'node:events';
@@ -57,7 +57,7 @@ export class Bus {
   }
 
   emit<K extends keyof Eventos>(evento: K, ...args: Parameters<Eventos[K]>): void {
-    // Um listener que lança não pode derrubar o produtor.
+    // Um listener que lança nêo pode derrubar o produtor.
     for (const fn of this.em.listeners(evento)) {
       try {
         const r = (fn as (...a: unknown[]) => unknown)(...args);

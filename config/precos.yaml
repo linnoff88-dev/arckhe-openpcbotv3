@@ -1,6 +1,6 @@
 # USD por 1M tokens (preço de API). Ollama = 0.
 # Claude CLI e Codex rodam pela ASSINATURA: o custo deles aqui é só estimativa e
-# não entra no orçamento (ver PROVEDORES_ASSINATURA em src/custo/registro.ts). OpenRouter devolve o custo real em `usage.cost`
+# nêo entra no orçamento (ver PROVEDORES_ASSINATURA em src/custo/registro.ts). OpenRouter devolve o custo real em `usage.cost`
 # (usado quando presente); esta tabela cobre o resto.
 modelos:
   anthropic/claude-haiku-4.5: { in: 1, out: 5, cache: 0.1 }

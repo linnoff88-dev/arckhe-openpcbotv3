@@ -28,7 +28,7 @@ export class Alertas {
     return true;
   }
 
-  /** Limpa o cooldown quando a condição normalizou (para avisar de novo se voltar). */
+  /** Limpa o cooldown quando a condiçêo normalizou (para avisar de novo se voltar). */
   resolver(chave: string): void {
     this.ultimo.delete(chave);
   }

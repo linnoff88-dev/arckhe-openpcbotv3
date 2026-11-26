@@ -1,12 +1,12 @@
-// Situação do chat respondida por CÓDIGO (padrão Hermes `/agents` e OpenClaw
-// inline shortcuts): "qual situação?" com job rodando lê a fila, sem modelo.
-// E a trava da rota direta (padrão Agent Zero: turno sem ferramenta não pode
-// terminar em promessa) — resposta local que promete ação sobe para o agente.
+// Situaçêo do chat respondida por CÓDIGO (padrêo Hermes `/agents` e OpenClaw
+// inline shortcuts): "qual situaçêo?" com job rodando lê a fila, sem modelo.
+// E a trava da rota direta (padrêo Agent Zero: turno sem ferramenta nêo pode
+// terminar em promessa) — resposta local que promete açêo sobe para o agente.
 import type { FilaSqlite } from '../fila/store.js';
 import type { Job } from '../fila/types.js';
 
-/** Pergunta curta de andamento: "qual situação?", "e aí, terminou?", "como está o vídeo?". */
-const STATUS_RE = /(?<![\p{L}\p{N}])(situa[çc][ãa]o|status|andamento|progresso|terminou|acabou|j[áa] foi|ficou pronto|como (?:est[áa]|t[áa]|anda|vai)|cad[êe]|e a[íi])(?![\p{L}\p{N}])/iu;
+/** Pergunta curta de andamento: "qual situaçêo?", "e aí, terminou?", "como está o vídeo?". */
+const STATUS_RE = /(?<![\p{L}\p{N}])(situa[çc][êa]o|status|andamento|progresso|terminou|acabou|j[áa] foi|ficou pronto|como (?:est[áa]|t[áa]|anda|vai)|cad[êe]|e a[íi])(?![\p{L}\p{N}])/iu;
 
 export function ehPerguntaStatus(texto: string): boolean {
   const t = texto.trim();
@@ -29,7 +29,7 @@ export function pedidoDe(job: Job): string {
   } catch { return ''; }
 }
 
-/** Tarefas internas com nome legível no quadro de situação. */
+/** Tarefas internas com nome legível no quadro de situaçêo. */
 const NOMES: Record<string, string> = {
   'apos-agente': 'mensagem sua esperando a vez',
   responder: 'mensagem sua na fila',
@@ -41,7 +41,7 @@ function minutos(seg: number): string {
   return m < 1 ? 'menos de 1 min' : `${m} min`;
 }
 
-/** Texto do quadro de situação. Lista vazia → null (quem chama segue o fluxo normal). */
+/** Texto do quadro de situaçêo. Lista vazia → null (quem chama segue o fluxo normal). */
 export function textoSituacao(jobs: Job[], agora: number): string | null {
   if (!jobs.length) return null;
   const linhas = jobs.map((j) => {
@@ -50,12 +50,12 @@ export function textoSituacao(jobs: Job[], agora: number): string | null {
     const p = pedidoDe(j);
     return `• #${j.id} ${quem} — ${estado}${p ? `\n  pedido: "${p.slice(0, 100)}${p.length > 100 ? '…' : ''}"` : ''}`;
   });
-  return `📋 Situação agora (lida da fila, sem modelo):\n${linhas.join('\n')}\n\nAviso aqui quando terminar. /status <número> mostra o detalhe.`;
+  return `📋 Situaçêo agora (lida da fila, sem modelo):\n${linhas.join('\n')}\n\nAviso aqui quando terminar. /status <número> mostra o detalhe.`;
 }
 
 /**
  * Aviso de job de agente LONGO ainda rodando (heartbeat de 30 min, 3.8.5): com
- * teto de produção de horas, silêncio parecia travamento. Só agente:* (o
+ * teto de produçêo de horas, silêncio parecia travamento. Só agente:* (o
  * especialista consulta:* é parte de outro pedido) e só passados `minimoSeg`.
  */
 export function avisosAindaRodando(jobs: Job[], agora: number, minimoSeg = 25 * 60): { canal: string; chatId: string; texto: string }[] {
@@ -78,12 +78,12 @@ export function avisosAindaRodando(jobs: Job[], agora: number, minimoSeg = 25 * 
 export const MARCA_ESCALAR = '[ESCALAR]';
 
 export const REGRA_ROTA_DIRETA = `[Rota direta — SEM ferramentas]
-Você não consegue ler arquivos, rodar comandos, consultar projetos, jobs, sites nem nada fora desta conversa.
-Nunca prometa uma ação ("vou verificar", "vou olhar", "já te retorno"). Se a resposta exige consultar ou fazer algo, responda APENAS ${MARCA_ESCALAR} e nada mais — o agente com ferramentas assume.`;
+Você nêo consegue ler arquivos, rodar comandos, consultar projetos, jobs, sites nem nada fora desta conversa.
+Nunca prometa uma açêo ("vou verificar", "vou olhar", "já te retorno"). Se a resposta exige consultar ou fazer algo, responda APENAS ${MARCA_ESCALAR} e nada mais — o agente com ferramentas assume.`;
 
 const PROMESSA_RE = /\b(?:vou|irei|vamos|deixa eu|deixe-me|deixa-me|j[áa] vou|estou indo)\s+(?:j[áa]\s+|agora\s+|rapidamente\s+)?(?:verificar|checar|conferir|olhar|dar uma olhada|ver|analisar|buscar|procurar|consultar|investigar|rodar|executar|abrir|ler|pesquisar|levantar|apurar|acompanhar|averiguar)\b|\bj[áa] (?:te )?(?:retorno|volto|aviso)\b|\bum momento\b|\baguarde\b/i;
 
-/** Resposta local que é promessa sem ação (ou pediu escalada) → não envia, sobe para o agente. */
+/** Resposta local que é promessa sem açêo (ou pediu escalada) → nêo envia, sobe para o agente. */
 export function deveEscalar(resposta: string): boolean {
   return resposta.includes(MARCA_ESCALAR) || PROMESSA_RE.test(resposta);
 }

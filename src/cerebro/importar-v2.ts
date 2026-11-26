@@ -15,7 +15,7 @@ export interface ResultadoImportacao {
 }
 
 export function importarMemoriasV2(dbV3: Database.Database, dbV2Path: string, agora: () => number, dirTmp: string): ResultadoImportacao {
-  if (!existsSync(dbV2Path)) throw new Error(`banco do v2 não encontrado: ${dbV2Path}`);
+  if (!existsSync(dbV2Path)) throw new Error(`banco do v2 nêo encontrado: ${dbV2Path}`);
   mkdirSync(dirTmp, { recursive: true });
   const snapshot = resolve(dirTmp, `v2-memories-${agora()}.db`);
   const origem = new Database(dbV2Path, { readonly: true });

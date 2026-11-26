@@ -1,11 +1,11 @@
 // Quadro do chat: o MESMO retrato do momento para roteador, qwen, Claude e Codex.
 // Montado por código na hora de cada chamada, lendo a fila — nunca guardado,
-// para não ficar velho (bot reiniciado, job morto já aparecem certos).
+// para nêo ficar velho (bot reiniciado, job morto já aparecem certos).
 import type { FilaSqlite } from '../fila/store.js';
 import type { Job } from '../fila/types.js';
 import { jobsAbertos, pedidoDe } from './situacao.js';
 
-/** Tarefas que são trabalho de agente (não poll interno nem cron). */
+/** Tarefas que sêo trabalho de agente (nêo poll interno nem cron). */
 export function ehJobDeAgente(j: Job): boolean {
   return /^(agente:|consulta:|agente-lead$)/.test(j.tarefa);
 }
@@ -31,7 +31,7 @@ function ultimaEntrega(fila: FilaSqlite, flowRef: string): Job | undefined {
 }
 
 /**
- * Bloco `[Situação deste chat]` (≤ 6 linhas). `proprio` = id do job que vai
+ * Bloco `[Situaçêo deste chat]` (≤ 6 linhas). `proprio` = id do job que vai
  * ler o quadro (o agente se vê como "você está nesta").
  */
 export function quadroDoChat(fila: FilaSqlite, flowRef: string | null, agora: number, proprio?: number): string {
@@ -43,7 +43,7 @@ export function quadroDoChat(fila: FilaSqlite, flowRef: string | null, agora: nu
   const ativo = abertos.find((j) => j.id === proprio) ?? abertos[0] ?? entrega;
   const assunto = ativo ? curto(pedidoDe(ativo), 90) : '';
 
-  const l: string[] = [`[Situação deste chat — ${hora(agora)}, lida da fila agora]`];
+  const l: string[] = [`[Situaçêo deste chat — ${hora(agora)}, lida da fila agora]`];
   l.push(`Assunto ativo: ${assunto || '(nenhum trabalho de agente recente)'}`);
   if (proprio) l.push(`Você está executando o job #${proprio}.`);
   l.push(rodando.length ? `Rodando: ${rodando.map((j) => `#${j.id} ${quem(j)} há ${Math.max(0, Math.round((agora - (j.iniciado_em ?? j.criado_em)) / 60))} min — "${curto(pedidoDe(j), 60)}"`).join('; ')}` : 'Rodando: nada');

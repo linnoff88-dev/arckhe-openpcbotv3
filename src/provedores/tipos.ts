@@ -23,7 +23,7 @@ export interface RespostaLLM {
   tokensIn: number;
   tokensOut: number;
   tokensCache?: number;
-  /** Custo informado pelo provedor (OpenRouter devolve); senão calculamos. */
+  /** Custo informado pelo provedor (OpenRouter devolve); senêo calculamos. */
   custoUsdInformado?: number;
 }
 

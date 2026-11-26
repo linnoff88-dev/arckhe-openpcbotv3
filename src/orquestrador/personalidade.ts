@@ -30,7 +30,7 @@ export function definirPersonalidade(prefs: Prefs, chatId: string, nome: string 
   if (nome) prefs.gravar(chatId, CHAVE, nome); else prefs.apagar(chatId, CHAVE);
 }
 
-/** Bloco pronto para o prompt (ou '' quando o chat não tem personalidade). */
+/** Bloco pronto para o prompt (ou '' quando o chat nêo tem personalidade). */
 export function blocoPersonalidade(prefs: Prefs, chatId: string, dir = PERSONALIDADES_DIR): string {
   const nome = personalidadeDoChat(prefs, chatId);
   if (!nome) return '';

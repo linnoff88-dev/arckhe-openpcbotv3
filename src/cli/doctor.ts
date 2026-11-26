@@ -1,5 +1,5 @@
 // `npm run doctor`: checa env, banco, Ollama, tokens, binários, RAM, v2, unit.
-// Não muda nada. Sai com 1 se algo crítico falhar. `--deep` acrescenta os
+// Nêo muda nada. Sai com 1 se algo crítico falhar. `--deep` acrescenta os
 // probes sintéticos de `doctor-deep.ts` (esses mandam mensagem e enfileiram job).
 import { execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -54,16 +54,16 @@ export async function doctor(): Promise<Item[]> {
   }
   add('ollama serve paralelo', !(sh('pgrep -c -x ollama') && Number(sh('pgrep -c -x ollama')) > 1), `${sh('pgrep -c -x ollama') ?? 0} processo(s)`);
 
-  add('claude CLI', !!sh(`${cfg.claudeBin} --version`), sh(`${cfg.claudeBin} --version`) ?? 'não encontrado', true);
-  add('codex CLI', !!sh(`${cfg.codexBin} --version`), sh(`${cfg.codexBin} --version`) ?? 'não encontrado');
+  add('claude CLI', !!sh(`${cfg.claudeBin} --version`), sh(`${cfg.claudeBin} --version`) ?? 'nêo encontrado', true);
+  add('codex CLI', !!sh(`${cfg.codexBin} --version`), sh(`${cfg.codexBin} --version`) ?? 'nêo encontrado');
   add('age (backup cifrado)', !!sh('age --version'), sh('age --version') ?? 'ausente — backup cai para gzip');
   add('v2 ativo', sh('systemctl --user is-active openpcbot') === 'active', sh('systemctl --user is-active openpcbot') ?? '?');
-  add('v3 unit', sh('systemctl --user is-active openpcbotv3') === 'active', sh('systemctl --user is-active openpcbotv3') ?? 'não instalado');
+  add('v3 unit', sh('systemctl --user is-active openpcbotv3') === 'active', sh('systemctl --user is-active openpcbotv3') ?? 'nêo instalado');
   const mm = sh('systemctl --user show openpcbotv3 -p MemoryMax --value');
   add('v3 MemoryMax', !!mm && mm !== 'infinity', mm ?? '-');
   add('porta livre/ocupada', true, `${cfg.porta}: ${(sh(`ss -ltn | grep -c ':${cfg.porta} ' || true`) ?? '0') === '0' ? 'livre' : 'em uso (v3 rodando?)'}`);
   add('banco v3', existsSync(cfg.dbPath), cfg.dbPath);
-  add('banco v2 (importação)', existsSync(resolve(RAIZ_V2, 'store/openpcbot.db')), resolve(RAIZ_V2, 'store/openpcbot.db'));
+  add('banco v2 (importaçêo)', existsSync(resolve(RAIZ_V2, 'store/openpcbot.db')), resolve(RAIZ_V2, 'store/openpcbot.db'));
   const contas = await contasConfiguradas();
   add('conectores Google (contas)', contas !== null && contas.length > 0,
       contas === null ? 'contas.json ausente — ver docs/CONECTORES.md' : contas.join(', ') || 'nenhuma');

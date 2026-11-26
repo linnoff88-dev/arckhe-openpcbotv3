@@ -37,7 +37,7 @@ function deps(p: Partial<DepsPainel> = {}): DepsPainel {
 afterAll(() => fecharAccbot());
 
 describe('agregador', () => {
-  it('com TODAS as fontes ausentes não quebra e não inventa alerta de fonte ausente', async () => {
+  it('com TODAS as fontes ausentes nêo quebra e nêo inventa alerta de fonte ausente', async () => {
     const p = await montarPainel(deps());
     expect(Object.keys(p.grupos).sort()).toEqual(['apis', 'bots', 'creditos', 'escada', 'esperando', 'inemaccbot', 'inemapro', 'maquina', 'pay', 'portal', 'producao', 'publicacao', 'radar', 'sites', 'tendencias', 'terminais', 'v2', 'v3', 'vagas', 'vps']);
     for (const g of Object.values(p.grupos)) { expect(g.ok).toBe(true); expect(typeof g.gerado_em).toBe('number'); }
@@ -77,7 +77,7 @@ describe('parser tolerante do histórico do yt-pubx', () => {
     expect(r?.por_estado).toEqual({ erro: 2, pendente: 1, feito: 1 });
     expect(r?.erros_recentes.map((e) => e.id)).toEqual(['b']);
     expect(r?.proximo).toBe('próximo');
-    expect(resumirFila('x', 'não é lista', AGORA)).toBeNull();
+    expect(resumirFila('x', 'nêo é lista', AGORA)).toBeNull();
   });
 });
 
@@ -99,7 +99,7 @@ describe('rodadas', () => {
     expect(por.saude.resultado).toBe('falhou');
     expect(por['sem-ts']).toBeUndefined();
   });
-  it('rodada aberta que começou antes do boot é interrompida, não presa', () => {
+  it('rodada aberta que começou antes do boot é interrompida, nêo presa', () => {
     const boot = Date.parse('2026-11-09T18:00:00') / 1000;
     const r = montarRodadas([
       { ts: '2026-11-09T17:00:00', unidade: 'finviral', fase: 'inicio' },
@@ -129,7 +129,7 @@ function gruposBase(): GruposColetados {
 }
 
 describe('regras de alerta', () => {
-  it('tudo normal = nenhum alerta (GPU antiga, serviço desconhecido e limite 50% não alertam)', () => {
+  it('tudo normal = nenhum alerta (GPU antiga, serviço desconhecido e limite 50% nêo alertam)', () => {
     expect(avaliarAlertas(gruposBase(), AGORA)).toEqual([]);
   });
 
@@ -151,7 +151,7 @@ describe('regras de alerta', () => {
       'memoria:baixa', `reinicio:${AGORA - 3600}`, 'rodada-falhou:clima:e9', `rodada-presa:finviral:${AGORA - 6000}`, 'servico:inemaccbot',
       'site-fora:inema.vip', 'terminal-interrompido:s1',
     ].sort());
-    // Chave sem número que varia: a mesma condição com outro valor dá a mesma chave.
+    // Chave sem número que varia: a mesma condiçêo com outro valor dá a mesma chave.
     (g.maquina.dados.disco as { usado_pct: number }).usado_pct = 95;
     expect(avaliarAlertas(g as unknown as GruposColetados, AGORA).filter((a) => a.chave === 'disco:raiz')).toHaveLength(1);
   });
@@ -219,7 +219,7 @@ describe('POST /api/vagas', () => {
 });
 
 describe('inemaccbot.db', () => {
-  it('aberto SÓ leitura: escrita falha e arquivo inexistente não é criado', () => {
+  it('aberto SÓ leitura: escrita falha e arquivo inexistente nêo é criado', () => {
     const dir = mkdtempSync(join(tmpdir(), 'painel-accbot-'));
     const arq = join(dir, 'inemaccbot.db');
     const w = new Database(arq);

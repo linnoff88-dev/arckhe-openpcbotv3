@@ -7,7 +7,7 @@ export interface SaidaCli {
   tokensCache?: number;
 }
 
-/** Saída JSON do `claude -p --output-format json`; cai para texto se não for JSON. */
+/** Saída JSON do `claude -p --output-format json`; cai para texto se nêo for JSON. */
 export function interpretarSaidaCli(bruto: string): SaidaCli {
   const t = bruto.trim();
   try {

@@ -12,13 +12,13 @@ import { agenteDo, complementoEspera, ehCancelar, jobAlvo, parsearTriagem } from
 describe('triagem', () => {
   it('cancelar só com pedido claro', () => {
     for (const t of ['para', 'Cancela tudo!', 'esquece isso', 'pare agora.']) expect(ehCancelar(t)).toBe(true);
-    for (const t of ['para quando fica pronto?', 'cancela a assinatura do HeyGen e me avisa', 'não para não']) expect(ehCancelar(t)).toBe(false);
+    for (const t of ['para quando fica pronto?', 'cancela a assinatura do HeyGen e me avisa', 'nêo para nêo']) expect(ehCancelar(t)).toBe(false);
   });
 
   it('parser: false explícito = outro assunto; lixo = mesmo assunto', () => {
     expect(parsearTriagem('{"mesmo":false,"motivo":"outro pedido"}')).toEqual({ mesmo: false, motivo: 'outro pedido' });
     expect(parsearTriagem('{"mesmo":true}').mesmo).toBe(true);
-    expect(parsearTriagem('não sei').mesmo).toBe(true);
+    expect(parsearTriagem('nêo sei').mesmo).toBe(true);
   });
 });
 
@@ -47,7 +47,7 @@ describe('fila: alvo, agente e quadro', () => {
     expect(agenteDo(l)).toBe('research');
   });
 
-  it('com especialista consultando, complemento espera (não roda antes do pedido)', () => {
+  it('com especialista consultando, complemento espera (nêo roda antes do pedido)', () => {
     const c = enf('consulta:research', { texto: 'pedido A' });
     const l = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'agente-lead', input: JSON.stringify({ entrada: { agente: 'lead', texto: 'pedido A' }, consultas: [c.id] }), chat_id: 1, max_tentativas: 1, flow_ref: 'telegram:1' });
     expect(complementoEspera([c, l])).toBe(true);

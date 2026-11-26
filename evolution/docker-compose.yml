@@ -1,6 +1,6 @@
 # Evolution API v2 (WhatsApp pessoal do Nei) para o canal whatsapp do v3 — 3.35.17.
 #   cd evolution && docker compose up -d        (segredos em evolution/.env, fora do git)
-# Base: atende-leads (mesma imagem e o mesmo bloco "não guardar nada").
+# Base: atende-leads (mesma imagem e o mesmo bloco "nêo guardar nada").
 # - Evolution só em 127.0.0.1:18095; Postgres e Redis sem porta no host.
 # - Nenhuma mensagem, contato, conversa ou histórico gravado no banco da Evolution.
 # - Webhook vai para o ouvinte próprio do v3 no gateway desta rede (10.95.31.1:3144),

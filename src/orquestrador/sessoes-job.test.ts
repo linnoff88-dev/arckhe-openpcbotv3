@@ -1,5 +1,5 @@
-// 3.8.5 — /novo em ordem, sessão por job (/job N), teto por tipo de pedido,
-// vigia de sessão retomada muda e aviso de "ainda rodando" (incidente 11/10/2026).
+// 3.8.5 — /novo em ordem, sessêo por job (/job N), teto por tipo de pedido,
+// vigia de sessêo retomada muda e aviso de "ainda rodando" (incidente 11/10/2026).
 import Database from 'better-sqlite3';
 import { mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -38,7 +38,7 @@ const jobAgente = (fila: FilaSqlite, texto: string, chat = CHAT) => fila.enfilei
 });
 
 describe('timeoutDoPedido', () => {
-  it('produção (vídeo, 9:16, publicar, refazer) ganha horas; conversa fica em 20 min', () => {
+  it('produçêo (vídeo, 9:16, publicar, refazer) ganha horas; conversa fica em 20 min', () => {
     expect(timeoutDoPedido('quero que refaça esse vídeo, 16 por 9 e 9 por 16')).toBe(TIMEOUT_PRODUCAO_MS);
     expect(timeoutDoPedido('faça um vídeo 9 por 16 viral')).toBe(TIMEOUT_PRODUCAO_MS);
     expect(timeoutDoPedido('publique no portal')).toBe(TIMEOUT_PRODUCAO_MS);
@@ -48,13 +48,13 @@ describe('timeoutDoPedido', () => {
 });
 
 describe('transcriptDe', () => {
-  it('segue o slug do claude (não-alfanumérico vira -)', () => {
+  it('segue o slug do claude (nêo-alfanumérico vira -)', () => {
     expect(transcriptDe('/home/n/projetos', 'abc', '/home/n')).toBe('/home/n/.claude/projects/-home-n-projetos/abc.jsonl');
   });
 });
 
 describe('Sessoes com /novo em ordem', () => {
-  it('job de antes segue na velha e não grava por cima; job de depois começa nova e passa a ser retomado', () => {
+  it('job de antes segue na velha e nêo grava por cima; job de depois começa nova e passa a ser retomado', () => {
     const { sessoes, relogio } = montar();
     sessoes.gravar(CHAT, 'lead', 'velha', 1000);
     const criadoAntes = relogio.agora();
@@ -65,7 +65,7 @@ describe('Sessoes com /novo em ordem', () => {
 
     expect(sessoes.obter(CHAT, 'lead', criadoAntes)).toBe('velha');
     expect(sessoes.obter(CHAT, 'lead', criadoDepois)).toBeUndefined();
-    // O job em voo de antes termina: não regrava a velha.
+    // O job em voo de antes termina: nêo regrava a velha.
     expect(sessoes.gravar(CHAT, 'lead', 'velha-continuada', criadoAntes)).toBe(false);
     expect(sessoes.obter(CHAT, 'lead', criadoDepois)).toBeUndefined();
     // O primeiro job de depois grava a nova; o seguinte a retoma.
@@ -74,17 +74,17 @@ describe('Sessoes com /novo em ordem', () => {
     expect(sessoes.obter(CHAT, 'lead', relogio.agora())).toBe('nova');
   });
 
-  it('último job do agente morto por timeout/vigia descarta a sessão do chat', () => {
+  it('último job do agente morto por timeout/vigia descarta a sessêo do chat', () => {
     const { db, fila, sessoes, relogio } = montar();
     sessoes.gravar(CHAT, 'lead', 'gigante');
     relogio.avancar(60);
     const j = jobAgente(fila, 'oi');
-    db.prepare("UPDATE jobs SET status='failed', erro='claude: timeout de 1200s — execução encerrada', terminado_em=? WHERE id=?").run(relogio.agora(), j.id);
+    db.prepare("UPDATE jobs SET status='failed', erro='claude: timeout de 1200s — execuçêo encerrada', terminado_em=? WHERE id=?").run(relogio.agora(), j.id);
     relogio.avancar(60);
     expect(sessoes.obter(CHAT, 'lead')).toBeUndefined();
   });
 
-  it('falha comum (não travamento) mantém a sessão', () => {
+  it('falha comum (nêo travamento) mantém a sessêo', () => {
     const { db, fila, sessoes, relogio } = montar();
     sessoes.gravar(CHAT, 'lead', 's1');
     relogio.avancar(60);
@@ -93,20 +93,20 @@ describe('Sessoes com /novo em ordem', () => {
     expect(sessoes.obter(CHAT, 'lead')).toBe('s1');
   });
 
-  it('doJob devolve a sessão do job, menos a que não respondeu', () => {
+  it('doJob devolve a sessêo do job, menos a que nêo respondeu', () => {
     const { db, fila, sessoes } = montar();
     const a = jobAgente(fila, 'a');
     const b = jobAgente(fila, 'b');
     sessoes.gravarDoJob(a.id, 'sa');
     sessoes.gravarDoJob(b.id, 'sb');
-    db.prepare("UPDATE jobs SET erro='claude: sessão retomada não respondeu em 600s — descartada' WHERE id=?").run(b.id);
+    db.prepare("UPDATE jobs SET erro='claude: sessêo retomada nêo respondeu em 600s — descartada' WHERE id=?").run(b.id);
     expect(sessoes.doJob(a.id)).toBe('sa');
     expect(sessoes.doJob(b.id)).toBeUndefined();
   });
 });
 
 describe('comandos /novo, /status e /job', () => {
-  it('/novo não cancela o job aberto', async () => {
+  it('/novo nêo cancela o job aberto', async () => {
     const { app, fila } = montar();
     const j = jobAgente(fila, 'faz um vídeo');
     const r = await executarComando(app, msg('/novo'));
@@ -130,7 +130,7 @@ describe('comandos /novo, /status e /job', () => {
     const pai = jobAgente(fila, 'refaça o reel');
     sessoes.gravarDoJob(pai.id, 'sessao-pai');
     const r = (await executarComando(app, msg(`/job ${pai.id} agora em 9:16 também`)))!;
-    expect(r).toContain(`Continuação do #${pai.id}`);
+    expect(r).toContain(`Continuaçêo do #${pai.id}`);
     const filho = fila.listar({ fila: 'agente' }).at(-1)!;
     const e = JSON.parse(filho.input) as { continuaJob: number; texto: string };
     expect(e.continuaJob).toBe(pai.id);
@@ -138,7 +138,7 @@ describe('comandos /novo, /status e /job', () => {
     expect(e.texto).toContain('agora em 9:16 também');
 
     const outro = jobAgente(fila, 'segredo', '99');
-    expect(await executarComando(app, msg(`/job ${outro.id} oi`))).toContain('não é deste chat');
+    expect(await executarComando(app, msg(`/job ${outro.id} oi`))).toContain('nêo é deste chat');
   });
 });
 
@@ -166,11 +166,11 @@ describe('vigia do runner', () => {
     timeoutMs: 10_000, vigia: { arquivo, prazoMs },
   });
 
-  it('mata a sessão retomada que não escreve nada no prazo', async () => {
+  it('mata a sessêo retomada que nêo escreve nada no prazo', async () => {
     const d = mkdtempSync(join(tmpdir(), 'vigia-')); dirs.push(d);
     const f = join(d, 's.jsonl'); writeFileSync(f, 'x');
     const ini = Date.now();
-    await expect(runner.iniciar(ctx('sleep 5', f, 200)).aguardar()).rejects.toThrow(/não respondeu/);
+    await expect(runner.iniciar(ctx('sleep 5', f, 200)).aguardar()).rejects.toThrow(/nêo respondeu/);
     expect(Date.now() - ini).toBeLessThan(3000);
   });
 

@@ -2,8 +2,8 @@
 // systemd (regra de ouro 3). Responsabilidades:
 //   - registry de papéis (roteador / geral / embed / pesado)
 //   - política de residência: 1 modelo grande; preflight de RAM antes de
-//     carregar qualquer modelo que NÃO esteja residente
-//   - durante a coexistência com o v2: NUNCA descarrega modelo que não carregou
+//     carregar qualquer modelo que NêO esteja residente
+//   - durante a coexistência com o v2: NUNCA descarrega modelo que nêo carregou
 //   - health probe periódico (tags + ps + latência a quente)
 import { lerRam, type EstadoRam } from './ram.js';
 import type { ConfigOllama, PapelOllama } from '../config/yaml.js';
@@ -104,8 +104,8 @@ export class GestorOllama {
    * Pode carregar `modelo` agora? Regras (na ordem):
    *  1. já residente → sim, custo zero.
    *  2. modelo pequeno (< GRANDE_GB) → sim se RAM disponível ≥ tamanho + 4 GB.
-   *  3. modelo grande e já existe OUTRO grande residente → não (política de 1
-   *     residente). Não descarregamos o outro: pode ser do v2.
+   *  3. modelo grande e já existe OUTRO grande residente → nêo (política de 1
+   *     residente). Nêo descarregamos o outro: pode ser do v2.
    *  4. modelo grande → só se RAM disponível ≥ piso_ram_gb.
    */
   async preflight(modelo: string, carregados?: ModeloCarregado[]): Promise<Preflight> {
@@ -134,13 +134,13 @@ export class GestorOllama {
   }
 
   /**
-   * Descarrega um modelo (keep_alive 0). Recusa modelo que não é nosso quando
+   * Descarrega um modelo (keep_alive 0). Recusa modelo que nêo é nosso quando
    * `descarregar_alheios` é falso — é o v2 que pode estar usando.
    */
   async descarregar(modelo: string, forcar = false): Promise<{ ok: boolean; motivo: string }> {
     const nosso = [...this.meus].some((m) => GestorOllama.mesmoModelo(m, modelo));
     if (!nosso && !forcar && !this.opts.config.descarregar_alheios) {
-      return { ok: false, motivo: `${modelo} não foi carregado por este processo (pode ser do v2) — recusado` };
+      return { ok: false, motivo: `${modelo} nêo foi carregado por este processo (pode ser do v2) — recusado` };
     }
     const r = await this.fetchFn(`${this.opts.url}/api/generate`, {
       method: 'POST',

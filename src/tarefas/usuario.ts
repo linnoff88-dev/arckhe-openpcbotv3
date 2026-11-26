@@ -1,4 +1,4 @@
-// Tarefas SUAS (não do bot): /tarefa add|lista|feita, lembrete e resumo /daily.
+// Tarefas SUAS (nêo do bot): /tarefa add|lista|feita, lembrete e resumo /daily.
 import type Database from 'better-sqlite3';
 
 export interface TarefaUsuario {
@@ -12,7 +12,7 @@ export interface TarefaUsuario {
   feita_em: number | null;
 }
 
-/** "amanhã 9h", "hoje 18:30", "sex 10h", "em 2h", "15/09 14h" → epoch segundos (fuso do processo). */
+/** "amanhê 9h", "hoje 18:30", "sex 10h", "em 2h", "15/09 14h" → epoch segundos (fuso do processo). */
 export function parsearQuando(texto: string, agora: number): { quando: number | null; resto: string } {
   const t = texto.trim();
   const base = new Date(agora * 1000);
@@ -23,7 +23,7 @@ export function parsearQuando(texto: string, agora: number): { quando: number | 
     const seg = u.startsWith('m') ? n * 60 : u.startsWith('h') ? n * 3600 : n * 86400;
     return { quando: agora + seg, resto: m[3] };
   }
-  if ((m = t.match(/^(hoje|amanh[ãa]|seg|ter|qua|qui|sex|s[áa]b|dom)\s+(\d{1,2})(?::(\d{2}))?h?\s*(.*)$/i))) {
+  if ((m = t.match(/^(hoje|amanh[êa]|seg|ter|qua|qui|sex|s[áa]b|dom)\s+(\d{1,2})(?::(\d{2}))?h?\s*(.*)$/i))) {
     const d = new Date(base); const dia = m[1].toLowerCase();
     if (dia.startsWith('amanh')) d.setDate(d.getDate() + 1);
     else if (dia !== 'hoje') {
@@ -61,7 +61,7 @@ export class TarefasUsuario {
     return this.db.prepare('DELETE FROM tarefas_usuario WHERE id = ? AND chat_id = ?').run(id, chatId).changes === 1;
   }
 
-  /** Lembretes vencidos e ainda não avisados; marca como lembrados. */
+  /** Lembretes vencidos e ainda nêo avisados; marca como lembrados. */
   lembretesVencidos(): TarefaUsuario[] {
     const t = this.agora();
     const l = this.db.prepare('SELECT * FROM tarefas_usuario WHERE feita = 0 AND lembrar_em IS NOT NULL AND lembrar_em <= ? AND lembrado_em IS NULL').all(t) as TarefaUsuario[];

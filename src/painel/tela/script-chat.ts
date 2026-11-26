@@ -1,9 +1,9 @@
 // Gaveta "Conversar" do painel clássico (10/11/2026, EM TESTE): falar com o bot (PAINEL_CHAT=1) ou com uma
-// sessão do Claude aberta no tmux do painel (PAINEL_ASSUMIR=1), e abrir um terminal novo numa pasta de ~/projetos.
+// sessêo do Claude aberta no tmux do painel (PAINEL_ASSUMIR=1), e abrir um terminal novo numa pasta de ~/projetos.
 // Mesmo cuidado do resto da tela: String.raw, sem crase nem "${" dentro do JS.
 export const CHAT_HTML = `<aside class="chat" id="chat" hidden aria-label="Conversar">
   <div class="chatcab"><b>Conversar</b><select id="chat-alvo" aria-label="Com quem"></select>
-    <button class="btn" id="chat-novo" title="Abre uma sessão nova do Claude numa pasta de ~/projetos">+ Novo terminal</button>
+    <button class="btn" id="chat-novo" title="Abre uma sessêo nova do Claude numa pasta de ~/projetos">+ Novo terminal</button>
     <button class="btn" id="chat-fechar">Fechar</button></div>
   <div class="chatmsgs" id="chat-msgs"></div>
   <div class="chatteclas" id="chat-teclas" hidden><button class="btn" data-ctecla="Escape">Esc</button><button class="btn" data-ctecla="C-c">Ctrl+C</button><button class="btn" data-ctecla="Up">↑</button><button class="btn" data-ctecla="Down">↓</button><button class="btn" data-ctecla="Enter">Enter</button></div>
@@ -25,7 +25,7 @@ async function chatLer(){var box=document.getElementById('chat-msgs');if(!box)re
       if(j.msgs&&j.msgs.length){if(!CH.ult)box.innerHTML='';box.insertAdjacentHTML('beforeend',j.msgs.map(chatBolha).join(''));CH.ult=j.msgs[j.msgs.length-1].n;box.scrollTop=box.scrollHeight}}
     else{var r2=await fetch('/api/painel/terminal/tela?id='+encodeURIComponent(CH.alvo),{headers:hdr(),cache:'no-store'}),j2=await r2.json();
       box.innerHTML='<pre class="chattela">'+esc(r2.ok?j2.tela:(j2.erro||('HTTP '+r2.status)))+'</pre>';box.scrollTop=box.scrollHeight}}catch(e){chatSt('falha ao ler: '+e.message)}}
-function chatTrocar(v){CH.alvo=v;CH.ult=0;var b=document.getElementById('chat-msgs');if(b)b.innerHTML='';var k=document.getElementById('chat-teclas');if(k)k.hidden=v==='bot';chatSt(v==='bot'?'':'tela ao vivo da sessão (atualiza a cada 2 s); o que você enviar é digitado nela');chatParar();chatLer();CH.timer=setInterval(chatLer,v==='bot'?3000:2000)}
+function chatTrocar(v){CH.alvo=v;CH.ult=0;var b=document.getElementById('chat-msgs');if(b)b.innerHTML='';var k=document.getElementById('chat-teclas');if(k)k.hidden=v==='bot';chatSt(v==='bot'?'':'tela ao vivo da sessêo (atualiza a cada 2 s); o que você enviar é digitado nela');chatParar();chatLer();CH.timer=setInterval(chatLer,v==='bot'?3000:2000)}
 function chatParar(){if(CH.timer){clearInterval(CH.timer);CH.timer=null}}
 function chatAbrir(){var c=document.getElementById('chat');if(!c)return;c.hidden=false;chatOpcoes();chatTrocar(CH.alvo);var t=document.getElementById('chat-texto');if(t)t.focus()}
 function chatFechar(){var c=document.getElementById('chat');if(c)c.hidden=true;chatParar()}

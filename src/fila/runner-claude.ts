@@ -7,12 +7,12 @@ import { ambienteAssinatura } from './ambiente-assinatura.js';
 import { RUNNERS, type ContextoExecucao, type Execucao, type Runner } from './runner.js';
 
 /**
- * Traduz o perfil de execução nas flags da CLI. Função pura de propósito: é o
- * ponto de comparação quando se escreve o runner de outro motor.
+ * Traduz o perfil de execuçêo nas flags da CLI. Funçêo pura de propósito: é o
+ * ponto de comparaçêo quando se escreve o runner de outro motor.
  *
  * `modelo` é um ALIAS da CLI (`opus`, `sonnet`, `fable`, `haiku`) — os mesmos
- * nomes que `dominio/perfil.ts` valida. Se um dia for preciso fixar uma versão
- * exata, o mapa alias → id entra AQUI, não no ranking do domínio.
+ * nomes que `dominio/perfil.ts` valida. Se um dia for preciso fixar uma versêo
+ * exata, o mapa alias → id entra AQUI, nêo no ranking do domínio.
  */
 export function argumentosClaude(ctx: ContextoExecucao): string[] {
   return ['--model', ctx.perfil.modelo, '--effort', ctx.perfil.esforco, '-p', ctx.prompt];
@@ -24,7 +24,7 @@ export function argumentosClaude(ctx: ContextoExecucao): string[] {
  * das duas pontas (worker, banco) tem defesa própria — o v1 tinha `maxBuffer:
  * 10MB` no `execFile` e aqui isso tinha se perdido.
  *
- * Guardamos o INÍCIO e não o fim porque o contrato `RESULT:`/`ERRO:` é a ÚLTIMA
+ * Guardamos o INÍCIO e nêo o fim porque o contrato `RESULT:`/`ERRO:` é a ÚLTIMA
  * linha… mas quem estoura 4 MB de stdout já quebrou o contrato de qualquer jeito;
  * o que se quer nesse caso é a primeira evidência do que deu errado.
  */
@@ -63,7 +63,7 @@ export interface OpcoesClaudeRunner {
   /** Teto de memória do escopo do agente (ex.: `16G`); ausente = mesmo cgroup do serviço. */
   memoriaMax?: string;
   /** Só os testes trocam: permite exercitar timeout e teto com um processo real
-   * que não seja o `claude` (que não existe no ambiente de teste). */
+   * que nêo seja o `claude` (que nêo existe no ambiente de teste). */
   montarArgs?: (ctx: ContextoExecucao) => string[];
   limiteSaidaBytes?: number;
 }
@@ -85,7 +85,7 @@ export class ClaudeRunner implements Runner {
 
   iniciar(ctx: ContextoExecucao): Execucao {
     // `detached: true` cria um process group próprio: cancelar mata a ÁRVORE
-    // (o agente abre subprocessos), não só o pai. Nunca `shell: true`.
+    // (o agente abre subprocessos), nêo só o pai. Nunca `shell: true`.
     // mtime do arquivo vigiado lido ANTES do spawn: o filho pode escrever antes da próxima linha.
     const vigia = ctx.vigia;
     const mtime = (): number => { try { return vigia ? statSync(vigia.arquivo).mtimeMs : -1; } catch { return -1; } };
@@ -125,9 +125,9 @@ export class ClaudeRunner implements Runner {
     if (timeoutMs !== undefined && timeoutMs > 0) {
       relogioTimeout = setTimeout(() => {
         expirou = true;
-        matarArvore('SIGKILL'); // já passou do prazo: não há por que negociar
+        matarArvore('SIGKILL'); // já passou do prazo: nêo há por que negociar
       }, timeoutMs);
-      // Não segura o event loop no desligamento — o timer só existe enquanto o
+      // Nêo segura o event loop no desligamento — o timer só existe enquanto o
       // processo filho existe.
       relogioTimeout.unref?.();
     }
@@ -156,26 +156,26 @@ export class ClaudeRunner implements Runner {
         clearInterval(relogioVigia);
         marcarFechado();
         if (mudo) {
-          return reject(new Error(`${this.binario}: sessão retomada não respondeu em ${Math.round((vigia?.prazoMs ?? 0) / 1000)}s — descartada`));
+          return reject(new Error(`${this.binario}: sessêo retomada nêo respondeu em ${Math.round((vigia?.prazoMs ?? 0) / 1000)}s — descartada`));
         }
         if (expirou) {
-          return reject(new Error(`${this.binario}: timeout de ${Math.round((timeoutMs ?? 0) / 1000)}s — execução encerrada`));
+          return reject(new Error(`${this.binario}: timeout de ${Math.round((timeoutMs ?? 0) / 1000)}s — execuçêo encerrada`));
         }
-        if (cancelado) return reject(new Error('execução cancelada'));
+        if (cancelado) return reject(new Error('execuçêo cancelada'));
         if (code === 0) return resolve(stdout.texto.trim());
         if (sinal === 'SIGKILL' && this.memoriaMax) {
           return reject(new Error(`${this.binario}: morto (SIGKILL) — provável falta de memória (teto ${this.memoriaMax} do escopo do agente)`));
         }
         const cauda = stderr.texto.trim().slice(0, 500);
         // `saida`: o Claude Code devolve a recusa de cota em JSON no STDOUT (código 1);
-        // o gateway lê daqui para gravar a trava (fila/cota.ts). Não vai para a mensagem.
+        // o gateway lê daqui para gravar a trava (fila/cota.ts). Nêo vai para a mensagem.
         reject(Object.assign(new Error(`${this.binario} saiu com código ${code}: ${cauda}`), { saida: stdout.texto }));
       });
     });
     // Marca a promessa como observada desde o nascimento: ela pode rejeitar (via `close`)
     // antes de o chamador chamar `aguardar()`, e sem isto o Node emite
     // PromiseRejectionHandledWarning. `aguardar()` continua devolvendo a promessa
-    // original, então quem espera ainda recebe a rejeição normalmente.
+    // original, entêo quem espera ainda recebe a rejeiçêo normalmente.
     promessa.catch(() => {});
 
     return {
@@ -196,7 +196,7 @@ export class ClaudeRunner implements Runner {
         clearTimeout(relogio);
         if (quem === 'prazo') matarArvore('SIGKILL');
       },
-      limpar: async () => { /* o runner do Claude não deixa parciais próprios */ },
+      limpar: async () => { /* o runner do Claude nêo deixa parciais próprios */ },
     };
   }
 }

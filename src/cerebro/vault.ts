@@ -1,5 +1,5 @@
-// MEMORY.md / USER.md curados (padrão Hermes): o agente PROPÕE, você aprova.
-// Nada é escrito no vault sem aprovação explícita (/memoria aprovar <id>).
+// MEMORY.md / USER.md curados (padrêo Hermes): o agente PROPÕE, você aprova.
+// Nada é escrito no vault sem aprovaçêo explícita (/memoria aprovar <id>).
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type Database from 'better-sqlite3';

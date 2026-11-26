@@ -1,4 +1,4 @@
-// Guarda de exfiltração (gap #2 do v2, severidade alta): nenhum segredo sai
+// Guarda de exfiltraçêo (gap #2 do v2, severidade alta): nenhum segredo sai
 // por `sendMessage`. Padrões conhecidos + valores das próprias variáveis de
 // ambiente sensíveis. Substitui por `[REDIGIDO]`.
 const PADROES: RegExp[] = [

@@ -6,7 +6,7 @@ import { ObservadorJev, comandoJev, pedidoRoteamentoJev } from './jev.js';
 import type { Agente } from './agentes.js';
 import type { SkillInfo } from './skills.js';
 const agentes=[{id:'lead',nome:'Lead',descricao:'Código e arquivos',somenteLeitura:false}] as Agente[];
-const skills=[{id:'codigo',name:'Código',description:'Editar código',rascunho:false},{id:'rascunho',name:'Rascunho',description:'Não usar',rascunho:true}] as SkillInfo[];
+const skills=[{id:'codigo',name:'Código',description:'Editar código',rascunho:false},{id:'rascunho',name:'Rascunho',description:'Nêo usar',rascunho:true}] as SkillInfo[];
 function montar(){
   const db=new Database(':memory:');aplicarMigrations(db,()=>100);
   const prefs=new Prefs(db,()=>100);
@@ -16,20 +16,20 @@ function montar(){
   }}))};
   return {db,app:{db,prefs,gateway,agora:()=>100,log:vi.fn(),cfg:{openrouterKey:'test-key'}},o:new ObservadorJev(),m:{texto:'Crie um arquivo de exemplo',chatId:'teste',traceId:'t'},atual:{rota:'direto' as const,tier:'local' as const,motivo:'exemplo'}};
 }
-describe('Jev em observação',()=>{
+describe('Jev em observaçêo',()=>{
   it('catálogo contém somente ids existentes, sem prompts ou rascunhos',()=>{
     const p=pedidoRoteamentoJev('texto',agentes,skills);
     expect(Object.keys(p.questions.rota.criteria)).toEqual(['direto','incerto','agente:lead']);
     expect(Object.keys(p.questions.skill.criteria)).toEqual(['nenhuma','incerto','skill:codigo']);
     expect(p.state).toEqual({mensagem:'texto'});
   });
-  it('desligado não chama API; ativação é isolada por chat',async()=>{
+  it('desligado nêo chama API; ativaçêo é isolada por chat',async()=>{
     const {app,o,m,atual,db}=montar();try{
       comandoJev(app as any,'outro','observar');
       await o.observar(app as any,m,agentes,skills,atual);expect(app.gateway.decidirJev).not.toHaveBeenCalled();
     }finally{db.close();}
   });
-  it('registra discordância sem modificar decisão ou guardar mensagem; limita frequência',async()=>{
+  it('registra discordância sem modificar decisêo ou guardar mensagem; limita frequência',async()=>{
     const {app,o,m,atual,db}=montar();try{
       comandoJev(app as any,m.chatId,'observar');const antes=JSON.stringify(atual);
       await o.observar(app as any,m,agentes,skills,atual);
@@ -47,13 +47,13 @@ describe('Jev em observação',()=>{
       expect(app.prefs.obter(m.chatId,'jev:ultima')).not.toContain('segredo');
     }finally{db.close();}
   });
-  it('mensagens com token detectado não saem',async()=>{
+  it('mensagens com token detectado nêo saem',async()=>{
     const {app,o,m,atual,db}=montar();try{
       app.prefs.gravar(m.chatId,'jev:modo','observar');m.texto='Use sk-or-v1-'+ 'a'.repeat(40);
       await o.observar(app as any,m,agentes,skills,atual);expect(app.gateway.decidirJev).not.toHaveBeenCalled();
     }finally{db.close();}
   });
-  it('uma observação em voo impede novas chamadas, mesmo de outro chat',async()=>{
+  it('uma observaçêo em voo impede novas chamadas, mesmo de outro chat',async()=>{
     const {app,o,m,atual,db}=montar();try{
       app.prefs.gravar('*','jev:modo','observar');let liberar!:()=>void;
       const resultado=await app.gateway.decidirJev();app.gateway.decidirJev.mockClear();
@@ -63,7 +63,7 @@ describe('Jev em observação',()=>{
       expect(app.gateway.decidirJev).toHaveBeenCalledTimes(1);liberar();await primeira;
     }finally{db.close();}
   });
-  it('confiança baixa exige revisão; off interrompe novas consultas',async()=>{
+  it('confiança baixa exige revisêo; off interrompe novas consultas',async()=>{
     const {app,o,m,atual,db}=montar();try{
       comandoJev(app as any,m.chatId,'observar');const resultado=await app.gateway.decidirJev();resultado.answers.rota.confidence=.2;app.gateway.decidirJev.mockResolvedValue(resultado);
       await o.observar(app as any,m,agentes,skills,atual);expect(JSON.parse(app.prefs.obter(m.chatId,'jev:ultima')!).revisar).toBe(true);
@@ -87,9 +87,9 @@ describe('Jev em observação',()=>{
       const rel=comandoJev(app as any,m.chatId,'relatorio dia');
       expect(rel).toContain('Comparações: 2 (1 com erro)');expect(rel).toContain('direto → agente:lead: 1');
       expect(rel).toContain('Divergências com Jev confiante: 1');expect(rel).toContain('skill:codigo: 1');
-      expect(comandoJev(app as any,'outro','relatorio semana')).toContain('Nenhuma comparação');
+      expect(comandoJev(app as any,'outro','relatorio semana')).toContain('Nenhuma comparaçêo');
       expect(comandoJev(app as any,m.chatId,'relatorio mes')).toContain('Uso:');
-      app.agora=()=>200+8*86_400;expect(comandoJev(app as any,m.chatId,'relatorio semana')).toContain('Nenhuma comparação');
+      app.agora=()=>200+8*86_400;expect(comandoJev(app as any,m.chatId,'relatorio semana')).toContain('Nenhuma comparaçêo');
     }finally{db.close();}
   });
 });

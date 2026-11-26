@@ -20,11 +20,11 @@ export interface Memoria {
   hash: string | null;
 }
 
-/** Sinais de memória de longa duração — inglês (v2) + PT-BR (TODO #1). */
+/** Sinais de memória de longa duraçêo — inglês (v2) + PT-BR (TODO #1). */
 export const SINAIS_SEMANTICOS =
   /\b(my|i am|i'm|i prefer|remember|always|never|meu|minha|meus|minhas|eu sou|eu (?:tô|to|estou)|eu prefiro|prefiro|lembr[ae]|lembre-se|anota|sempre|nunca|gosto de|odeio|preciso|quero|moro em|trabalho (?:com|na|no)|meu nome)\b/i;
 
-/** Pergunta não é fato durável: "o que eu disse que prefiro?" fica episódica. */
+/** Pergunta nêo é fato durável: "o que eu disse que prefiro?" fica episódica. */
 export function ehPergunta(texto: string): boolean {
   return /\?\s*$/.test(texto.trim()) || /^(o que|qual|quais|quando|onde|como|por que|quem|cad[êe]|será que)\b/i.test(texto.trim());
 }
@@ -142,7 +142,7 @@ export class Cerebro {
     ).all(limite) as Memoria[];
   }
 
-  /** Cosseno em JS: volume pequeno (centenas), não precisa de extensão nativa. */
+  /** Cosseno em JS: volume pequeno (centenas), nêo precisa de extensêo nativa. */
   buscarVetor(chatId: string, consulta: number[], limite = 3, minimo = 0.55): (Memoria & { score: number })[] {
     const linhas = this.db.prepare(
       `SELECT m.*, v.vetor AS _v FROM memories m JOIN memory_vec v ON v.memory_id = m.id

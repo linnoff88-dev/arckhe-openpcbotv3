@@ -1,4 +1,4 @@
-// Consolidação noturna (padrão claudeclaw-os/memory-consolidate): funde
+// Consolidaçêo noturna (padrêo claudeclaw-os/memory-consolidate): funde
 // duplicatas próximas, detecta contradições por timestamp (a antiga vira
 // `superseded`, nunca é apagada) e gera insights. Roda no Ollama residente.
 import type { Cerebro, Memoria } from './memoria.js';

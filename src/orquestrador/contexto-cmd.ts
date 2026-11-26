@@ -1,7 +1,7 @@
 // `/context [detail] [texto]` (openclaw token-use): quanto do prompt é cada
 // camada, para a resposta direta (Ollama) e para um agente (claude -p). Só
-// mede; não toca saliência, não grava turno, não chama modelo (embedding é a
-// exceção: precisa dele para a camada vetorial ser a mesma da resposta real).
+// mede; nêo toca saliência, nêo grava turno, nêo chama modelo (embedding é a
+// exceçêo: precisa dele para a camada vetorial ser a mesma da resposta real).
 import type { App } from '../app.js';
 import { aproxTokens, montarContextoMemoria } from '../cerebro/contexto.js';
 import { identidade } from './agente-cli.js';

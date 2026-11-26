@@ -57,7 +57,7 @@ export interface OpcoesGateway {
 export class GatewayLLM {
   constructor(private readonly o: OpcoesGateway) {}
 
-  /** Agentes CLI também entram no gateway; assinatura não consome orçamento de API. */
+  /** Agentes CLI também entram no gateway; assinatura nêo consome orçamento de API. */
   runnerAssinatura(base: Runner): Runner {
     return { nome: base.nome, iniciar: ctx => {
       if (!['claude', 'codex'].includes(ctx.perfil.motor)) throw new Error('Gateway: assinatura desconhecida');
@@ -66,7 +66,7 @@ export class GatewayLLM {
         ...ctx.chamada, provedor: `${ctx.perfil.motor}-cli`, modelo: ctx.perfil.modelo,
         tier: 'premium', tokensIn: uso.tokensIn ?? 0, tokensOut: uso.tokensOut ?? 0,
         tokensCache: uso.tokensCache, custoUsd: uso.custoUsd ?? 0, latenciaMs: Date.now() - t0,
-        ok, erro: ok ? undefined : 'Execução da assinatura falhou; consulte o erro saneado do job', motivoTier: 'agente CLI pela assinatura',
+        ok, erro: ok ? undefined : 'Execuçêo da assinatura falhou; consulte o erro saneado do job', motivoTier: 'agente CLI pela assinatura',
       });
       // Trava de cota compartilhada (fila/cota.ts): conta sem cota falha na hora, sem abrir o programa.
       const envCota = ambienteAssinatura(ctx.perfil.motor, { ...process.env, ...ctx.vars });
@@ -120,7 +120,7 @@ export class GatewayLLM {
 
     let { provedor, modelo } = this.alvo(tier, tier === 'local' ? p.modelo : undefined);
 
-    // 2. Preflight de RAM no Ollama: modelo não residente só sobe com folga.
+    // 2. Preflight de RAM no Ollama: modelo nêo residente só sobe com folga.
     if (tier === 'local') {
       const pf = await this.o.ollama.preflight(modelo);
       if (!pf.ok) {
@@ -130,7 +130,7 @@ export class GatewayLLM {
           tier = 'barato';
           ({ provedor, modelo } = this.alvo('barato'));
         } else {
-          throw new Error(`Ollama não pode carregar ${modelo}: ${pf.motivo}`);
+          throw new Error(`Ollama nêo pode carregar ${modelo}: ${pf.motivo}`);
         }
       }
     }
@@ -163,7 +163,7 @@ export class GatewayLLM {
     return { ...resposta, provedor: provedor.nome, modelo, tier, custoUsd, latenciaMs, rebaixado };
   }
 
-  /** Decisão tipada: orçamento e registro iguais ao chat; nunca rebaixa para outro modelo. */
+  /** Decisêo tipada: orçamento e registro iguais ao chat; nunca rebaixa para outro modelo. */
   async decidirJev(p: PedidoJev & { chatId?: string; traceId?: string }): Promise<RespostaJev & { latenciaMs: number }> {
     validarPedidoJev(p);
     const d = this.o.orcamento.avaliar('barato');
@@ -174,14 +174,14 @@ export class GatewayLLM {
     let resposta: RespostaJev | undefined;
     let erro: string | undefined;
     try { resposta=await prov.decidirJev(p); }
-    catch { erro='Jev: consulta falhou; custo não confirmado'; }
+    catch { erro='Jev: consulta falhou; custo nêo confirmado'; }
     const latenciaMs=Date.now()-t0;
     this.o.registro.gravar({
       chatId:p.chatId, traceId:p.traceId, agente:'jev-roteador', provedor:'openrouter',
       modelo:resposta?.modelo ?? p.modelo ?? MODELO_JEV, tier:'barato',
       tokensIn:resposta?.tokensIn ?? 0, tokensOut:resposta?.tokensOut ?? 0,
       custoUsd:resposta?.custoUsdInformado ?? 0, latenciaMs, ok:!!resposta && !erro,
-      erro, motivoTier:'Observação de roteamento com decisões estruturadas Jev',
+      erro, motivoTier:'Observaçêo de roteamento com decisões estruturadas Jev',
     });
     if (erro || !resposta) throw new Error(erro ?? 'Jev: resposta vazia');
     return { ...resposta, latenciaMs };

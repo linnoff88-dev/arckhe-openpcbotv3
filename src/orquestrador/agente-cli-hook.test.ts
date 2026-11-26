@@ -1,11 +1,11 @@
-// Job #89966 (05/11/2026): hook barrou a sessão retomada e o texto do hook
-// virou a resposta do job. Estes testes travam a correção.
+// Job #89966 (05/11/2026): hook barrou a sessêo retomada e o texto do hook
+// virou a resposta do job. Estes testes travam a correçêo.
 import { describe, expect, it } from 'vitest';
 
 import { FakeRunner, type ContextoExecucao } from '../fila/runner.js';
 import { bloqueadoPorHook, comRepeticaoSemBloqueio } from './agente-cli.js';
 
-const BLOQUEIO = 'UserPromptSubmit operation blocked by hook:\nSessão parada há 1h02: o cache venceu…';
+const BLOQUEIO = 'UserPromptSubmit operation blocked by hook:\nSessêo parada há 1h02: o cache venceu…';
 const json = (result: string, session = 's-nova'): string => JSON.stringify({ result, session_id: session });
 
 function ctx(sessao?: string): ContextoExecucao {
@@ -21,14 +21,14 @@ describe('bloqueadoPorHook', () => {
     expect(bloqueadoPorHook(BLOQUEIO)).toBe(true);
     expect(bloqueadoPorHook('Stop operation blocked by hook: x')).toBe(true);
   });
-  it('não confunde resposta normal', () => {
+  it('nêo confunde resposta normal', () => {
     expect(bloqueadoPorHook('Terminei: vídeo. O hook bloqueou ontem, já resolvi.')).toBe(false);
     expect(bloqueadoPorHook('')).toBe(false);
   });
 });
 
 describe('comRepeticaoSemBloqueio', () => {
-  it('sessão retomada barrada: repete uma vez sem --resume e sem vigia', async () => {
+  it('sessêo retomada barrada: repete uma vez sem --resume e sem vigia', async () => {
     const base = new FakeRunner({ respostas: [json(BLOQUEIO, 's-velha'), json('feito')] });
     const r = comRepeticaoSemBloqueio(base);
     const saida = await r.iniciar(ctx('s-velha')).aguardar();
@@ -39,13 +39,13 @@ describe('comRepeticaoSemBloqueio', () => {
     expect(base.chamadas[1].vigia).toBeUndefined();
   });
 
-  it('texto cru (não JSON) também dispara a repetição', async () => {
+  it('texto cru (nêo JSON) também dispara a repetiçêo', async () => {
     const base = new FakeRunner({ respostas: [BLOQUEIO, json('feito')] });
     await comRepeticaoSemBloqueio(base).iniciar(ctx('s-velha')).aguardar();
     expect(base.chamadas).toHaveLength(2);
   });
 
-  it('sessão nova barrada: não repete (o job falha no interpretarSaida)', async () => {
+  it('sessêo nova barrada: nêo repete (o job falha no interpretarSaida)', async () => {
     const base = new FakeRunner({ respostas: [json(BLOQUEIO)] });
     const saida = await comRepeticaoSemBloqueio(base).iniciar(ctx()).aguardar();
     expect(bloqueadoPorHook(JSON.parse(saida).result)).toBe(true);

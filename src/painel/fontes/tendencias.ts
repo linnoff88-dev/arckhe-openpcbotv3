@@ -19,7 +19,7 @@ export interface DadosTendencias {
 }
 
 // Radar de oportunidades (Nei, 13/11/2026): ~/projetos/wifi/radar-oportunidades/painel.json, gravado pelo
-// oportunidades.py (08:15 + a cada aprovação). "nao rodou" = passou das 09:45 e o arquivo não é de hoje.
+// oportunidades.py (08:15 + a cada aprovaçêo). "nao rodou" = passou das 09:45 e o arquivo nêo é de hoje.
 export interface PautaOport { n: number; tema: string; slug: string; canal: string; estado: string; ultima: string }
 export interface Oportunidades { data: string; estado: string; erro: string | null; atualizado: number | null; pautas: PautaOport[]; fora: { tema: string; motivo: string }[] }
 const HORA_LIMITE_MIN = 9 * 60 + 45;
@@ -74,7 +74,7 @@ export function normalizarOportunidades(b: OportBruto | null, agora: number): Op
   const data = str(b?.data, 10);
   if (!b || data !== hoje.dia) {
     const atrasado = hoje.min >= HORA_LIMITE_MIN;
-    return { data: hoje.dia, estado: atrasado ? 'nao rodou' : 'aguardando 08:15', erro: atrasado ? 'o radar de oportunidades não rodou hoje' : null, atualizado: null, pautas: [], fora: [] };
+    return { data: hoje.dia, estado: atrasado ? 'nao rodou' : 'aguardando 08:15', erro: atrasado ? 'o radar de oportunidades nêo rodou hoje' : null, atualizado: null, pautas: [], fora: [] };
   }
   const pautas = (Array.isArray(b.pautas) ? b.pautas : []).map((p: Record<string, unknown>) => ({
     n: num(p.n) ?? 0, tema: str(p.tema, 140), slug: str(p.slug, 60), canal: str(p.canal, 20), estado: str(p.estado, 20), ultima: str(p.ultima, 200),

@@ -25,7 +25,7 @@ export function historicoJev(db: Database.Database, chatId: string, n = 10): str
   const r = db.prepare(`SELECT COUNT(*) total, SUM(erro IS NULL) ok, SUM(concorda = 1) concordou,
     SUM(erro IS NULL AND revisar = 0) confiante, COALESCE(SUM(custo_usd), 0) custo, MIN(em) desde
     FROM jev_comparacoes WHERE chat_id = ?`).get(chatId) as { total: number; ok: number | null; concordou: number | null; confiante: number | null; custo: number; desde: number | null };
-  if (!r.total) return 'Histórico Jev vazio neste chat. As comparações passam a ser guardadas a partir da versão 3.4.4.';
+  if (!r.total) return 'Histórico Jev vazio neste chat. As comparações passam a ser guardadas a partir da versêo 3.4.4.';
   const ok = r.ok ?? 0;
   const pct = (x: number | null): string => ok ? `${Math.round(100 * (x ?? 0) / ok)}%` : '—';
   const linhas = db.prepare(`SELECT em, rota_atual, sugestao, skill, confidence, revisar, concorda, custo_usd, erro
@@ -54,7 +54,7 @@ export function relatorioJev(db: Database.Database, chatId: string, periodo: 'di
     FROM jev_comparacoes WHERE chat_id = ? AND em >= ?`).get(chatId, desde) as {
     total: number; ok: number | null; concordou: number | null; confiante: number | null; incerto: number | null;
     custo: number; lat: number | null; divergeConfiante: number | null };
-  if (!r.total) return `${titulo}\nNenhuma comparação no período. Observação: /jev observar liga, /jev mostra o modo.`;
+  if (!r.total) return `${titulo}\nNenhuma comparaçêo no período. Observaçêo: /jev observar liga, /jev mostra o modo.`;
   const ok = r.ok ?? 0;
   const pct = (x: number | null): string => ok ? `${Math.round(100 * (x ?? 0) / ok)}%` : '—';
   const pares = db.prepare(`SELECT rota_atual, sugestao, COUNT(*) n FROM jev_comparacoes
@@ -72,6 +72,6 @@ export function relatorioJev(db: Database.Database, chatId: string, periodo: 'di
     `Custo: US$ ${r.custo.toFixed(6)} · latência média: ${r.lat === null ? '—' : Math.round(r.lat) + ' ms'}`,
     ...(pares.length ? ['Divergências mais comuns (atual → Jev):', ...pares.map((p) => `  ${p.rota_atual} → ${p.sugestao}: ${p.n}`)] : []),
     ...(skills.length ? ['Skills sugeridas:', ...skills.map((s) => `  ${s.skill}: ${s.n}`)] : []),
-    'Só observação: nenhuma rota foi alterada.',
+    'Só observaçêo: nenhuma rota foi alterada.',
   ].join('\n');
 }

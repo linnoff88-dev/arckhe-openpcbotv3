@@ -71,8 +71,8 @@ export const MIGRATIONS: Migration[] = [
   {
     version: 4,
     nome: 'cerebro',
-    // Mesma tabela `memories` do v2 (plano §4.4) — a importação é linha a linha,
-    // sem tradução. `superseded_by` e `hash` são os campos novos da consolidação:
+    // Mesma tabela `memories` do v2 (plano §4.4) — a importaçêo é linha a linha,
+    // sem traduçêo. `superseded_by` e `hash` sêo os campos novos da consolidaçêo:
     // `superseded` nunca deleta, só esconde (risco §7).
     sql: `
       CREATE TABLE memories (
@@ -107,7 +107,7 @@ export const MIGRATIONS: Migration[] = [
       END;
 
       -- Vetor bge-m3 (1024 floats little-endian num BLOB). Volume pequeno:
-      -- cosseno em JS resolve, sem extensão nativa.
+      -- cosseno em JS resolve, sem extensêo nativa.
       CREATE TABLE memory_vec (
         memory_id INTEGER PRIMARY KEY REFERENCES memories(id),
         modelo    TEXT NOT NULL,
@@ -237,7 +237,7 @@ export const MIGRATIONS: Migration[] = [
   {
     version: 7,
     nome: 'ingestao',
-    // Até onde cada fonte externa já foi lida. Sem isto, a ingestão reprocessa
+    // Até onde cada fonte externa já foi lida. Sem isto, a ingestêo reprocessa
     // o mesmo bloco toda noite (custo zero no Ollama, mas gera memória duplicada
     // e o dedupe por hash só pega frase idêntica).
     sql: `
@@ -254,7 +254,7 @@ export const MIGRATIONS: Migration[] = [
     nome: 'prefs',
     // KV por chat (fase 9): interruptores (`chat_id = '*'` = global), modo de
     // fila e personalidade. Persistido para sobreviver a restart: um `/parar`
-    // que some no reboot não é interruptor, é sugestão.
+    // que some no reboot nêo é interruptor, é sugestêo.
     sql: `
       CREATE TABLE prefs (
         chat_id TEXT    NOT NULL,
@@ -269,7 +269,7 @@ export const MIGRATIONS: Migration[] = [
     version: 9,
     nome: 'jev_comparacoes',
     // Histórico das observações Jev (3.4.4). Sem o texto da mensagem: só a
-    // comparação, para medir concordância com o roteador atual ao longo do tempo.
+    // comparaçêo, para medir concordância com o roteador atual ao longo do tempo.
     sql: `
       CREATE TABLE jev_comparacoes (
         id                  INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -296,8 +296,8 @@ export const MIGRATIONS: Migration[] = [
   {
     version: 10,
     nome: 'jobs_sessao',
-    // Sessão do `claude` que cada job de agente usou/deixou (3.8.5). Sem isto,
-    // `/job N texto` não tem como continuar a conversa DAQUELE job — a tabela
+    // Sessêo do `claude` que cada job de agente usou/deixou (3.8.5). Sem isto,
+    // `/job N texto` nêo tem como continuar a conversa DAQUELE job — a tabela
     // `sessions` guarda só a última por (chat, agente).
     sql: `
       ALTER TABLE jobs ADD COLUMN sessao TEXT;
@@ -307,7 +307,7 @@ export const MIGRATIONS: Migration[] = [
     version: 11,
     nome: 'sessions_resumo',
     // Resumo de retomada (3.12.6): escrito aos ~45 min parada, com cache quente,
-    // e lido pela sessão nova que substitui a fria. `resumo_de` = sessão resumida.
+    // e lido pela sessêo nova que substitui a fria. `resumo_de` = sessêo resumida.
     sql: `
       ALTER TABLE sessions ADD COLUMN resumo TEXT;
       ALTER TABLE sessions ADD COLUMN resumo_de TEXT;

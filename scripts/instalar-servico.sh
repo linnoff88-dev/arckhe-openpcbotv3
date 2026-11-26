@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala/atualiza a unit de usuário do v3 e (re)inicia. NÃO toca no v2.
+# Instala/atualiza a unit de usuário do v3 e (re)inicia. NêO toca no v2.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"

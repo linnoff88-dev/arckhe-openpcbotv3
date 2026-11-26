@@ -8,7 +8,7 @@ O Skool mistura duas fontes de vídeo por aula:
             (token expira ~10min e exige Referer https://www.skool.com/)
 
 Uso:
-  classroom.py manifest <url-classroom> <pasta>   # enumera + descobre fontes (NÃO baixa)
+  classroom.py manifest <url-classroom> <pasta>   # enumera + descobre fontes (NêO baixa)
   classroom.py download <url-classroom> <pasta>   # enumera + baixa via yt-dlp
 
 Cookie: lê SKOOL_COOKIE do .env do openpcbot (usa só o auth_token).
@@ -30,7 +30,7 @@ def load_cookie():
                 cookie = m.group(1).strip().strip('"').strip("'")
                 break
     if not cookie:
-        sys.exit("erro: SKOOL_COOKIE não definido (.env)")
+        sys.exit("erro: SKOOL_COOKIE nêo definido (.env)")
     m = re.search(r'auth_token=[^;\s]+', cookie)  # o resto pode ser rejeitado
     return m.group(0) if m else cookie.split(";")[0].strip()
 
@@ -119,14 +119,14 @@ def discover(url, cookie):
         if n["vlink"] and "loom.com" in n["vlink"]:
             add(n, "loom", loom=n["vlink"])
 
-    # 2) Mux: probe por aula nos nós sem loom (pula seções que dão 400)
+    # 2) Mux: probe por aula nos nós sem loom (pula seções que dêo 400)
     probe = [n for n in nodes if not (n["vlink"] and "loom.com" in n["vlink"])]
     sys.stderr.write(f"[probe] {len(probe)} nós sem Loom -> checando Mux...\n")
     for i, n in enumerate(probe, 1):
         try:
             p = next_data(fetch(f"{base}?md={n['id']}", cookie))
         except Exception:
-            continue  # 400 = seção/header, sem vídeo
+            continue  # 400 = seçêo/header, sem vídeo
         v = p.get("video")
         if isinstance(v, dict) and v.get("playbackId") and v.get("status") == "ready":
             add(n, "mux", lesson_id=n["id"], playback=v["playbackId"])

@@ -1,5 +1,5 @@
 // Contexto compartilhado do processo: tudo que `index.ts` monta uma vez e os
-// módulos recebem por injeção. Nenhum módulo importa `index.ts`.
+// módulos recebem por injeçêo. Nenhum módulo importa `index.ts`.
 import type Database from 'better-sqlite3';
 
 import type { Bus } from './bus/bus.js';

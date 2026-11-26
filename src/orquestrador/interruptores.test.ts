@@ -29,8 +29,8 @@ describe('Interruptores', () => {
     const { prefs } = montar();
     const i = new Interruptores(prefs);
     expect(i.bloqueiaResposta()).toBeNull();
-    i.ligar('tudo', 'manutenção');
-    expect(i.bloqueiaResposta()).toContain('manutenção');
+    i.ligar('tudo', 'manutençêo');
+    expect(i.bloqueiaResposta()).toContain('manutençêo');
     expect(i.bloqueiaAgente('ops')).toContain('tudo');
     expect(new Interruptores(prefs).listar()).toHaveLength(1);
     expect(i.desligar('tudo')).toBe(true);

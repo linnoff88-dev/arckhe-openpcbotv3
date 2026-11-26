@@ -1,4 +1,4 @@
-// Operação local: não liga Telegram, não despacha agentes e não testa ferramentas.
+// Operaçêo local: nêo liga Telegram, nêo despacha agentes e nêo testa ferramentas.
 import { montarApp } from '../index.js';
 import { comandoJev, ObservadorJev } from '../orquestrador/jev.js';
 import { agentesCacheados } from '../orquestrador/agentes.js';
@@ -17,7 +17,7 @@ try {
     app.prefs.gravar(chatId,'jev:modo','observar');
     try {
       await new ObservadorJev().observar(app,{
-        chatId,traceId:randomUUID(),texto:'Explique em poucas palavras o que é uma variável em programação.',
+        chatId,traceId:randomUUID(),texto:'Explique em poucas palavras o que é uma variável em programaçêo.',
       },agentesCacheados(),skillsCacheadas(),{rota:'direto',tier:'local',motivo:'Referência manual do exemplo fictício'});
       console.log(comandoJev(app,chatId));
       const r=JSON.parse(app.prefs.obter(chatId,'jev:ultima') ?? '{}');

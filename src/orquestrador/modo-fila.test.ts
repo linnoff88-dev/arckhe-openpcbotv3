@@ -15,7 +15,7 @@ function montar() {
 }
 
 describe('modo de fila', () => {
-  it('parseia e persiste por chat, com padrão collect', () => {
+  it('parseia e persiste por chat, com padrêo collect', () => {
     const { prefs } = montar();
     expect(parsearModo('STEER')).toBe('steer');
     expect(parsearModo('x')).toBeNull();
@@ -37,7 +37,7 @@ describe('modo de fila', () => {
     expect(fila.obter(c.id)?.status).toBe('queued');
   });
 
-  it('geração avança e invalida a anterior', () => {
+  it('geraçêo avança e invalida a anterior', () => {
     const g = new Geracoes();
     const antes = g.atual('k');
     expect(g.vigente('k', antes)).toBe(true);

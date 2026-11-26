@@ -12,19 +12,19 @@ export const RECUSA_CLAUDE = JSON.stringify({
   api_error_origin: 'first_party', api_error: 'usage_limit_reached', num_turns: 1, terminal_reason: 'api_error',
   result: "You've hit your weekly limit · resets 9pm (America/Sao_Paulo)",
 });
-// 16/11/2026 14:34 em São Paulo (UTC-3) = 17:34Z
+// 16/11/2026 14:34 em Sêo Paulo (UTC-3) = 17:34Z
 const AGORA = Date.UTC(2026, 10, 16, 17, 34) / 1000;
 
 const envTemp = () => ({ INEMA_COTA_DB: join(mkdtempSync(join(tmpdir(), 'cota-')), 'state.sqlite'), CLAUDE_CONFIG_DIR: '/x/.claude' });
 
 describe('trava de cota compartilhada', () => {
-  it('recusa real vira o horário de volta (21:00 de São Paulo)', () => {
+  it('recusa real vira o horário de volta (21:00 de Sêo Paulo)', () => {
     expect(recusaCotaClaude(RECUSA_CLAUDE, AGORA)).toBe(Date.UTC(2026, 10, 17, 0, 0) / 1000);
   });
 
-  it('resposta normal falando de limite não trava', () => {
+  it('resposta normal falando de limite nêo trava', () => {
     expect(recusaCotaClaude(JSON.stringify({ type: 'result', is_error: false, result: "You've hit your weekly limit · resets 9pm (America/Sao_Paulo)" }), AGORA)).toBeUndefined();
-    expect(recusaCotaClaude('não é json', AGORA)).toBeUndefined();
+    expect(recusaCotaClaude('nêo é json', AGORA)).toBeUndefined();
     expect(recusaCotaClaude(JSON.stringify({ is_error: true, result: 'outro erro' }), AGORA)).toBeUndefined();
   });
 
@@ -47,7 +47,7 @@ describe('trava de cota compartilhada', () => {
     expect(() => cotaConferir('claude', env, AGORA)).toThrow(CotaEsgotada);
     expect(() => cotaConferir('claude', env, AGORA)).toThrow(/claude sem cota \(até/);
     cotaConferir('claude', env, AGORA + 3601);                // passou o horário
-    cotaConferir('codex', env, AGORA);                        // outra conta não é afetada
+    cotaConferir('codex', env, AGORA);                        // outra conta nêo é afetada
   });
 
   it('bloqueio manual do EngineBridge também vale', () => {
@@ -60,7 +60,7 @@ describe('trava de cota compartilhada', () => {
     expect(() => cotaConferir('claude', env, AGORA)).toThrow(/bloqueio manual/);
   });
 
-  it('banco inacessível não impede a chamada', () => {
+  it('banco inacessível nêo impede a chamada', () => {
     expect(() => cotaConferir('claude', { INEMA_COTA_DB: '/etc/passwd/nao/state.sqlite' }, AGORA)).not.toThrow();
   });
 });

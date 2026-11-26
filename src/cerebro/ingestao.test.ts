@@ -35,7 +35,7 @@ describe('papelDoChat', () => {
   it('responder vence observar quando o chat está nas duas listas', () => {
     expect(papelDoChat('1', ['1'], ['1'])).toBe('responder');
   });
-  it('observa quem está só na lista de observação, e "todos" pega qualquer chat', () => {
+  it('observa quem está só na lista de observaçêo, e "todos" pega qualquer chat', () => {
     expect(papelDoChat('-100', ['1'], ['-100'])).toBe('observar');
     expect(papelDoChat('-999', ['1'], ['todos'])).toBe('observar');
   });
@@ -49,8 +49,8 @@ describe('papelDoChat', () => {
 
 describe('Ingestao', () => {
   it('extrai fatos de um bloco observado e grava com a origem da fonte', async () => {
-    const { ing, cerebro, observar } = montar(['{"fatos":["Paulo fecha a proposta até sexta","Reunião do time mudou para 10h"]}']);
-    for (const t of ['paulo: fecho a proposta até sexta', 'ana: ok', 'ana: a reunião mudou pras 10h', 'paulo: anotado']) observar('-100', t, 'Time');
+    const { ing, cerebro, observar } = montar(['{"fatos":["Paulo fecha a proposta até sexta","Reuniêo do time mudou para 10h"]}']);
+    for (const t of ['paulo: fecho a proposta até sexta', 'ana: ok', 'ana: a reuniêo mudou pras 10h', 'paulo: anotado']) observar('-100', t, 'Time');
     const [r] = await ing.ingerirObservados();
     expect(r).toMatchObject({ fonte: 'telegram:-100', lidos: 4, fatos: 2 });
     const mems = cerebro.listar('-100');
@@ -58,7 +58,7 @@ describe('Ingestao', () => {
     expect(mems.map((m) => m.content)).toContain('Paulo fecha a proposta até sexta');
   });
 
-  it('não reprocessa o que já foi ingerido', async () => {
+  it('nêo reprocessa o que já foi ingerido', async () => {
     const { ing, g, observar } = montar(['{"fatos":["a"]}', '{"fatos":["b"]}']);
     for (const t of ['um', 'dois', 'tres']) observar('-100', t);
     await ing.ingerirObservados();
@@ -73,7 +73,7 @@ describe('Ingestao', () => {
     expect(g.chamadas[1]).not.toContain('um');
   });
 
-  it('bloco curto demais não gasta chamada de LLM', async () => {
+  it('bloco curto demais nêo gasta chamada de LLM', async () => {
     const { ing, g, observar } = montar(['{"fatos":["x"]}']);
     observar('-100', 'oi');
     observar('-100', 'tudo bem?');
@@ -81,7 +81,7 @@ describe('Ingestao', () => {
     expect(g.chamadas).toHaveLength(0);
   });
 
-  it('erro na chamada NÃO avança o marcador: o bloco é relido depois', async () => {
+  it('erro na chamada NêO avança o marcador: o bloco é relido depois', async () => {
     const { ing, observar, db, cerebro } = montar([]);
     const quebrado = { async chamar() { throw new Error('Ollama fora'); } };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -94,8 +94,8 @@ describe('Ingestao', () => {
     expect(ing2.ultimoId('telegram:-100')).toBe(0);
   });
 
-  it('resposta ilegível AVANÇA o marcador: um bloco ruim não trava a fila para sempre', async () => {
-    const { ing, observar } = montar(['isso não é json', '{"fatos":["depois deu certo"]}']);
+  it('resposta ilegível AVANÇA o marcador: um bloco ruim nêo trava a fila para sempre', async () => {
+    const { ing, observar } = montar(['isso nêo é json', '{"fatos":["depois deu certo"]}']);
     for (const t of ['um', 'dois', 'tres']) observar('-100', t);
     const [r1] = await ing.ingerirObservados();
     expect(r1.fatos).toBe(0);
@@ -105,7 +105,7 @@ describe('Ingestao', () => {
     expect(r2.fatos).toBe(1);
   });
 
-  it('conversa normal (não observada) fica fora da ingestão', async () => {
+  it('conversa normal (nêo observada) fica fora da ingestêo', async () => {
     const { ing, cerebro, g } = montar(['{"fatos":["x"]}']);
     for (const t of ['um', 'dois', 'tres']) cerebro.logarTurno('55', 'telegram', 'user', t);
     expect(await ing.ingerirObservados()).toEqual([]);

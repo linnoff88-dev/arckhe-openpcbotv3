@@ -26,7 +26,7 @@ describe('segurança e limites', () => {
     for (const c of ['/h/p/.env', '/h/p/x.env', '/h/.ssh/config', '/h/id_ed25519', '/h/p/store/v3.db', '/h/p/cookies.txt', '/h/token.json'])
       expect(ehSegredo(c), c).toBe(true);
   });
-  it('não barra mídia com palavra parecida no nome', () => {
+  it('nêo barra mídia com palavra parecida no nome', () => {
     expect(ehSegredo('/h/out/token-economy.mp4')).toBe(false);
     expect(tipoDoArquivo('/h/out/a.MP4')).toBe('video');
   });
@@ -34,7 +34,7 @@ describe('segurança e limites', () => {
     const d = mkdtempSync(join(tmpdir(), 'arq-'));
     const f = join(d, 'v.mp4'); writeFileSync(f, 'x');
     expect(motivoRecusa({ caminho: f, tipo: 'video' })).toBeNull();
-    expect(motivoRecusa({ caminho: join(d, 'nao.mp4'), tipo: 'video' })).toMatch(/não existe/);
+    expect(motivoRecusa({ caminho: join(d, 'nao.mp4'), tipo: 'video' })).toMatch(/nêo existe/);
     expect(motivoRecusa({ caminho: 'rel/v.mp4', tipo: 'video' })).toMatch(/absoluto/);
   });
 });

@@ -50,7 +50,7 @@ import { montarCronPadrao } from './tarefas/padrao.js';
 const agora = (): number => Math.floor(Date.now() / 1000);
 
 export function montarApp(): App {
-  lerAgentesIA(); // falhar antes de abrir canais se a seleção de agentes for inválida
+  lerAgentesIA(); // falhar antes de abrir canais se a seleçêo de agentes for inválida
   carregarEnv();
   const cfg = lerConfig();
   const log = (m: string): void => { logger.info(m); };

@@ -2,7 +2,7 @@
 // redondo, GIF). Antes o canal só lia texto/legenda e o arquivo sumia sem
 // aviso (22/10/2026). Agora: baixa até o limite do Bot API (20 MB) para
 // store/anexos/<data>/ e acrescenta ao texto uma linha com o caminho; acima do
-// limite, a linha diz que NÃO baixou, para o agente avisar em vez de ignorar.
+// limite, a linha diz que NêO baixou, para o agente avisar em vez de ignorar.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -33,7 +33,7 @@ function nomeDe(a: Arq, padrao: string): string {
   return `${padrao.split('.')[0]}.${ext}`;
 }
 
-/** Descobre o anexo da mensagem (a foto maior, quando é foto). `null` se não tem. */
+/** Descobre o anexo da mensagem (a foto maior, quando é foto). `null` se nêo tem. */
 export function extrairAnexo(m: MsgComMidia): Anexo | null {
   const um = (tipo: Anexo['tipo'], a: Arq | undefined, padrao: string): Anexo | null =>
     a ? { tipo, fileId: a.file_id, nome: nomeDe(a, padrao), tamanho: a.file_size } : null;
@@ -53,7 +53,7 @@ export function mb(bytes: number | undefined): string {
 /** Linha acrescentada ao texto que vai para o agente. */
 export function linhaAnexo(a: Anexo, r: { caminho?: string; motivo?: string }): string {
   if (r.caminho) return `[anexo recebido: ${a.tipo} · ${mb(a.tamanho)} · salvo em ${r.caminho}]`;
-  return `[anexo recebido: ${a.tipo} · ${mb(a.tamanho)} · NÃO baixado: ${r.motivo}. Avise o Nei e peça outro meio (link ou arquivo menor).]`;
+  return `[anexo recebido: ${a.tipo} · ${mb(a.tamanho)} · NêO baixado: ${r.motivo}. Avise o Nei e peça outro meio (link ou arquivo menor).]`;
 }
 
 export interface Baixador {
@@ -67,7 +67,7 @@ Promise<{ caminho?: string; motivo?: string }> {
   if (a.tamanho !== undefined && a.tamanho > LIMITE_BOT_API) return { motivo: `acima do limite de 20 MB do Bot API do Telegram` };
   try {
     const f = await b.getFile(a.fileId);
-    if (!f.file_path) return { motivo: 'o Telegram não devolveu o caminho do arquivo' };
+    if (!f.file_path) return { motivo: 'o Telegram nêo devolveu o caminho do arquivo' };
     const dados = Buffer.from(await b.buscar(`https://api.telegram.org/file/bot${token}/${f.file_path}`));
     const pasta = join(dir, hoje.toISOString().slice(0, 10));
     mkdirSync(pasta, { recursive: true });

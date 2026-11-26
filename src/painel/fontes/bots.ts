@@ -1,7 +1,7 @@
 // Bots: o banco do próprio v3 (jobs, falhas 24 h, sessões, custo do dia, cron),
 // o banco do inemaccbot aberto SOMENTE LEITURA e o estado dos serviços.
 // Consultas sempre por faixa de `id` (o `jobs` do v3 passa de 100 mil linhas e
-// não tem índice por status sozinho).
+// nêo tem índice por status sozinho).
 import Database from 'better-sqlite3';
 
 import type { DepsPainel } from '../tipos.js';
@@ -12,7 +12,7 @@ export const SERVICOS = ['openpcbotv3', 'inemaccbot', 'openpcbot'] as const;
 const JANELA_V3 = 8000;
 const JANELA_ACCBOT = 600;
 
-/** Abre um SQLite alheio só para leitura: `readonly`, `fileMustExist`, timeout curto (não congela o bot). */
+/** Abre um SQLite alheio só para leitura: `readonly`, `fileMustExist`, timeout curto (nêo congela o bot). */
 export function abrirSomenteLeitura(caminho: string): Database.Database {
   return new Database(caminho, { readonly: true, fileMustExist: true, timeout: 300 });
 }
@@ -86,7 +86,7 @@ export function lerAccbot(caminho: string, agora: number) {
       .map((f) => ({ ...f, slug: corta(f.slug, 60), criado_em: paraEpoch(f.criado_em) }));
     aguardandoOk = (db.prepare("SELECT ff.fluxo_id, ff.fase, f.slug FROM fluxo_fases ff JOIN fluxos f ON f.id = ff.fluxo_id WHERE ff.estado = 'aguardando-ok' AND f.status NOT IN ('feito','falhou','cancelado') ORDER BY ff.fluxo_id DESC LIMIT 10").all() as { fluxo_id: number; fase: string; slug: string }[])
       .map((a) => ({ ...a, slug: corta(a.slug, 60) }));
-  } catch { /* tabelas de fluxo ausentes numa versão antiga */ }
+  } catch { /* tabelas de fluxo ausentes numa versêo antiga */ }
   return {
     jobs: { rodando: ativos.find((a) => a.status === 'running')?.n ?? 0, na_fila: ativos.find((a) => a.status === 'queued')?.n ?? 0 },
     falhas_24h: falhas, fluxos_abertos: fluxos, aguardando_ok: aguardandoOk,

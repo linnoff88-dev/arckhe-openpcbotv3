@@ -1,8 +1,8 @@
 // HTTP na porta própria (3142): GET /health (o hub `wifi` consome), GET /status,
 // GET /api/* (dashboard), GET / e /painel (painel de monitoramento, src/painel/),
 // GET /dashboard (dashboard antigo), POST /api/vagas (só com Bearer), POST /mensagem (canal http:
-// texto entra no bus, resposta volta na mesma requisição). Token opcional
-// via `DASHBOARD_TOKEN_V3` para tudo que não é /health.
+// texto entra no bus, resposta volta na mesma requisiçêo). Token opcional
+// via `DASHBOARD_TOKEN_V3` para tudo que nêo é /health.
 // O painel com login para LAN/túnel mora em OUTRA porta (PAINEL_PORT, 3143): src/painel/servidor-painel.ts.
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 
@@ -121,8 +121,8 @@ export function ligarHttp(app: App): Server {
       json(res, 500, { erro: (e as Error).message });
     }
   });
-  // Loopback por padrão: /mensagem leva a um `claude -p --dangerously-skip-permissions`.
-  // O hub `wifi` roda nesta máquina, então /health continua alcançável. Expor na
+  // Loopback por padrêo: /mensagem leva a um `claude -p --dangerously-skip-permissions`.
+  // O hub `wifi` roda nesta máquina, entêo /health continua alcançável. Expor na
   // LAN exige HTTP_BIND_V3=0.0.0.0 E DASHBOARD_TOKEN_V3 definido.
   const bind = process.env.HTTP_BIND_V3 || '127.0.0.1';
   if (bind !== '127.0.0.1' && bind !== 'localhost' && !token) {

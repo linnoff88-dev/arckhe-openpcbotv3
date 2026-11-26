@@ -139,7 +139,7 @@ Parallel specialists (grokky pattern): when the router indicates `consultar`, up
 | `/health` | Ollama (loaded models, latency), RAM/swap, process RSS, queue, heartbeat, channels |
 | `/ollama status\|preflight <m>\|descarregar <m>` | Ollama manager (unload refuses models that aren't from v3) |
 | `/memoria lista\|buscar <t>\|salvar <t>\|esquecer <id>\|propostas\|aprovar <id>\|descartar <id>` | brain and vault |
-| `/tarefa add [quando] <texto>` · `/tarefa lista` · `/tarefa feita <id>` | your tasks; `quando` = `em 2h`, `amanhã 9h`, `sex 10h`, `15/09 14:30` |
+| `/tarefa add [quando] <texto>` · `/tarefa lista` · `/tarefa feita <id>` | your tasks; `quando` = `em 2h`, `amanhê 9h`, `sex 10h`, `15/09 14:30` |
 | `/daily` | summary: tasks, completed in the last 24 h, daily cost, queue, Ollama, MEMORY.md |
 | `/cron lista\|on <nome>\|off <nome>` | scheduled tasks |
 | `/fontes` · `/fontes ingerir [gmail|agenda]` | observed chats and what has become memory ([docs/CONECTORES.md](docs/CONECTORES.md)) |

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Skool transcribe via Gemini (engine padrão).
+# Skool transcribe via Gemini (engine padrêo).
 # Uso: transcribe-gemini.sh <url-skool> [arquivo-saida.md]
 set -euo pipefail
 
@@ -13,7 +13,7 @@ ENV_FILE="/home/nmaldaner/projetos/openpcbotv2/.env"
 : "${GOOGLE_API_KEY:?Defina GOOGLE_API_KEY no .env}"
 
 CLI="${SKOOL_PP_CLI:-$HOME/printing-press/library/skool/skool-pp-cli}"
-[ -x "$CLI" ] || { echo "skool-pp-cli não encontrado em $CLI"; exit 1; }
+[ -x "$CLI" ] || { echo "skool-pp-cli nêo encontrado em $CLI"; exit 1; }
 
 echo "[gemini] transcrevendo $URL -> $OUT"
 "$CLI" posts transcribe "$URL" --out "$OUT"

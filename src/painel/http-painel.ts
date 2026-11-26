@@ -1,10 +1,10 @@
-// Rotas do painel. Chamado pelo `http.ts` DEPOIS do portão de token que já
-// existe (não mexe nele) e pelo servidor de teste isolado (`src/cli/painel-teste.ts`).
+// Rotas do painel. Chamado pelo `http.ts` DEPOIS do portêo de token que já
+// existe (nêo mexe nele) e pelo servidor de teste isolado (`src/cli/painel-teste.ts`).
 //   GET  /painel                     tela (HTML/CSS/JS inline)
 //   GET  /jarvis                     mesma leitura no visual JARVIS (núcleo, voz, bom dia)
 //   GET  /api/painel                 todos os grupos + alertas
 //   GET  /api/painel/<grupo>         um grupo
-//   GET  /api/painel/terminal?id=&n= conversa de uma sessão registrada, só leitura
+//   GET  /api/painel/terminal?id=&n= conversa de uma sessêo registrada, só leitura
 //   GET  /api/painel/falha?bot=&id=  resultado completo de uma falha (aberto no clique)
 //   POST /api/vagas {classe, valor}  única escrita: exige Bearer SEMPRE (sem token = 403)
 import { conversaLigada } from './conversa.js';
@@ -42,7 +42,7 @@ export async function enviarComId(d: DepsPainel, bruto: string, quem: string) {
   try { id = String((JSON.parse(bruto || '{}') as { id?: unknown }).id ?? ''); } catch { return { status: 400, corpo: { erro: 'JSON inválido' } }; }
   if (!SID.test(id)) return { status: 400, corpo: { erro: 'id inválido' } };
   const pane = paneDoId((await painelEmCache(d)).grupos.terminais.dados?.vivos ?? [], id);
-  if (!pane) return { status: 404, corpo: { erro: 'esta sessão não está no tmux (abra com cct)' } };
+  if (!pane) return { status: 404, corpo: { erro: 'esta sessêo nêo está no tmux (abra com cct)' } };
   return enviarAoPane(d, pane, bruto, quem, id);
 }
 
@@ -54,7 +54,7 @@ export function servirBombando(res: ServerResponse, p: string, dir: string): voi
   const nome = p.slice('/bombando/'.length) || 'index.html';
   if (!ARQ_BOMBANDO.test(nome)) { json(res, 404, { erro: 'arquivo' }); return; }
   let corpo: Buffer;
-  try { corpo = readFileSync(join(dir, nome)); } catch { json(res, 404, { erro: 'painel do youtube-bombando ainda não gerado' }); return; }
+  try { corpo = readFileSync(join(dir, nome)); } catch { json(res, 404, { erro: 'painel do youtube-bombando ainda nêo gerado' }); return; }
   res.writeHead(200, { 'Content-Type': nome.endsWith('.json') ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(corpo);
 }
@@ -95,7 +95,7 @@ export async function tratarPainel(req: IncomingMessage, res: ServerResponse, ur
   }
   if (p === '/api/painel/terminal/tela' || p === '/api/painel/terminal/enviar') {
     // Tela ao vivo e Assumir: só sessões abertas com `cct` (tmux "inema"). Ver: GET. Digitar: POST
-    // (na 3142 exige o Bearer; a 3143 trata o POST antes, com sessão + CSRF).
+    // (na 3142 exige o Bearer; a 3143 trata o POST antes, com sessêo + CSRF).
     const id = (p.endsWith('/tela') ? url.searchParams.get('id') : null) ?? '';
     if (p.endsWith('/enviar')) {
       if (req.method !== 'POST') { json(res, 405, { erro: 'use POST' }); return true; }
@@ -106,21 +106,21 @@ export async function tratarPainel(req: IncomingMessage, res: ServerResponse, ur
       json(res, r.status, r.corpo); return true;
     }
     const pane = paneDoId((await painelEmCache(d)).grupos.terminais.dados?.vivos ?? [], id);
-    if (!pane) { json(res, 404, { erro: 'esta sessão não está no tmux (abra com cct)' }); return true; }
+    if (!pane) { json(res, 404, { erro: 'esta sessêo nêo está no tmux (abra com cct)' }); return true; }
     const r = await telaDoPane(d, pane);
     json(res, r.status, r.corpo); return true;
   }
   if (p === '/api/painel/terminal') {
-    // Conversa de uma sessão registrada, SÓ LEITURA (últimas mensagens, segredos mascarados).
+    // Conversa de uma sessêo registrada, SÓ LEITURA (últimas mensagens, segredos mascarados).
     const id = url.searchParams.get('id') ?? '';
     const n = Math.min(300, Math.max(10, Number(url.searchParams.get('n')) || 80));
     if (!SID.test(id)) { json(res, 400, { erro: 'id inválido' }); return true; }
     const painel = await painelEmCache(d);
     const t = painel.grupos.terminais.dados;
     const conhecida = [...(t?.vivos ?? []), ...(t?.interrompidos ?? [])].some((s) => s.session_id === id);
-    if (!conhecida) { json(res, 404, { erro: 'sessão não registrada' }); return true; }
+    if (!conhecida) { json(res, 404, { erro: 'sessêo nêo registrada' }); return true; }
     const arq = acharTranscript(d.caminhos.claudeProjetos, id);
-    if (!arq) { json(res, 404, { erro: 'conversa não encontrada' }); return true; }
+    if (!arq) { json(res, 404, { erro: 'conversa nêo encontrada' }); return true; }
     json(res, 200, { id, mensagens: lerConversa(lerFim(arq, 1_500_000) ?? '', n) });
     return true;
   }
@@ -130,7 +130,7 @@ export async function tratarPainel(req: IncomingMessage, res: ServerResponse, ur
     if (!Number.isInteger(id) || id < 1) { json(res, 400, { erro: 'id inválido' }); return true; }
     try {
       const f = bot === 'inemaccbot' ? falhaCompletaAccbot(d.caminhos.inemaccbotDb, id) : d.db ? falhaCompletaV3(d.db, id) : null;
-      if (f) json(res, 200, f); else json(res, 404, { erro: 'não achei esse job' });
+      if (f) json(res, 200, f); else json(res, 404, { erro: 'nêo achei esse job' });
     } catch (e) { json(res, 200, { erro: 'sem dados', detalhe: (e as Error).message }); }
     return true;
   }

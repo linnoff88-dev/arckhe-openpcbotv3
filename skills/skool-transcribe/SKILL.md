@@ -1,6 +1,6 @@
 ---
 name: skool-transcribe
-description: Processa posts do Skool — transcreve (Gemini ou inemaVOX local) e dubla via inemaVOX. Use quando o usuário colar URL `skool.com/<community>/<slug>?p=<id>`, ou pedir "transcreve/dubla esse post do skool". Acione também para "transcrição local/vox/whisper" ou "dubla pra <lang>" quando o contexto for Skool.
+description: Processa posts do Skool — transcreve (Gemini ou inemaVOX local) e dubla via inemaVOX. Use quando o usuário colar URL `skool.com/<community>/<slug>?p=<id>`, ou pedir "transcreve/dubla esse post do skool". Acione também para "transcriçêo local/vox/whisper" ou "dubla pra <lang>" quando o contexto for Skool.
 ---
 
 # Skool Transcribe
@@ -9,7 +9,7 @@ Duas formas de transcrever um vídeo de post do Skool. Escolha pelo que o usuár
 
 | Engine | Quando usar | Custo | Velocidade |
 |--------|-------------|-------|------------|
-| `gemini` (default) | Padrão. Rápido e barato. | API Gemini (~free) | ~30s pra vídeo de 20min |
+| `gemini` (default) | Padrêo. Rápido e barato. | API Gemini (~free) | ~30s pra vídeo de 20min |
 | `vox` | "use o vox", "local", "sem cloud", "whisper" | Zero (GPU local) | ~1-3min pra 20min (depende do modelo) |
 
 ## Pré-requisitos comuns
@@ -35,7 +35,7 @@ bash /home/nmaldaner/projetos/openpcbotv2/skills/skool-transcribe/transcribe-gem
   [arquivo-saida.md]
 ```
 
-Saída: markdown com resumo + tópicos + transcrição com timestamps.
+Saída: markdown com resumo + tópicos + transcriçêo com timestamps.
 
 ## Step — Engine inemaVOX (local Whisper GPU)
 
@@ -69,7 +69,7 @@ bash /home/nmaldaner/projetos/openpcbotv2/skills/skool-transcribe/dub-vox.sh \
 
 Pode levar bastante tempo (vídeo de 20min ~10-30min na GPU). Avise no início, use `notify.sh` em checkpoints.
 
-Se a sessão cair antes de terminar, retome com o `job_id` que o vox devolveu:
+Se a sessêo cair antes de terminar, retome com o `job_id` que o vox devolveu:
 ```bash
 bash skills/skool-transcribe/dub-vox.sh resume <job-id> [out.mp4]
 ```
@@ -89,5 +89,5 @@ Para perguntar status sem retomar, use a skill `inemavox`: `bash skills/inemavox
 
 Após transcrever, envie o arquivo via marker:
 ```
-[SEND_FILE:/caminho/absoluto/transcript.md|Transcrição: <título>]
+[SEND_FILE:/caminho/absoluto/transcript.md|Transcriçêo: <título>]
 ```

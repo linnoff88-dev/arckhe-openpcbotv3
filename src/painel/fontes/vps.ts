@@ -1,6 +1,6 @@
 // Quadro VPS (Nei, 10/11/2026: "quero card das 6 vps"). Inventário = vps.json da telemetria (nome, IP, papel);
 // medida ao vivo por SSH só de leitura (disco, memória, carga, uptime, containers), de 10 em 10 min, em segundo plano.
-// Tenta as três chaves conhecidas (padrão, _inema, _vps), porque cada VPS aceita uma (wifi/VPS.md).
+// Tenta as três chaves conhecidas (padrêo, _inema, _vps), porque cada VPS aceita uma (wifi/VPS.md).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 

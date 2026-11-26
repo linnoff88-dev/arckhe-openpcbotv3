@@ -135,18 +135,18 @@
 <a class="btn ghost" href="https://github.com/inematds/openpcbotv3" rel="noopener" target="_blank">Ver no GitHub</a>
 </div>
 </div>
-<figure><img alt="Ilustração do openpcbot v3: assistente pessoal rodando local" src="assets/hero.jpg"/></figure>
+<figure><img alt="Ilustraçêo do openpcbot v3: assistente pessoal rodando local" src="assets/hero.jpg"/></figure>
 </div>
 </header>
-<section id="resumo"><div class="wrap"><h2>Em resumo</h2><p class="sub">O openpcbotv3 é um assistente pessoal que você usa pelo Telegram, pelo painel Jarvis ou por outros canais habilitados. Ele organiza pedidos em uma fila, mantém memória e executa tarefas com ferramentas. Você pode escolher entre as assinaturas Claude Code e Codex por chat, mantendo o Codex como padrão atual. Para usar a execução por assinatura, é preciso instalar o sistema e autenticar os CLIs desejados.</p></div></section>
+<section id="resumo"><div class="wrap"><h2>Em resumo</h2><p class="sub">O openpcbotv3 é um assistente pessoal que você usa pelo Telegram, pelo painel Jarvis ou por outros canais habilitados. Ele organiza pedidos em uma fila, mantém memória e executa tarefas com ferramentas. Você pode escolher entre as assinaturas Claude Code e Codex por chat, mantendo o Codex como padrêo atual. Para usar a execuçêo por assinatura, é preciso instalar o sistema e autenticar os CLIs desejados.</p></div></section>
 <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
 <section id="oque"><div class="wrap">
 <span class="chip">O que é</span>
 <h2>Sucessor do openpcbot v2, desenhado a partir da dor real</h2>
-<p class="sub">O v2 funciona, mas é um monólito sem fila, sem custo por chamada e sem gestão do Ollama, com dois travamentos por falta de RAM em agosto. O v3 pega o que já estava pronto e testado em outros repos locais e monta por camadas.</p>
+<p class="sub">O v2 funciona, mas é um monólito sem fila, sem custo por chamada e sem gestêo do Ollama, com dois travamentos por falta de RAM em agosto. O v3 pega o que já estava pronto e testado em outros repos locais e monta por camadas.</p>
 <div class="grid g3">
 <div class="card"><h3>🧱 Fila de verdade</h3><p>Claim atômico, lease com heartbeat, backoff, idempotência e drain gracioso, portados do inemaccbot com os 107 testes originais. Lanes por tipo de trabalho, um <code>Claude / Codex</code> por vez.</p></div>
-<div class="card"><h3>🧠 Cérebro em PT-BR</h3><p>Memórias com salience e decaimento, busca por FTS5 mais vetor bge-m3, consolidação noturna que detecta contradições e um vault curado que só grava com a sua aprovação.</p></div>
+<div class="card"><h3>🧠 Cérebro em PT-BR</h3><p>Memórias com salience e decaimento, busca por FTS5 mais vetor bge-m3, consolidaçêo noturna que detecta contradições e um vault curado que só grava com a sua aprovaçêo.</p></div>
 <div class="card"><h3>💸 Custo e RAM sob controle</h3><p>Toda chamada de LLM passa por um único gateway: tier local → barato → premium, orçamento mensal com trava, e preflight que recusa carregar modelo grande sem 40 GB livres.</p></div>
 </div>
 </div></section>
@@ -172,62 +172,62 @@
 </div></section>
 <section id="motores"><div class="wrap">
 <h2>Seu Jarvis com várias assinaturas</h2>
-<p class="sub">Se uma assinatura atingir o limite de uso, você pode escolher a outra para os próximos pedidos. O openpcbotv3 já aceita Claude Code e Codex pela assinatura, com seleção manual por chat.</p>
+<p class="sub">Se uma assinatura atingir o limite de uso, você pode escolher a outra para os próximos pedidos. O openpcbotv3 já aceita Claude Code e Codex pela assinatura, com seleçêo manual por chat.</p>
 <div class="flow" aria-label="Fluxo da escolha de motor"><span>Você escolhe o motor</span><span class="arr" aria-hidden="true">→</span><span>O pedido entra na fila</span><span class="arr" aria-hidden="true">→</span><span>Claude ou Codex executa</span><span class="arr" aria-hidden="true">→</span><span>A resposta volta ao mesmo chat</span></div>
 <h3 style="margin-top:32px">O que está configurado</h3>
 <ul>
-<li><strong>Padrão:</strong> Codex pela assinatura, modelo <code>gpt-6.1-sol</code>, esforço <code>medium</code>.</li>
+<li><strong>Padrêo:</strong> Codex pela assinatura, modelo <code>gpt-6.1-sol</code>, esforço <code>medium</code>.</li>
 <li><strong>Alternativa:</strong> Claude Code pela assinatura, com modelo e esforço definidos para cada agente.</li>
 <li><strong>Escopo:</strong> a escolha vale para este chat e para os pedidos criados depois da mudança. O trabalho já enfileirado mantém o motor original.</li>
-<li><strong>Continuidade:</strong> cada motor tem sua própria sessão. Ao trocar, uma nova sessão recebe o pedido original na continuação por job e o contexto recente disponível. Não é uma transferência integral da conversa.</li>
+<li><strong>Continuidade:</strong> cada motor tem sua própria sessêo. Ao trocar, uma nova sessêo recebe o pedido original na continuaçêo por job e o contexto recente disponível. Nêo é uma transferência integral da conversa.</li>
 </ul>
 <h3>Como mudar pelo chat</h3>
 <div class="motor-table"><table><thead><tr><th>Comando</th><th>O que acontece</th></tr></thead><tbody>
 <tr><td><code>/motor</code></td><td>Mostra motor, modelo e esforço deste chat.</td></tr>
 <tr><td><code>/motor codex</code></td><td>Seleciona Codex pela assinatura para os próximos pedidos.</td></tr>
 <tr><td><code>/motor claude</code></td><td>Seleciona Claude Code pela assinatura para os próximos pedidos.</td></tr>
-<tr><td><code>/motor padrao</code></td><td>Volta à configuração padrão do projeto, atualmente Codex.</td></tr>
-<tr><td><code>/status 12345</code></td><td>Mostra a situação e o motor do job 12345.</td></tr>
-<tr><td><code>/job 12345 continue de onde parou</code></td><td>Cria uma continuação do pedido usando o motor selecionado agora. Troque 12345 pelo ID real.</td></tr>
+<tr><td><code>/motor padrao</code></td><td>Volta à configuraçêo padrêo do projeto, atualmente Codex.</td></tr>
+<tr><td><code>/status 12345</code></td><td>Mostra a situaçêo e o motor do job 12345.</td></tr>
+<tr><td><code>/job 12345 continue de onde parou</code></td><td>Cria uma continuaçêo do pedido usando o motor selecionado agora. Troque 12345 pelo ID real.</td></tr>
 </tbody></table></div>
-<p>Exemplo: o Codex ficou sem cota. Espere o pedido atual terminar ou confirme sua situação; depois selecione Claude e continue pelo ID do job.</p>
+<p>Exemplo: o Codex ficou sem cota. Espere o pedido atual terminar ou confirme sua situaçêo; depois selecione Claude e continue pelo ID do job.</p>
 <pre><code>/status 12345
 /motor claude
 /job 12345 continue de onde parou</code></pre>
-<p>Não é preciso reiniciar o bot para mudar o motor. Cada assinatura precisa ter login válido e disponibilidade próprios. Comandos, arquivos e conectores dependem das ferramentas habilitadas em cada executor.</p>
-<details><summary>Configuração e conferência local</summary>
-<p>O arquivo <code>config/agentes-ia.yaml</code> guarda o padrão. A preferência do chat tem prioridade; use <code>/motor padrao</code> para seguir o arquivo novamente.</p>
+<p>Nêo é preciso reiniciar o bot para mudar o motor. Cada assinatura precisa ter login válido e disponibilidade próprios. Comandos, arquivos e conectores dependem das ferramentas habilitadas em cada executor.</p>
+<details><summary>Configuraçêo e conferência local</summary>
+<p>O arquivo <code>config/agentes-ia.yaml</code> guarda o padrêo. A preferência do chat tem prioridade; use <code>/motor padrao</code> para seguir o arquivo novamente.</p>
 <pre><code>motor: codex
 codex:
   modelo: gpt-6.1-sol
   esforco: medium</code></pre>
 <pre><code>npm run ia -- ver
 npm run ia -- validar</code></pre>
-<p>Esses dois comandos apenas leem e validam a configuração: não chamam modelos, não testam login e não verificam saldo. Os CLIs usam assinatura; a adaptação não habilitou novas APIs de modelos.</p>
+<p>Esses dois comandos apenas leem e validam a configuraçêo: nêo chamam modelos, nêo testam login e nêo verificam saldo. Os CLIs usam assinatura; a adaptaçêo nêo habilitou novas APIs de modelos.</p>
 </details>
 <h3 style="margin-top:32px">E se a troca fosse automática?</h3>
-<p><strong>É uma proposta para a próxima etapa, ainda não implementada.</strong> O código do bot pode detectar um erro explícito de limite do Codex e escolher Claude sem pedir ao Codex que tome essa decisão. A decisão por regras não consome tokens de IA nem exige cota restante no Codex.</p>
+<p><strong>É uma proposta para a próxima etapa, ainda nêo implementada.</strong> O código do bot pode detectar um erro explícito de limite do Codex e escolher Claude sem pedir ao Codex que tome essa decisêo. A decisêo por regras nêo consome tokens de IA nem exige cota restante no Codex.</p>
 <ol>
 <li>O executor recebe a recusa por limite de uso e classifica o erro por código, tipo ou mensagem conhecida.</li>
 <li>O bot marca aquele motor como temporariamente indisponível e verifica se a alternativa está configurada e tem as ferramentas necessárias.</li>
-<li>Antes de retomar, confere o progresso e os efeitos externos já realizados. Uma publicação ou envio concluído não pode ser repetido só porque houve uma falha depois.</li>
-<li>O bot abre uma sessão no outro motor com o contexto salvo, registra a troca e avisa no chat.</li>
+<li>Antes de retomar, confere o progresso e os efeitos externos já realizados. Uma publicaçêo ou envio concluído nêo pode ser repetido só porque houve uma falha depois.</li>
+<li>O bot abre uma sessêo no outro motor com o contexto salvo, registra a troca e avisa no chat.</li>
 </ol>
-<p><strong>Sem tokens para decidir não significa execução sem consumo.</strong> A chamada recusada pode já ter executado parte do trabalho; conferir a disponibilidade por uma nova chamada também pode consumir cota. O Claude usará a própria assinatura para continuar e receber o contexto salvo. Se os dois estiverem limitados, ou o estado de uma ação externa for incerto, o fluxo deve aguardar ou pedir intervenção.</p>
-<p>Retomada automática exige registro de progresso independente do modelo. Hoje não há troca automática por cota. API como agente executor, com shell e conectores, também não está pronta; os adaptadores antigos de mensagens não equivalem a esse agente completo.</p>
-<p><a href="https://github.com/inematds/openpcbotv3/blob/main/docs/MOTORES-ASSINATURA.md" target="_blank" rel="noopener">Operação e limites</a> · <a href="https://github.com/inematds/openpcbotv3/blob/main/docs/PLANO-MULTIPROVEDORES.md" target="_blank" rel="noopener">Plano completo, sujeito a aprovação</a></p>
+<p><strong>Sem tokens para decidir nêo significa execuçêo sem consumo.</strong> A chamada recusada pode já ter executado parte do trabalho; conferir a disponibilidade por uma nova chamada também pode consumir cota. O Claude usará a própria assinatura para continuar e receber o contexto salvo. Se os dois estiverem limitados, ou o estado de uma açêo externa for incerto, o fluxo deve aguardar ou pedir intervençêo.</p>
+<p>Retomada automática exige registro de progresso independente do modelo. Hoje nêo há troca automática por cota. API como agente executor, com shell e conectores, também nêo está pronta; os adaptadores antigos de mensagens nêo equivalem a esse agente completo.</p>
+<p><a href="https://github.com/inematds/openpcbotv3/blob/main/docs/MOTORES-ASSINATURA.md" target="_blank" rel="noopener">Operaçêo e limites</a> · <a href="https://github.com/inematds/openpcbotv3/blob/main/docs/PLANO-MULTIPROVEDORES.md" target="_blank" rel="noopener">Plano completo, sujeito a aprovaçêo</a></p>
 </div></section>
 
 <section id="pre"><div class="wrap">
 <span class="chip">Pré-requisitos</span>
 <h2>O que precisa estar no ar</h2>
-<p class="sub">Tudo local. As API keys compartilhadas são lidas em runtime do <code>.env</code> do v2; o v3 só precisa do próprio token de bot.</p>
+<p class="sub">Tudo local. As API keys compartilhadas sêo lidas em runtime do <code>.env</code> do v2; o v3 só precisa do próprio token de bot.</p>
 <div class="grid g3">
 <div class="card"><h3>Ollama como serviço</h3><p>Só HTTP na 11434. Nunca um <code>ollama serve</code> paralelo.</p><pre><span class="c"># modelos usados (mesmas tags do v2)</span>
 <span class="k">ollama</span> pull qwen3.8:27b
 <span class="k">ollama</span> pull llama3.2
 <span class="k">ollama</span> pull bge-m3</pre></div>
-<div class="card"><h3>Node 20+ e assinatura de agente</h3><p>Instale e autentique Codex e/ou Claude Code. A execução é pela assinatura do CLI; confira o login antes de usar o bot.</p><pre><code>node -v
+<div class="card"><h3>Node 20+ e assinatura de agente</h3><p>Instale e autentique Codex e/ou Claude Code. A execuçêo é pela assinatura do CLI; confira o login antes de usar o bot.</p><pre><code>node -v
 codex --version
 claude --version</code></pre></div>
 <div class="card"><h3>Bot próprio no Telegram</h3><p>Crie no BotFather. O token do v2 é recusado no boot (dois <code>getUpdates</code> = 409 e bot surdo).</p><pre><span class="c"># ~/projetos/openpcbotv3/.env</span>
@@ -249,7 +249,7 @@ PISO_RAM_GB=40</pre></div>
 </div></div>
 <div class="step"><div class="b">2</div><div>
 <h3>Rodar o doctor</h3>
-<p>Checa env, Ollama e modelos, RAM, CLIs, v2 ativo, unit e teto de memória. Não muda nada.</p>
+<p>Checa env, Ollama e modelos, RAM, CLIs, v2 ativo, unit e teto de memória. Nêo muda nada.</p>
 <pre><span class="k">npm run doctor</span>
 <span class="c">✅ mesmo modelo geral que o v2   v2=qwen3.8:27b v3=qwen3.8:27b
 ✅ RAM                          63.8 GB disponíveis · piso p/ carregar modelo grande: 40 GB
@@ -270,7 +270,7 @@ PISO_RAM_GB=40</pre></div>
 </div></div>
 <div class="step"><div class="b">5</div><div>
 <h3>Conversar</h3>
-<p>No Telegram, ou por HTTP e CLI enquanto não há token.</p>
+<p>No Telegram, ou por HTTP e CLI enquanto nêo há token.</p>
 <pre><span class="k">npm run cli</span> -- <span class="s">"/health"</span>
 <span class="k">npm run cli</span> -- <span class="s">"lembra que eu prefiro respostas curtas"</span>
 <span class="k">npm run cli</span> -- <span class="s">"no projeto X, conta as linhas de src/app.ts"</span>   <span class="c"># vira job de agente</span></pre>
@@ -282,7 +282,7 @@ PISO_RAM_GB=40</pre></div>
 <span class="k">/usage</span>              <span class="c"># custo hoje/semana/mês, por tier e agente, orçamento</span>
 <span class="k">/health</span>             <span class="c"># Ollama, RAM, RSS, fila, heartbeat, canais</span>
 <span class="k">/memoria</span> lista|buscar|salvar|propostas|aprovar &lt;id&gt;
-<span class="k">/tarefa</span> add amanhã 9h revisar PR   <span class="c"># lembrete + resumo no /daily</span>
+<span class="k">/tarefa</span> add amanhê 9h revisar PR   <span class="c"># lembrete + resumo no /daily</span>
 <span class="k">/cron</span> lista · <span class="k">/ollama</span> status · <span class="k">/consolidar</span> · <span class="k">/novo</span></pre>
 </div></div>
 </div></section>
@@ -305,7 +305,7 @@ PISO_RAM_GB=40</pre></div>
 <span class="c">⛔ já há modelo grande residente (qwen3.8:27b) — política de 1 residente</span>
 
 <span class="k">/ollama descarregar</span> qwen3.8:27b
-<span class="c">⛔ não foi carregado por este processo (pode ser do v2) — recusado</span></pre></div>
+<span class="c">⛔ nêo foi carregado por este processo (pode ser do v2) — recusado</span></pre></div>
 <div class="card"><h3>Health que o hub consome</h3><pre><span class="k">GET</span> /health
 { "ok": true, "rss_mb": 82, "canais": ["telegram","http"],
   "ram": { "disponivelGb": 35.3, "swapUsadoGb": 8.5 },
@@ -315,17 +315,17 @@ PISO_RAM_GB=40</pre></div>
 </div></section>
 <section id="roadmap"><div class="wrap">
 <span class="chip">Roadmap</span>
-<h2>Estrangulamento, não corte seco</h2>
+<h2>Estrangulamento, nêo corte seco</h2>
 <p class="sub">O v3 sobe com bot próprio ao lado do v2. Nada é apagado até a paridade: todos os comandos do v2 respondendo no v3, 7 dias sem job perdido, custo semanal medido.</p>
 <div class="phase"><div class="tag">0–2 ✓</div><div class="d"><strong>Esqueleto, fila, Ollama, custo, telemetria</strong><span>Bus, config YAML, unit com teto de memória; fila portada; gestor do Ollama com preflight; gateway de LLM com orçamento; /status, /usage, /health, alertas.</span></div></div>
-<div class="phase"><div class="tag">3–5 ✓</div><div class="d"><strong>Canais, orquestrador, cérebro, tarefas</strong><span>Telegram/CLI/HTTP; roteador local; agente por CLI com sessão e custo real; memória PT-BR importada do v2, embeddings, consolidação noturna, vault curado; cron como jobs, heartbeat, /tarefa, /daily.</span></div></div>
-<div class="phase"><div class="tag">6–7 ✓</div><div class="d"><strong>Slack, WhatsApp, dashboard, doctor, backup</strong><span>Slack via Web API (desligado até o corte); WhatsApp com guarda que recusa enquanto o v2 é dono da sessão; dashboard em uma página; doctor; backup noturno cifrado.</span></div></div>
-<div class="phase"><div class="tag">8</div><div class="d"><strong>Corte</strong><span>Trocar o token de produção, v2 só leitura por 30 dias, arquivar. Só com ordem explícita. Depois: WhatsApp real em daemon separado, Slack ligado, retenção da tabela de jobs.</span></div></div>
+<div class="phase"><div class="tag">3–5 ✓</div><div class="d"><strong>Canais, orquestrador, cérebro, tarefas</strong><span>Telegram/CLI/HTTP; roteador local; agente por CLI com sessêo e custo real; memória PT-BR importada do v2, embeddings, consolidaçêo noturna, vault curado; cron como jobs, heartbeat, /tarefa, /daily.</span></div></div>
+<div class="phase"><div class="tag">6–7 ✓</div><div class="d"><strong>Slack, WhatsApp, dashboard, doctor, backup</strong><span>Slack via Web API (desligado até o corte); WhatsApp com guarda que recusa enquanto o v2 é dono da sessêo; dashboard em uma página; doctor; backup noturno cifrado.</span></div></div>
+<div class="phase"><div class="tag">8</div><div class="d"><strong>Corte</strong><span>Trocar o token de produçêo, v2 só leitura por 30 dias, arquivar. Só com ordem explícita. Depois: WhatsApp real em daemon separado, Slack ligado, retençêo da tabela de jobs.</span></div></div>
 </div></section>
 <footer>
 <div class="wrap">
 <div class="pill">TypeScript · Node 20</div><div class="pill">SQLite · FTS5</div><div class="pill">Ollama · qwen3.8 · bge-m3</div><div class="pill">grammy</div><div class="pill">Claude Code · Codex CLI</div><div class="pill">systemd --user</div>
-<p style="margin-top:18px">openpcbot v3 · projeto de pesquisa e educação do INEMA ·
+<p style="margin-top:18px">openpcbot v3 · projeto de pesquisa e educaçêo do INEMA ·
       <a href="https://github.com/inematds/openpcbotv3">inematds/openpcbotv3</a> ·
       <a href="https://inema.club">INEMA.CLUB</a></p>
 </div>

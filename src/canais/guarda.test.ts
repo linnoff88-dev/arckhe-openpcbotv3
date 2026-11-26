@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { redigir, valoresSensiveisDoAmbiente } from './guarda.js';
 
-describe('guarda de exfiltração', () => {
+describe('guarda de exfiltraçêo', () => {
   it('redige token de bot Telegram', () => {
     const r = redigir('use 8644490375:AAHx9f2kLmNoPqRsTuVwXyZ0123456789ab no header', []);
     expect(r.redigiu).toBe(true);

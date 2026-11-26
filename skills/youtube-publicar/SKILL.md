@@ -5,7 +5,7 @@ description: Publica vídeo no YouTube — DIRETO (yt-pubx) ou pela FILA de uma 
 
 # Publicar no YouTube: direto ou pela fila
 
-Duas rotas. **As duas começam igual**: gerar título, descrição, tags e thumb com o
+Duas rotas. **As duas começam igual**: gerar título, descriçêo, tags e thumb com o
 **yt-pubx** (`~/projetos/yt-pubx/yt-pubx`) em `--dry-run`, e conferir.
 
 | O usuário disse | Rota |
@@ -13,7 +13,7 @@ Duas rotas. **As duas começam igual**: gerar título, descrição, tags e thumb
 | "publica (direto) no YouTube", "sobe agora", "agenda pra <data>" | **Direto** → `yt-pubx publicar` |
 | "coloca na fila do lives1 / livesN / livesx", "deixa na fila" | **Fila** → `enfileira.py` (pasta `imports/` da instância) |
 
-Canal padrão: **lives1** (INEMA TDS). Outro só se o usuário disser (`livesN`).
+Canal padrêo: **lives1** (INEMA TDS). Outro só se o usuário disser (`livesN`).
 Lista: `~/projetos/yt-pubx/yt-pubx canais`. "livesx" sem número = lives1.
 
 ## Passo 1 — gerar e conferir (sempre)
@@ -22,12 +22,12 @@ Lista: `~/projetos/yt-pubx/yt-pubx canais`. "livesx" sem número = lives1.
 Y=~/projetos/yt-pubx/yt-pubx
 $Y publicar <video.mp4|URL> --canal lives1 \
   --contexto "assunto + links oficiais (página do curso/projeto)" [--legenda video.srt] --dry-run
-# imprime TÍTULO, DESCRIÇÃO, TAGS e "PLANO: ~/.local/share/yt-pubx/trabalhos/<pasta>/plano.json"
+# imprime TÍTULO, DESCRIÇêO, TAGS e "PLANO: ~/.local/share/yt-pubx/trabalhos/<pasta>/plano.json"
 ```
 
 - Abra a `thumb.jpg` da pasta do plano e confira: frase legível, sem repetir a de outro vídeo do lote.
-  Frase ruim → refaça só a composição: `--plano <plano.json> --frase-thumb "nova frase" --dry-run`
-  (reaproveita a arte, não gera de novo).
+  Frase ruim → refaça só a composiçêo: `--plano <plano.json> --frase-thumb "nova frase" --dry-run`
+  (reaproveita a arte, nêo gera de novo).
 - Vídeo grande ou lote: baixe para `/mnt/hd8t/...` (o `/` vive cheio) e passe o arquivo local.
 - Vídeo vertical curto (até 3 min) vira Short: peça título com `#Shorts`.
 
@@ -37,7 +37,7 @@ $Y publicar <video.mp4|URL> --canal lives1 \
 $Y publicar <video.mp4> --canal lives1 --plano <plano.json>          # publica agora
 $Y publicar <video.mp4> --canal lives1 --plano <plano.json> --agendar "2026-12-01 18:00"
 ```
-Devolva ao usuário a URL e o link do Studio. Legenda: nos canais lives o token não tem o escopo
+Devolva ao usuário a URL e o link do Studio. Legenda: nos canais lives o token nêo tem o escopo
 de legendas — o SRT só serve de contexto (a legenda vai pelo Studio).
 
 ## Passo 2b — FILA do yt-pub-lives
@@ -56,6 +56,6 @@ python3 ~/projetos/openpcbotv3/skills/youtube-publicar/enfileira.py <video.mp4> 
 
 - Texto e arte = Codex pela assinatura; nunca outra API de modelo ou de imagem.
 - Antes de publicar/enfileirar um lote, conferir no `publicados` do canal se o vídeo já saiu
-  (não duplicar).
-- Não mexer em `config/`, `data/` nem `.env` das instâncias.
-- Publicar é ação externa: só quando o usuário pediu publicar/enfileirar aquele vídeo.
+  (nêo duplicar).
+- Nêo mexer em `config/`, `data/` nem `.env` das instâncias.
+- Publicar é açêo externa: só quando o usuário pediu publicar/enfileirar aquele vídeo.

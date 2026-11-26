@@ -10,7 +10,7 @@ export interface OpcoesContexto {
   modeloEmbed?: string;
   /** Teto aproximado em tokens (~4 chars/token). */
   tetoTokens?: number;
-  /** Diagnóstico (`/context`): não toca saliência nem accessed_at. */
+  /** Diagnóstico (`/context`): nêo toca saliência nem accessed_at. */
   somenteLeitura?: boolean;
 }
 
@@ -33,7 +33,7 @@ export async function montarContextoMemoria(o: OpcoesContexto, chatId: string, m
     try {
       const [v] = await o.gateway.embed([mensagem], o.modeloEmbed, traceId);
       if (v) for (const m of o.cerebro.buscarVetor(chatId, v, 3)) add(m, `${m.sector}·${m.score.toFixed(2)}`);
-    } catch { /* embeddings são opcionais: sem RAM ou sem modelo, segue só com FTS */ }
+    } catch { /* embeddings sêo opcionais: sem RAM ou sem modelo, segue só com FTS */ }
   }
 
   for (const m of o.cerebro.importantes(chatId, 3)) add(m, 'importante');
@@ -58,7 +58,7 @@ export async function montarContextoMemoria(o: OpcoesContexto, chatId: string, m
   return blocos.join('\n\n');
 }
 
-/** Indexa vetores das memórias que ainda não têm (job da lane `ollama`). */
+/** Indexa vetores das memórias que ainda nêo têm (job da lane `ollama`). */
 export async function indexarPendentes(o: OpcoesContexto, lote = 32): Promise<number> {
   if (!o.gateway || !o.modeloEmbed) return 0;
   const pend = o.cerebro.semVetor(lote);

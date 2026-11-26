@@ -1,4 +1,4 @@
-// Utilitários do painel: cache em memória com uma só execução em voo, leitura
+// Utilitários do painel: cache em memória com uma só execuçêo em voo, leitura
 // do FIM de arquivos grandes, JSON tolerante e `execFile` com teto. Nada aqui
 // varre pastas nem chama modelo/API: o painel só lê o que já está na máquina.
 import { execFile } from 'node:child_process';
@@ -45,7 +45,7 @@ export class Cache {
   limpar(): void { this.val.clear(); }
 }
 
-/** Lê só os últimos `maxBytes` do arquivo. Descarta a primeira linha (cortada) se não começou do zero. */
+/** Lê só os últimos `maxBytes` do arquivo. Descarta a primeira linha (cortada) se nêo começou do zero. */
 export function lerFim(caminho: string, maxBytes: number): string | null {
   let fd: number | undefined;
   try {

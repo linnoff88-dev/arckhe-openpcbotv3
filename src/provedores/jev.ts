@@ -41,7 +41,7 @@ export function validarRespostaJev(p: PedidoJev, d: unknown): RespostaJev {
     const values = Object.values(a.probabilities);
     if (!values.every(v => numero(v, 1))) throw new Error('Jev: probabilidades inválidas');
     const probs = a.probabilities as Record<string, number>;
-    if (Math.abs((values as number[]).reduce((x,y) => x+y,0)-1) > .001 || probs[a.choice]+1e-6 < Math.max(...values as number[])) throw new Error('Jev: distribuição inconsistente');
+    if (Math.abs((values as number[]).reduce((x,y) => x+y,0)-1) > .001 || probs[a.choice]+1e-6 < Math.max(...values as number[])) throw new Error('Jev: distribuiçêo inconsistente');
     answers[id] = { type: 'choice', choice: a.choice, probabilities: probs, confidence: a.confidence };
   }
   const u=d.usage;
@@ -49,7 +49,7 @@ export function validarRespostaJev(p: PedidoJev, d: unknown): RespostaJev {
   return { modelo: d.model, answers, tokensIn: u.input_tokens, tokensOut: u.output_tokens, custoUsdInformado: u.cost };
 }
 
-/** Adaptador do provedor; não chamar fora de GatewayLLM.decidirJev. */
+/** Adaptador do provedor; nêo chamar fora de GatewayLLM.decidirJev. */
 export async function consultarJev(apiKey: string, p: PedidoJev, fetchFn: typeof fetch): Promise<RespostaJev> {
   validarPedidoJev(p);
   const timeout = p.timeoutMs ?? 3000;
@@ -74,7 +74,7 @@ export async function consultarJev(apiKey: string, p: PedidoJev, fetchFn: typeof
   } catch (e) {
     if (ctrl.signal.aborted) throw new Error('Jev: tempo esgotado ou cancelado');
     if (e instanceof Error && e.message.startsWith('Jev:')) throw e;
-    throw new Error('Jev: conexão indisponível');
+    throw new Error('Jev: conexêo indisponível');
   } finally {
     clearTimeout(timer);p.sinal?.removeEventListener('abort', onAbort);
   }

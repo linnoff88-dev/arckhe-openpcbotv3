@@ -1,4 +1,4 @@
-// Classificação por LLM LOCAL pequeno (papel `roteador`), antes de gastar
+// Classificaçêo por LLM LOCAL pequeno (papel `roteador`), antes de gastar
 // token na nuvem. Devolve rota + tier + motivo. Falha = resposta direta local.
 import type { GatewayLLM } from '../custo/gateway.js';
 import type { Tier } from '../custo/registro.js';
@@ -23,12 +23,12 @@ export function promptRoteador(agentes: Agente[], skills: SkillInfo[]): string {
 {"rota":"direto"|"agente","agente":"<id ou null>","tier":"local"|"barato"|"premium","motivo":"<até 12 palavras>","consultar":["<id>",...]}
 
 Regras:
-- "direto" = conversa, pergunta factual curta, resumo, opinião, tradução, texto criativo curto. tier "local".
+- "direto" = conversa, pergunta factual curta, resumo, opiniêo, traduçêo, texto criativo curto. tier "local".
 - "agente" = precisa de FERRAMENTAS: ler/escrever arquivos, rodar comando, mexer em repositório, pesquisar na web a fundo, usar uma skill, mexer em calendário/email/slack. Escolha o agente pelo domínio; sem especialista claro → "lead".
-- Pergunta sobre estado, situação ou andamento de projeto, vídeo, tarefa, job ou publicação = "agente" (precisa consultar).
+- Pergunta sobre estado, situaçêo ou andamento de projeto, vídeo, tarefa, job ou publicaçêo = "agente" (precisa consultar).
 - Na dúvida entre "direto" e "agente", escolha "agente".
 - tier "barato" só em "direto" quando exigir raciocínio longo (>3 passos) ou texto longo (>400 palavras). "premium" NUNCA por conta própria.
-- "consultar": até 2 especialistas [só leitura] cujo contexto ajude o agente escolhido; [] se não ajudar.
+- "consultar": até 2 especialistas [só leitura] cujo contexto ajude o agente escolhido; [] se nêo ajudar.
 - Nunca invente ids fora das listas.
 
 Agentes:
@@ -58,8 +58,8 @@ export function parsearDecisao(bruto: string, agentes: Agente[]): Decisao {
 /** Heurística barata ANTES do LLM: comandos óbvios de ferramenta nem passam pelo roteador. */
 const FERRAMENTA_RE = /\b(cria|crie|criar|edita|edite|editar|corrig|refator|commit|push|deploy|instala|roda|rode|execut|compila|build|teste|arquivo|pasta|repo|reposit[óo]rio|projeto|script|c[óo]digo|bug|erro no|pesquis[ae] (?:a fundo|na web)|agenda|calend[áa]rio|email|e-mail|slack|skill)\b/i;
 
-/** Pedido de consulta/estado: só o agente consegue olhar (rota direta não tem ferramenta). */
-export const CONSULTA_RE = /\b(situa[çc][ãa]o|status|andamento|progresso|verific|confer|checa|cheque|d[áa] uma olhada|olha (?:o|a|se)|como (?:est[áa]|t[áa]|anda|ficou) (?:o|a|os|as)\b|pendente|pend[êe]ncia|publica|publiqu|v[íi]deo|handoff|commit|job)/i;
+/** Pedido de consulta/estado: só o agente consegue olhar (rota direta nêo tem ferramenta). */
+export const CONSULTA_RE = /\b(situa[çc][êa]o|status|andamento|progresso|verific|confer|checa|cheque|d[áa] uma olhada|olha (?:o|a|se)|como (?:est[áa]|t[áa]|anda|ficou) (?:o|a|os|as)\b|pendente|pend[êe]ncia|publica|publiqu|v[íi]deo|handoff|commit|job)/i;
 
 /**
  * Escolha explícita, antes de tudo: "@<id> ..." no começo da mensagem ou uma palavra dos

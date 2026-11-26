@@ -30,7 +30,7 @@ export class Orcamento {
     return { permitido: true, pct, gastoUsd: gasto, limiteUsd: limite, aviso };
   }
 
-  /** Devolve um alerta no máximo UMA vez por transição (70 % e 100 %). */
+  /** Devolve um alerta no máximo UMA vez por transiçêo (70 % e 100 %). */
   alertaPendente(): { chave: string; nivel: 'aviso' | 'erro'; texto: string } | null {
     const d = this.avaliar('barato');
     if (d.pct >= this.cfg.trava_pct && !this.travou) {

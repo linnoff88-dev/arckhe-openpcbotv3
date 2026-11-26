@@ -1,5 +1,5 @@
 // Registry de skills (portado do v2). Só METADATA entra no prompt (openclaw
-// token-use): nome + descrição; o corpo é lido sob demanda por quem executa.
+// token-use): nome + descriçêo; o corpo é lido sob demanda por quem executa.
 import fs from 'node:fs';
 import path from 'node:path';
 

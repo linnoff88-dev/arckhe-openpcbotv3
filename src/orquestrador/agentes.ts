@@ -1,5 +1,5 @@
 // Registry de agentes especialistas (`agents/*/agent.yaml`, portado do v2).
-// Padrão grokky: N especialistas READ-ONLY em paralelo + 1 lead com escrita.
+// Padrêo grokky: N especialistas READ-ONLY em paralelo + 1 lead com escrita.
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';

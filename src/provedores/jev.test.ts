@@ -13,7 +13,7 @@ describe('provedor Jev',()=>{
     const r=await consultarJev('chave-controlada',pedido,fn as typeof fetch);
     expect(r.custoUsdInformado).toBe(.0000042);expect(r.modelo).toContain('20260917');
   });
-  it('recusa rótulos, distribuição, perguntas e custos inválidos',()=>{
+  it('recusa rótulos, distribuiçêo, perguntas e custos inválidos',()=>{
     for (const alterar of [
       (r:any)=>r.answers.rota.choice='agente-inventado',
       (r:any)=>r.answers.rota.probabilities.direto=.1,
@@ -23,12 +23,12 @@ describe('provedor Jev',()=>{
       (r:any)=>delete r.usage.cost,
     ]) {const r=resposta();alterar(r);expect(()=>validarRespostaJev(pedido,r)).toThrow('Jev:');}
   });
-  it('HTTP não vaza mensagem nem segredo do provedor e não faz retry',async()=>{
+  it('HTTP nêo vaza mensagem nem segredo do provedor e nêo faz retry',async()=>{
     const fn=vi.fn(async()=>new Response('segredo-controlado',{status:401}));
     await expect(consultarJev('chave',pedido,fn)).rejects.toThrow(/^Jev: HTTP 401$/);
     expect(fn).toHaveBeenCalledTimes(1);
   });
-  it('cancelamento anterior não envia requisição',async()=>{
+  it('cancelamento anterior nêo envia requisiçêo',async()=>{
     const fn=vi.fn();const ctrl=new AbortController();ctrl.abort();
     await expect(consultarJev('chave',{...pedido,sinal:ctrl.signal},fn)).rejects.toThrow('cancelada');expect(fn).not.toHaveBeenCalled();
   });

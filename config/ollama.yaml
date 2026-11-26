@@ -5,9 +5,9 @@ papeis:
   geral:    { modelo: "qwen3.8:27b", keep_alive: -1, residente: true }
   embed:    { modelo: bge-m3, keep_alive: 10m }
   pesado:   { modelo: "llama3.1:70b", ativo: false }   # desligado na coexistência (42 GB)
-# GB disponíveis mínimos para carregar um modelo GRANDE que não está residente.
+# GB disponíveis mínimos para carregar um modelo GRANDE que nêo está residente.
 piso_ram_gb: 40
-# Nunca descarregar modelo que este processo não carregou (pode ser do v2).
+# Nunca descarregar modelo que este processo nêo carregou (pode ser do v2).
 descarregar_alheios: false
 probe_segundos: 60
 latencia_alerta_ms: 5000

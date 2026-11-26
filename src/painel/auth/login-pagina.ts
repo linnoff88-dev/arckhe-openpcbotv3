@@ -1,11 +1,11 @@
 import { PWA_HEAD } from '../pwa.js';
-// Tela de entrada do painel, no mesmo visual (preto INEMA, amarelo só no botão).
+// Tela de entrada do painel, no mesmo visual (preto INEMA, amarelo só no botêo).
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
 export function paginaLogin(o: { mensagem?: string; erro?: boolean; semSenha?: boolean; google?: boolean } = {}): string {
   const msg = o.mensagem ? `<p class="msg${o.erro ? ' erro' : ''}" role="alert">${esc(o.mensagem)}</p>` : '';
   const form = o.semSenha
-    ? `<p class="msg erro" role="alert">A senha do painel ainda não foi definida.</p><p class="dica">No terminal da máquina: <code>npm run painel-senha</code> (pede a senha sem mostrar) ou <code>npm run painel-senha -- --gerar</code>.</p>`
+    ? `<p class="msg erro" role="alert">A senha do painel ainda nêo foi definida.</p><p class="dica">No terminal da máquina: <code>npm run painel-senha</code> (pede a senha sem mostrar) ou <code>npm run painel-senha -- --gerar</code>.</p>`
     // Usuário fixo "painel" (oculto, mas presente) para o gerenciador de senhas do navegador guardar o par.
     : `<form method="post" action="/login" autocomplete="on">
   <input class="oculto" type="text" name="username" value="painel" autocomplete="username" readonly tabindex="-1" aria-hidden="true">
@@ -34,7 +34,7 @@ button{margin-top:1rem;width:100%;background:var(--amb);color:#1a1206;border:0;b
 .dica{color:var(--mut);font-size:.95rem}
 .oculto{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0}code{font:400 .9rem ui-monospace,monospace;color:var(--txt)}
 </style></head><body><main><div class="caixa">
-<h1>Painel <i>INEMA</i></h1><p class="sub">Entre para ver a máquina, os bots e a produção.</p>
+<h1>Painel <i>INEMA</i></h1><p class="sub">Entre para ver a máquina, os bots e a produçêo.</p>
 ${msg}${form}
 ${o.google ? '<p class="dica">Pelo endereço ccc.inema.pro a entrada também pode ser pela conta Google.</p>' : ''}
 </div></main></body></html>`;

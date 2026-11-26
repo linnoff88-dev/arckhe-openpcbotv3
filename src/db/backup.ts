@@ -1,5 +1,5 @@
 // Backup noturno: `VACUUM INTO` (consistente com WAL) + cifra com `age` se
-// existir, senão gzip. Mantém os últimos 14.
+// existir, senêo gzip. Mantém os últimos 14.
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';

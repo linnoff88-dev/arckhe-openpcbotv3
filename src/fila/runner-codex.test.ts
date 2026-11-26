@@ -17,9 +17,9 @@ describe('Codex por assinatura', () => {
     expect(argumentosCodex(ctx(), {})).toContain('gpt-6.1-sol');
     expect(argumentosCodex(ctx(), { 'gpt-6.1-sol': 'outro-modelo' })).toContain('gpt-6.1-sol');
   });
-  it('não reduz esforço silenciosamente', () => {
+  it('nêo reduz esforço silenciosamente', () => {
     expect(esforcoCodex('xhigh')).toBe('xhigh');
-    expect(() => esforcoCodex('max')).toThrow(/não suportado/);
+    expect(() => esforcoCodex('max')).toThrow(/nêo suportado/);
   });
   it('fixa assinatura, sandbox, esforço e saída JSONL', () => {
     const a = argumentosCodex(ctx());
@@ -38,13 +38,13 @@ describe('Codex por assinatura', () => {
     expect(a).not.toContain('--last');
     expect(a).toContain('gpt-6.1-sol');
   });
-  it('especialista usa sandbox de leitura e não herda MCPs pessoais', () => {
+  it('especialista usa sandbox de leitura e nêo herda MCPs pessoais', () => {
     const a = argumentosCodex({ ...ctx(), vars: { OPENPCBOT_SOMENTE_LEITURA: '1' } });
     expect(a).toContain('sandbox_mode="read-only"');
     expect(a).toContain('--ignore-user-config');
     expect(() => argumentosCodex({ ...ctx(), vars: { OPENPCBOT_MCP: '/nao/importar.json' } })).toThrow(/precisa ser adaptado/);
   });
-  it('isola autenticação de modelo sem retirar credenciais de ferramentas', () => {
+  it('isola autenticaçêo de modelo sem retirar credenciais de ferramentas', () => {
     const env = ambienteAssinatura('codex', { OPENAI_API_KEY: 'teste', ANTHROPIC_API_KEY: 'teste', OPENROUTER_API_KEY: 'teste', OPENAI_BASE_URL: 'x', TELEGRAM_BOT_TOKEN_V3: 'ferramenta', HOME: '/tmp' });
     expect(env.OPENAI_API_KEY).toBeUndefined();
     expect(env.ANTHROPIC_API_KEY).toBeUndefined();
@@ -52,7 +52,7 @@ describe('Codex por assinatura', () => {
     expect(env.OPENAI_BASE_URL).toBeUndefined();
     expect(env.TELEGRAM_BOT_TOKEN_V3).toBe('ferramenta');
   });
-  it('retorna resposta final, sessão e tokens, sem logs de comandos ou raciocínio', () => {
+  it('retorna resposta final, sessêo e tokens, sem logs de comandos ou raciocínio', () => {
     const s = interpretarSaidaCodex(jsonl(
       { type: 'thread.started', thread_id: 't1' },
       { type: 'item.completed', item: { type: 'command_execution', aggregated_output: 'NAO ENTREGAR' } },
@@ -72,7 +72,7 @@ describe('Codex por assinatura', () => {
     expect(RUNNERS.codex).toBeInstanceOf(CodexRunner);
     expect(RUNNERS.claude?.nome).toBe('claude');
   });
-  it('herda execução por subprocesso sem shell', async () => {
+  it('herda execuçêo por subprocesso sem shell', async () => {
     const saida = await new CodexRunner('/bin/echo').iniciar({ ...ctx(), prompt: 'literal $(echo nao-executar)' }).aguardar();
     expect(saida).toContain('literal $(echo nao-executar)');
   });

@@ -1,12 +1,12 @@
-// Ingestão: transforma texto BRUTO de fontes externas (conversas observadas do
+// Ingestêo: transforma texto BRUTO de fontes externas (conversas observadas do
 // Telegram, e-mails, eventos de agenda) em FATOS curtos na tabela `memories`.
 //
-// Por que em lote e não por mensagem: um grupo movimentado geraria uma chamada
-// de LLM por mensagem. A ingestão junta um bloco, faz UMA chamada no Ollama
+// Por que em lote e nêo por mensagem: um grupo movimentado geraria uma chamada
+// de LLM por mensagem. A ingestêo junta um bloco, faz UMA chamada no Ollama
 // residente (custo zero) e grava só o que sobrou como fato durável.
 //
-// `ingestao_estado` guarda até onde cada fonte já foi lida, então rodar duas
-// vezes não duplica nem reprocessa.
+// `ingestao_estado` guarda até onde cada fonte já foi lida, entêo rodar duas
+// vezes nêo duplica nem reprocessa.
 import type Database from 'better-sqlite3';
 
 import type { Cerebro } from './memoria.js';
@@ -29,13 +29,13 @@ export interface ResultadoIngestao {
 const PROMPT = `Você extrai FATOS DURÁVEIS de um trecho de conversa ou de mensagens, em PT-BR.
 Responda SOMENTE JSON: {"fatos":["frase curta", ...]}
 
-O que é fato durável: decisão tomada, compromisso assumido, prazo, preferência declarada,
+O que é fato durável: decisêo tomada, compromisso assumido, prazo, preferência declarada,
 dado de pessoa (papel, empresa, contato), preço/valor combinado, mudança de plano.
-O que NÃO é: saudação, piada, reação, pergunta sem resposta, comentário sobre o clima,
+O que NêO é: saudaçêo, piada, reaçêo, pergunta sem resposta, comentário sobre o clima,
 link sem contexto, qualquer coisa que só valha para os próximos minutos.
 
 Regras: no máximo 8 fatos; cada um com até 20 palavras, auto-contido (quem, o quê, quando);
-escreva o nome de quem falou quando importar; se não houver nada durável, devolva {"fatos":[]}.`;
+escreva o nome de quem falou quando importar; se nêo houver nada durável, devolva {"fatos":[]}.`;
 
 export class Ingestao {
   constructor(
@@ -83,13 +83,13 @@ export class Ingestao {
       const fatos = (Array.isArray(j.fatos) ? j.fatos : []).filter((f): f is string => typeof f === 'string' && f.trim().length > 8);
       let gravados = 0;
       for (const f of fatos.slice(0, 8)) {
-        // `salvar` devolve null quando já existe (dedupe por hash) — não conta.
+        // `salvar` devolve null quando já existe (dedupe por hash) — nêo conta.
         if (this.cerebro.salvar(chatId, f.trim(), 'semantic', fonte)) gravados += 1;
       }
       // Marca aqui mesmo quando a resposta veio ilegível (fatos = []): um bloco
-      // que o modelo não consegue processar não pode travar a fonte para sempre,
+      // que o modelo nêo consegue processar nêo pode travar a fonte para sempre,
       // porque a leitura é `id > ultimo_id` e tudo que vier depois ficaria atrás
-      // dele. Já uma FALHA de chamada (Ollama fora, timeout) cai no catch e NÃO
+      // dele. Já uma FALHA de chamada (Ollama fora, timeout) cai no catch e NêO
       // marca — essa é transitória e o bloco é relido na próxima passagem.
       this.marcar(fonte, ultimoId, itens.length);
       return { ...base, fatos: gravados, ultimoId };

@@ -2,7 +2,7 @@
 // (~/.local/share/inema/terminais/estado/<id>.json: modelo, esforço, contexto, custo,
 // linhas, projeto ativo), o processo (ps) e o transcript JSONL (última atividade,
 // último pedido/resposta). Também lê a conversa para a tela "só leitura".
-// Só lê arquivos; segredos óbvios são mascarados antes de sair.
+// Só lê arquivos; segredos óbvios sêo mascarados antes de sair.
 import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -21,7 +21,7 @@ export interface Processo { cpu: number; mem_mb: number; rodando_s: number }
 
 export interface InfoSessao {
   origem: Origem;
-  /** 'cli' = aberta à mão; 'sdk-cli' = claude -p (script/agente). */
+  /** 'cli' = aberta à mêo; 'sdk-cli' = claude -p (script/agente). */
   entrada: string | null;
   retrato: Retrato | null;
   processo: Processo | null;
@@ -36,7 +36,7 @@ export function mascarar(s: string): string {
     .replace(/((?:api[_-]?key|access[_-]?token|token|secret|senha|password|passwd)["']?\s*[:=]\s*["']?)[^\s"',;]{6,}/gi, '$1[oculto]');
 }
 
-/** Acha o JSONL da sessão em ~/.claude/projects/<pasta>/<id>.jsonl. */
+/** Acha o JSONL da sessêo em ~/.claude/projects/<pasta>/<id>.jsonl. */
 export function acharTranscript(raiz: string, sid: string): string | null {
   if (!SID.test(sid)) return null;
   let pastas: string[];
@@ -104,7 +104,7 @@ function ultimoModelo(texto: string): string | null {
   return null;
 }
 
-/** `entrypoint` da 1ª linha que tiver: cli (à mão) ou sdk-cli (claude -p). */
+/** `entrypoint` da 1ª linha que tiver: cli (à mêo) ou sdk-cli (claude -p). */
 export function lerEntrada(arq: string): string | null {
   try {
     const ini = lerInicio(arq);
@@ -113,9 +113,9 @@ export function lerEntrada(arq: string): string | null {
 }
 function lerInicio(arq: string): string { const b = Buffer.alloc(65536); const fd = openSync(arq, 'r'); try { const n = readSync(fd, b, 0, b.length, 0); return b.subarray(0, n).toString('utf8'); } finally { closeSync(fd); } }
 
-/** A sessão terminou a vez perguntando algo? Só conta se a ÚLTIMA mensagem for do Claude (nada de
+/** A sessêo terminou a vez perguntando algo? Só conta se a ÚLTIMA mensagem for do Claude (nada de
  * ferramenta nem pedido seu depois). Prefere a linha "Sua resposta: …" (regra do CLAUDE.md global);
- * senão, a última linha que termina em "?". Devolve a pergunta (até 200 caracteres) ou null. */
+ * senêo, a última linha que termina em "?". Devolve a pergunta (até 200 caracteres) ou null. */
 export function perguntaPendente(conv: Mensagem[]): string | null {
   const ult = conv[conv.length - 1];
   if (!ult || ult.quem !== 'claude') return null;
@@ -155,7 +155,7 @@ export async function lerProcessos(d: DepsPainel, pids: number[]): Promise<Recor
 }
 
 export interface Origem {
-  /** 'fisica' = você num terminal; 'agente' = aberta por serviço, timer, bot ou outra sessão. */
+  /** 'fisica' = você num terminal; 'agente' = aberta por serviço, timer, bot ou outra sessêo. */
   tipo: 'fisica' | 'agente' | 'desconhecida';
   /** Quem abriu/controla, em português: "você no terminal (pts/3)", "timer finviral-diario", "inemaccbot"… */
   quem: string;
@@ -165,8 +165,8 @@ export interface Origem {
 }
 
 const UNIDADES: Record<string, string> = {
-  'openpcbotv3.service': 'bot v3 (Telegram)', 'inemaccbot.service': 'inemaccbot (fila de execução)',
-  'continua.service': 'vigia continua', 'longrun-vigia.service': 'vigia de execução longa',
+  'openpcbotv3.service': 'bot v3 (Telegram)', 'inemaccbot.service': 'inemaccbot (fila de execuçêo)',
+  'continua.service': 'vigia continua', 'longrun-vigia.service': 'vigia de execuçêo longa',
 };
 
 function lerProc(raiz: string, pid: number, arq: string): string | null {
@@ -184,7 +184,7 @@ function cmdCurto(bruto: string | null): string {
   return corta(r, 90);
 }
 
-/** Descobre quem abriu a sessão: unidade do systemd (cgroup) + processos pais. */
+/** Descobre quem abriu a sessêo: unidade do systemd (cgroup) + processos pais. */
 export function lerOrigem(pid: number | null, tty: string | null, tipoReg: string, raiz = '/proc'): Origem {
   if (!pid) return { tipo: 'desconhecida', quem: tty ? 'terminal' : 'sem processo', unidade: null, cadeia: [] };
   const cg = (lerProc(raiz, pid, 'cgroup') ?? '').trim().split('\n').pop() ?? '';
@@ -205,7 +205,7 @@ export function lerOrigem(pid: number | null, tty: string | null, tipoReg: strin
     p = pp;
   }
   const terminal = /vte-spawn|gnome-terminal|konsole|tmux|session-\d+\.scope/.test(cg);
-  if (viaClaude) return { tipo: 'agente', quem: `outra sessão do Claude (processo ${viaClaude})`, unidade, cadeia };
+  if (viaClaude) return { tipo: 'agente', quem: `outra sessêo do Claude (processo ${viaClaude})`, unidade, cadeia };
   if (viaCodex) return { tipo: 'agente', quem: 'Codex', unidade, cadeia };
   if (unidade && !/^(user@|vte-spawn)/.test(unidade)) {
     const nome = UNIDADES[unidade] ?? `timer/serviço ${unidade.replace(/\.service$/, '')}`;

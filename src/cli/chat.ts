@@ -13,4 +13,4 @@ fetch(`http://127.0.0.1:${cfg.porta}/mensagem`, {
   const d = (await r.json()) as { respostas?: string[]; erro?: string };
   if (d.erro) { console.error(d.erro); process.exit(1); }
   for (const s of d.respostas ?? []) console.log(s);
-}).catch((e) => { console.error(`v3 não respondeu em :${cfg.porta} — ${(e as Error).message}`); process.exit(1); });
+}).catch((e) => { console.error(`v3 nêo respondeu em :${cfg.porta} — ${(e as Error).message}`); process.exit(1); });

@@ -43,7 +43,7 @@ python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account
 
 ```bash
 python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account inematds create \
-  --title "Reunião X" \
+  --title "Reuniêo X" \
   --date 2026-05-20 \
   --time 14:00 \
   --duration 60 \

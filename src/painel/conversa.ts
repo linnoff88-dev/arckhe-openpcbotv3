@@ -1,7 +1,7 @@
 // Conversar com o bot pelo painel (EM TESTE, 10/11/2026). Nei: "seria legal eu poder ter um chat no painel
 // falando com o bot ou um terminal". Só com PAINEL_CHAT=1. O texto entra no bot como se viesse do canal http
-// (chat "painel") — o mesmo caminho do POST /mensagem da 3142, sem abrir a 3142: o agente roda com permissão
-// total, por isso fica desligado por padrão, com log e o mesmo CSRF do Assumir.
+// (chat "painel") — o mesmo caminho do POST /mensagem da 3142, sem abrir a 3142: o agente roda com permissêo
+// total, por isso fica desligado por padrêo, com log e o mesmo CSRF do Assumir.
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';

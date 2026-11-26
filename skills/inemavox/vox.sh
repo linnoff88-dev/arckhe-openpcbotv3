@@ -59,7 +59,7 @@ case "$cmd" in
           PAYLOAD=$(python3 -c "import json,sys; print(json.dumps({'input':sys.argv[1],'asr_engine':sys.argv[2],'whisper_model':sys.argv[3], **({'src_lang':sys.argv[4]} if sys.argv[4] else {})}))" "$INPUT" "$ASR" "$MODEL" "$LANG")
           RESP=$(curl -fsS -X POST "$VOX$ROUTE" -H 'content-type: application/json' -d "$PAYLOAD")
         else
-          [ -f "$INPUT" ] || { echo "arquivo não existe: $INPUT"; exit 1; }
+          [ -f "$INPUT" ] || { echo "arquivo nêo existe: $INPUT"; exit 1; }
           CFG=$(python3 -c "import json,sys; print(json.dumps({'asr_engine':sys.argv[1],'whisper_model':sys.argv[2], **({'src_lang':sys.argv[3]} if sys.argv[3] else {})}))" "$ASR" "$MODEL" "$LANG")
           RESP=$(curl -fsS -X POST "$VOX/api/jobs/transcribe/upload" -F "file=@$INPUT" -F "config_json=$CFG")
         fi ;;

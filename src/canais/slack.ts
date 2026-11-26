@@ -1,4 +1,4 @@
-// Slack via Web API (fetch, sem SDK). DESLIGADO por padrão: o v2 ainda é dono
+// Slack via Web API (fetch, sem SDK). DESLIGADO por padrêo: o v2 ainda é dono
 // do token de usuário; dois pollers duplicariam respostas. Liga com
 // SLACK_ENABLED=1 depois do corte. Também faz o probe de OAuth (auth.test).
 import type { Bus } from '../bus/bus.js';

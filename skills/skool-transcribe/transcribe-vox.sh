@@ -37,7 +37,7 @@ ENV_FILE="/home/nmaldaner/projetos/openpcbotv2/.env"
 
 VOX="${INEMAVOX_URL:-http://localhost:8010}"
 CLI="${SKOOL_PP_CLI:-$HOME/printing-press/library/skool/skool-pp-cli}"
-[ -x "$CLI" ] || { echo "skool-pp-cli não encontrado em $CLI"; exit 1; }
+[ -x "$CLI" ] || { echo "skool-pp-cli nêo encontrado em $CLI"; exit 1; }
 
 # 1) Confirma vox up
 if ! curl -fsS "$VOX/api/system/status" >/dev/null 2>&1; then
@@ -45,7 +45,7 @@ if ! curl -fsS "$VOX/api/system/status" >/dev/null 2>&1; then
   exit 2
 fi
 
-# 2) Baixa MP4 (quality medium = arquivo menor, transcrição é igual)
+# 2) Baixa MP4 (quality medium = arquivo menor, transcriçêo é igual)
 TMP_DIR="$(mktemp -d -t skool-vox-XXXX)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 MP4="$TMP_DIR/video.mp4"
@@ -62,13 +62,13 @@ CONFIG_JSON=$(printf '{"asr_engine":"%s","whisper_model":"%s"%s}' \
   "$ASR" "$MODEL" \
   "$([ -n "$LANG" ] && printf ',"src_lang":"%s"' "$LANG")")
 
-echo "[vox] criando job de transcrição (asr=$ASR model=$MODEL${LANG:+ lang=$LANG})..."
+echo "[vox] criando job de transcriçêo (asr=$ASR model=$MODEL${LANG:+ lang=$LANG})..."
 RESP=$(curl -fsS -X POST "$VOX/api/jobs/transcribe/upload" \
   -F "file=@$MP4" \
   -F "config_json=$CONFIG_JSON")
 
 JOB_ID=$(echo "$RESP" | python3 -c 'import sys,json; print(json.load(sys.stdin)["id"])')
-[ -n "$JOB_ID" ] || { echo "Não conseguiu extrair job id: $RESP"; exit 4; }
+[ -n "$JOB_ID" ] || { echo "Nêo conseguiu extrair job id: $RESP"; exit 4; }
 echo "[vox] job_id=$JOB_ID"
 
 # 4) Polling
@@ -94,7 +94,7 @@ while :; do
 done
 
 # 5) Baixa formatos
-echo "[vox] baixando transcrição..."
+echo "[vox] baixando transcriçêo..."
 curl -fsS "$VOX/api/jobs/$JOB_ID/transcript?format=txt"  -o "$OUT_DIR/$OUT_BASE.txt"
 curl -fsS "$VOX/api/jobs/$JOB_ID/transcript?format=srt"  -o "$OUT_DIR/$OUT_BASE.srt" || true
 curl -fsS "$VOX/api/jobs/$JOB_ID/transcript?format=json" -o "$OUT_DIR/$OUT_BASE.json" || true

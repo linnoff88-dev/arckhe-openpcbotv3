@@ -18,7 +18,7 @@ describe('vps e apis', () => {
     expect(lerInventario(null)).toEqual([]);
   });
 
-  it('lista de APIs: situação desconhecida vira "pedir antes"', () => {
+  it('lista de APIs: situaçêo desconhecida vira "pedir antes"', () => {
     const a = lerApis({ apis: [{ nome: 'GitHub', para: 'repos', situacao: 'liberada' }, { nome: 'X', situacao: 'qualquer' }, { para: 'sem nome' }] });
     expect(a.map((x) => [x.nome, x.situacao])).toEqual([['GitHub', 'liberada'], ['X', 'pedir antes']]);
   });

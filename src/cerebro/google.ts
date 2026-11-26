@@ -1,6 +1,6 @@
 // Ponte entre os conectores Python (conectores/google/) e o cérebro.
 //
-// Roda o CLI, lê o JSON e entrega os itens à `Ingestao`. Não fala com a API do
+// Roda o CLI, lê o JSON e entrega os itens à `Ingestao`. Nêo fala com a API do
 // Google: quem tem o token é o script Python, e é lá que a conta é resolvida.
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -20,7 +20,7 @@ export interface EventoBruto {
   account?: string; id?: string; summary?: string; start?: string; end?: string; location?: string; attendees?: string[];
 }
 
-/** Executa um conector e devolve o JSON. Erro do script vira exceção com o stderr. */
+/** Executa um conector e devolve o JSON. Erro do script vira exceçêo com o stderr. */
 export async function rodarConector(script: 'gmail.py' | 'gcal.py', args: string[], timeoutMs = 120_000): Promise<unknown> {
   const caminho = resolve(DIR_CONECTORES, script);
   if (!existsSync(caminho)) throw new Error(`conector ausente: ${caminho}`);
@@ -28,12 +28,12 @@ export async function rodarConector(script: 'gmail.py' | 'gcal.py', args: string
   try {
     return JSON.parse(stdout || '[]');
   } catch {
-    throw new Error(`${script} não devolveu JSON: ${(stderr || stdout).slice(0, 300)}`);
+    throw new Error(`${script} nêo devolveu JSON: ${(stderr || stdout).slice(0, 300)}`);
   }
 }
 
 /**
- * Id crescente e estável para uma fonte que não tem rowid: usamos a data.
+ * Id crescente e estável para uma fonte que nêo tem rowid: usamos a data.
  * Sem data utilizável, cai para o instante da leitura — o pior caso é reprocessar
  * um item, e o dedupe por hash do cérebro absorve isso.
  */
@@ -66,10 +66,10 @@ export async function ingerirGmail(ing: Ingestao, chatId: string, horas: number,
 /**
  * Eventos dos próximos N dias de TODAS as agendas viram fatos.
  *
- * Aqui o id NÃO é a data do evento, e isso é deliberado: a agenda é uma JANELA,
- * não um fluxo. Se o marcador guardasse o começo do evento mais distante da
- * janela, um compromisso marcado amanhã teria `start` MENOR que o marcador e o
- * filtro `id > ultimo_id` o descartaria para sempre. Então cada passagem usa o
+ * Aqui o id NêO é a data do evento, e isso é deliberado: a agenda é uma JANELA,
+ * nêo um fluxo. Se o marcador guardasse o começo do evento mais distante da
+ * janela, um compromisso marcado amanhê teria `start` MENOR que o marcador e o
+ * filtro `id > ultimo_id` o descartaria para sempre. Entêo cada passagem usa o
  * instante da leitura como id: a janela inteira é reprocessada e o dedupe por
  * hash do cérebro absorve o que já é conhecido. Uma chamada local por dia.
  */
@@ -87,7 +87,7 @@ export async function ingerirCalendario(ing: Ingestao, chatId: string, dias: num
   const out: ResultadoIngestao[] = [];
   for (const [conta, itens] of porConta) {
     const fonte = `gcal:${conta}`;
-    // Duas passagens no mesmo segundo (cron + `/fontes ingerir agenda`) não podem
+    // Duas passagens no mesmo segundo (cron + `/fontes ingerir agenda`) nêo podem
     // se anular por empate no relógio — o marcador só precisa avançar.
     const desde = ing.ultimoId(fonte);
     const id = Math.max(desde + 1, agora());
@@ -97,7 +97,7 @@ export async function ingerirCalendario(ing: Ingestao, chatId: string, dias: num
   return out;
 }
 
-/** Aliases configurados, ou `null` quando o conector não está configurado. */
+/** Aliases configurados, ou `null` quando o conector nêo está configurado. */
 export async function contasConfiguradas(): Promise<string[] | null> {
   try {
     const r = (await rodarConector('gmail.py', ['contas'], 15_000)) as { contas?: Record<string, string> };

@@ -1,7 +1,7 @@
 // `npm run doctor -- --deep` (openclaw `doctor --deep`): probes sintéticos que
-// EXERCITAM o sistema, não só checam config. Cada um é marcado como probe:
+// EXERCITAM o sistema, nêo só checam config. Cada um é marcado como probe:
 // a mensagem no Telegram começa com 🩺, a chamada ao Ollama vai num banco em
-// memória (não entra em `chamadas_llm`), e o job `doctor-probe` não toca
+// memória (nêo entra em `chamadas_llm`), e o job `doctor-probe` nêo toca
 // memória nem notifica ninguém (chat_id null). Roda por último no doctor.
 import Database from 'better-sqlite3';
 

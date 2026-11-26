@@ -1,4 +1,4 @@
-// Entrega do resultado de job de agente (11/11/2026): chat de texto ("painel") não tem chat_id numérico
+// Entrega do resultado de job de agente (11/11/2026): chat de texto ("painel") nêo tem chat_id numérico
 // e o resultado era descartado — o painel só via "job #N".
 import { describe, expect, it } from 'vitest';
 
@@ -22,7 +22,7 @@ describe('entregador de job de agente', () => {
     expect(enviados[0].texto).toContain('duas VPS passam de 50%');
   });
 
-  it('sem chat nenhum não envia', async () => {
+  it('sem chat nenhum nêo envia', async () => {
     const { a, enviados } = app();
     await criarEntregador(a)(job({ input: JSON.stringify({ canal: 'http', texto: 'x', agente: 'lead' }) }));
     expect(enviados).toHaveLength(0);

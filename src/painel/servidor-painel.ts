@@ -1,8 +1,8 @@
-// Servidor do painel em porta PRÓPRIA (PAINEL_PORT, padrão 3143), separado da
-// 3142 — a 3142 tem o POST /mensagem (agente com permissão total) e NUNCA sai
+// Servidor do painel em porta PRÓPRIA (PAINEL_PORT, padrêo 3143), separado da
+// 3142 — a 3142 tem o POST /mensagem (agente com permissêo total) e NUNCA sai
 // do loopback. Aqui só existem: /login, /logout, /, /painel e /jarvis, /bombando/ (youtube-bombando), /api/painel*,
 // POST /api/vagas. Qualquer outra rota → 404.
-// Autenticação: sessão por senha (cookie HttpOnly, 365 dias deslizante: o aparelho
+// Autenticaçêo: sessêo por senha (cookie HttpOnly, 365 dias deslizante: o aparelho
 // fica lembrado) ou JWT do Cloudflare Access.
 // Fora do loopback só sobe com senha definida.
 import { tratarPwa } from './pwa.js';
@@ -47,7 +47,7 @@ function seguranca(res: ServerResponse): void {
   res.setHeader('Content-Security-Policy', CSP);
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  // same-origin, não no-referrer: com no-referrer o navegador manda `Origin: null` no POST do
+  // same-origin, nêo no-referrer: com no-referrer o navegador manda `Origin: null` no POST do
   // formulário e a checagem de origem recusava o próprio login (visto no teste com navegador).
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('Cache-Control', 'no-store');
@@ -72,7 +72,7 @@ function corpo(req: IncomingMessage, max = 4096): Promise<string> {
   });
 }
 
-/** IP do cliente; cabeçalhos do túnel só valem quando a conexão vem do próprio loopback. */
+/** IP do cliente; cabeçalhos do túnel só valem quando a conexêo vem do próprio loopback. */
 export function ipCliente(req: IncomingMessage): string {
   const r = req.socket.remoteAddress ?? '?';
   if (!ehLoopback(r)) return r;
@@ -100,7 +100,7 @@ export function criarServidorPainel(o: OpcoesServidor): Server {
   const cookieSessao = (req: IncomingMessage, tok: string, maxAge = VALIDADE_S) =>
     `${COOKIE}=${tok}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}${viaHttps(req) ? '; Secure' : ''}`;
 
-  /** Quem está pedindo. Com `res`, a sessão renovada (1×/dia) regrava o cookie por mais 365 dias. */
+  /** Quem está pedindo. Com `res`, a sessêo renovada (1×/dia) regrava o cookie por mais 365 dias. */
   const autenticado = async (req: IncomingMessage, res?: ServerResponse): Promise<{ via: string; email?: string; aparelhos?: number } | null> => {
     if (o.access) {
       const jwt = req.headers['cf-access-jwt-assertion'];
@@ -145,7 +145,7 @@ export function criarServidorPainel(o: OpcoesServidor): Server {
         ir(res, '/jarvis', { 'Set-Cookie': cookieSessao(req, o.sessoes.criar(h.salt)) }); return;
       }
       if (p === '/logout') {
-        // Sair deste aparelho; com ?todos=1, sair de todos (exige sessão válida: um estranho não derruba as suas).
+        // Sair deste aparelho; com ?todos=1, sair de todos (exige sessêo válida: um estranho nêo derruba as suas).
         if (m !== 'POST') { json(res, 405, { erro: 'use POST' }); return; }
         if (!mesmaOrigem(req)) { json(res, 403, { erro: 'origem' }); return; }
         if (url.searchParams.get('todos') === '1') {
@@ -189,7 +189,7 @@ export function criarServidorPainel(o: OpcoesServidor): Server {
       }
       if (ehChat) {
         if (req.headers['x-painel'] !== '1' || !mesmaOrigem(req)) { json(res, 403, { erro: 'pedido sem a marca do painel (CSRF)' }); return; }
-        if (!o.deps.conversa) { json(res, 503, { erro: 'conversa não ligada neste servidor' }); return; }
+        if (!o.deps.conversa) { json(res, 503, { erro: 'conversa nêo ligada neste servidor' }); return; }
         let bruto = '';
         try { bruto = await corpo(req, 8192); } catch { json(res, 413, { erro: 'grande' }); return; }
         const r = o.deps.conversa.enviar(bruto, `${quem.via}:${ipCliente(req)}`);
@@ -217,7 +217,7 @@ export function ligarServidorPainel(o: OpcoesServidor, porta: number, bindPedido
   const { bind, recusado } = bindEfetivo(bindPedido, temSenha);
   if (recusado) log(`[painel] PAINEL_BIND=${bindPedido} recusado: sem senha definida (npm run painel-senha) — ficando em 127.0.0.1`);
   const srv = criarServidorPainel(o);
-  srv.on('error', (e) => log(`[painel] servidor do painel não subiu na porta ${porta}: ${(e as Error).message}`));
+  srv.on('error', (e) => log(`[painel] servidor do painel nêo subiu na porta ${porta}: ${(e as Error).message}`));
   srv.listen(porta, bind, () => log(`[painel] ouvindo em ${bind}:${porta} (${temSenha ? 'com senha' : 'sem senha definida'}${o.access ? ', Cloudflare Access ligado' : ''})`));
   return srv;
 }

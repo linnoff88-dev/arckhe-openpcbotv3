@@ -1,4 +1,4 @@
-// Versão JARVIS do painel: JS do cliente válido, sem interpolação perdida, e a rota /jarvis.
+// Versêo JARVIS do painel: JS do cliente válido, sem interpolaçêo perdida, e a rota /jarvis.
 import { tmpdir } from 'node:os';
 import type { AddressInfo } from 'node:net';
 
@@ -10,7 +10,7 @@ import { caminhosPadrao, type DepsPainel } from './tipos.js';
 import { Cache } from './util.js';
 
 describe('tela JARVIS', () => {
-  it('o JS do cliente compila e não tem crase nem ${ sobrando', () => {
+  it('o JS do cliente compila e nêo tem crase nem ${ sobrando', () => {
     expect(() => new Function(JARVIS_JS)).not.toThrow();
     expect(JARVIS_JS).not.toContain('`');
     expect(JARVIS_JS).not.toContain('${');

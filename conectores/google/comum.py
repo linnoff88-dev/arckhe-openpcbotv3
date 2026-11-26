@@ -32,16 +32,16 @@ SCOPES_GCAL = ["https://www.googleapis.com/auth/calendar"]
 
 
 def carregar_contas() -> dict[str, str]:
-    """{alias: email}. Sem o arquivo, morre com instrução — nunca adivinha conta."""
+    """{alias: email}. Sem o arquivo, morre com instruçêo — nunca adivinha conta."""
     if not CONTAS_FILE.exists():
         sys.exit(
-            f"ERRO: {CONTAS_FILE} não existe.\n"
+            f"ERRO: {CONTAS_FILE} nêo existe.\n"
             f'Crie com: mkdir -p {CONFIG_DIR} && echo \'{{"pessoal":"voce@gmail.com"}}\' > {CONTAS_FILE}\n'
             "Depois autentique cada alias: gmail.py --conta pessoal auth"
         )
     contas = json.loads(CONTAS_FILE.read_text())
     if not isinstance(contas, dict) or not contas:
-        sys.exit(f"ERRO: {CONTAS_FILE} deve ser um objeto {{\"alias\": \"email\"}} não vazio.")
+        sys.exit(f"ERRO: {CONTAS_FILE} deve ser um objeto {{\"alias\": \"email\"}} nêo vazio.")
     return {str(k): str(v) for k, v in contas.items()}
 
 
@@ -59,7 +59,7 @@ def resolver_contas(arg: str | None) -> list[str]:
     escolhidas = [a.strip() for a in arg.split(",") if a.strip()]
     for a in escolhidas:
         if a not in contas:
-            sys.exit(f"ERRO: conta '{a}' não está em {CONTAS_FILE}. Disponíveis: {', '.join(contas)}")
+            sys.exit(f"ERRO: conta '{a}' nêo está em {CONTAS_FILE}. Disponíveis: {', '.join(contas)}")
     return escolhidas
 
 
@@ -90,12 +90,12 @@ def credenciais(servico: str, conta: str, scopes: list[str], interativo: bool = 
                 sys.exit(f"ERRO: token de '{conta}' ({servico}) inválido: {e}\nRode: {servico}.py --conta {conta} auth")
     if not interativo:
         sys.exit(
-            f"ERRO: conta '{conta}' não autenticada para {servico}.\n"
+            f"ERRO: conta '{conta}' nêo autenticada para {servico}.\n"
             f"Rode: python3 {servico}.py --conta {conta} auth"
         )
     if not CREDS_FILE.exists():
         sys.exit(
-            f"ERRO: {CREDS_FILE} não existe.\n"
+            f"ERRO: {CREDS_FILE} nêo existe.\n"
             "Crie um OAuth client tipo 'Desktop app' em console.cloud.google.com "
             "(APIs & Services → Credentials), baixe o JSON e salve nesse caminho."
         )

@@ -52,7 +52,7 @@ async function main(): Promise<void> {
   if (s1.length < SENHA_MIN) { console.error(`Senha curta: use pelo menos ${SENHA_MIN} caracteres.`); process.exit(1); }
   if (process.stdin.isTTY) {
     const s2 = await perguntar('Repita a senha: ');
-    if (s1 !== s2) { console.error('As duas senhas não batem. Nada foi gravado.'); process.exit(1); }
+    if (s1 !== s2) { console.error('As duas senhas nêo batem. Nada foi gravado.'); process.exit(1); }
   }
   const existia = existsSync(arq);
   gravarHash(await gerarHash(s1), arq);

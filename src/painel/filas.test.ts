@@ -38,7 +38,7 @@ describe('filas', () => {
     expect(m.find((i) => i.id.endsWith('/video'))?.estado).toBe('feito');
   });
 
-  it('continua vazio vira problema (não "nenhuma espera")', () => {
+  it('continua vazio vira problema (nêo "nenhuma espera")', () => {
     const d = mkdtempSync(join(tmpdir(), 'cont-'));
     writeFileSync(join(d, 'e.json'), '');
     expect(itensContinua(join(d, 'e.json')).problema).toMatch(/VAZIO/);

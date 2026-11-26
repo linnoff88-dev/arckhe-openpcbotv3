@@ -4,7 +4,7 @@ import { OLLAMA_DEFAULT } from '../config/yaml.js';
 import { GestorOllama, type ModeloCarregado } from './gestor.js';
 
 const ram = (disponivelGb: number) => (): { totalGb: number; disponivelGb: number; swapUsadoGb: number } => ({ totalGb: 119, disponivelGb, swapUsadoGb: 8 });
-const fetchNunca: typeof fetch = async () => { throw new Error('fetch não deveria ser chamado'); };
+const fetchNunca: typeof fetch = async () => { throw new Error('fetch nêo deveria ser chamado'); };
 const fetchOk = (body: unknown): typeof fetch => (async () => new Response(JSON.stringify(body), { status: 200 })) as typeof fetch;
 
 function gestor(disp: number, fetchFn: typeof fetch = fetchNunca): GestorOllama {
@@ -13,13 +13,13 @@ function gestor(disp: number, fetchFn: typeof fetch = fetchNunca): GestorOllama 
 
 const q27: ModeloCarregado = { name: 'qwen3.8:27b', size: 17e9 };
 
-describe('preflight de RAM (garantia de não faltar memória)', () => {
+describe('preflight de RAM (garantia de nêo faltar memória)', () => {
   it('modelo já residente passa sempre, mesmo com RAM baixa', async () => {
     const p = await gestor(3).preflight('qwen3.8:27b', [q27]);
     expect(p).toMatchObject({ ok: true, residente: true });
   });
 
-  it('modelo grande NÃO residente exige o piso', async () => {
+  it('modelo grande NêO residente exige o piso', async () => {
     expect((await gestor(30).preflight('qwen3.8:27b', [])).ok).toBe(false);
     expect((await gestor(45).preflight('qwen3.8:27b', [])).ok).toBe(true);
   });
@@ -35,14 +35,14 @@ describe('preflight de RAM (garantia de não faltar memória)', () => {
     expect((await gestor(7).preflight('llama3.2', [q27])).ok).toBe(true);
   });
 
-  it('nomes com e sem :latest são o mesmo modelo', () => {
+  it('nomes com e sem :latest sêo o mesmo modelo', () => {
     expect(GestorOllama.mesmoModelo('llama3.2', 'llama3.2:latest')).toBe(true);
     expect(GestorOllama.mesmoModelo('qwen3.8:27b', 'qwen3.8-64k:latest')).toBe(false);
   });
 });
 
 describe('descarregar', () => {
-  it('recusa modelo que este processo não carregou (pode ser do v2)', async () => {
+  it('recusa modelo que este processo nêo carregou (pode ser do v2)', async () => {
     const r = await gestor(50).descarregar('qwen3.8:27b');
     expect(r.ok).toBe(false);
     expect(r.motivo).toMatch(/v2/);

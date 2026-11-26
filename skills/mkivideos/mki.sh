@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # mkivideos client — openpcbot fala com o serviço autônomo mkivideos (fila de vídeos).
-# O bot NÃO roda mais o motor in-process; só submete e consulta via este wrapper (transporte v1 = CLI).
+# O bot NêO roda mais o motor in-process; só submete e consulta via este wrapper (transporte v1 = CLI).
 # Subcomandos:
 #   ping
 #   add <explicativo|curso|demo> <assunto/link> [--vertical] [--enviar] [--silencioso] [--pasta <dir|.mp4>] [--curso <nome>] [--modulo <label>]
 #   fila
 #   stats
 #   status <id>
-#   get <id>            -> só o caminho do .mp4 (vazio se não pronto)
+#   get <id>            -> só o caminho do .mp4 (vazio se nêo pronto)
 #   cancelar <id>
 set -euo pipefail
 
@@ -27,7 +27,7 @@ case "$cmd" in
     if curl -fsS --max-time 5 "$DASH/api/stats?token=$TOKEN" >/dev/null 2>&1; then
       echo "[mki] daemon OK $DASH"
     else
-      echo "[mki] daemon DOWN $DASH (a fila ainda aceita add/consulta via CLI, mas não processa sem o daemon)"; exit 1
+      echo "[mki] daemon DOWN $DASH (a fila ainda aceita add/consulta via CLI, mas nêo processa sem o daemon)"; exit 1
     fi ;;
   add|plan|fila|stats|status|get|cancelar|cancel|help)
     exec "${CLI[@]}" "$cmd" "$@" ;;

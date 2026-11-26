@@ -2,7 +2,7 @@
 // coletados e devolve alertas com chave estável `regra:sujeito` (a voz da tela
 // e o aviso no Telegram deduplicam por ela). Fonte ausente nunca dispara alerta.
 //
-// Janelas escolhidas para a TV não nascer vermelha com o histórico:
+// Janelas escolhidas para a TV nêo nascer vermelha com o histórico:
 //   job/rodada falhou → últimas 24 h · fila com erro → item com data nas últimas 48 h
 //   reinício → últimas 6 h · erro de memória da GPU → última hora.
 import type { AlertaPainel, Grupo, NomeGrupo } from './tipos.js';
@@ -38,12 +38,12 @@ export const LIMITES = { discoPct: 90, memoriaGb: 10, reinicioH: 6, limitePct: 8
 interface Regra { id: string; grupo: NomeGrupo; avaliar: (g: GruposColetados, agora: number) => Omit<AlertaPainel, 'grupo'>[] }
 
 const hora = (t: number | null) => (t ? new Date(t * 1000).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '?');
-// "hoje às 10:00", "amanhã às 10:00" ou "sáb 21/11 às 09:00".
+// "hoje às 10:00", "amanhê às 10:00" ou "sáb 21/11 às 09:00".
 const quando = (t: number) => {
   const d = new Date(t * 1000), h = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   const dia = (x: Date) => x.toDateString(), hoje = new Date(), amanha = new Date(Date.now() + 86400e3);
   if (dia(d) === dia(hoje)) return `hoje às ${h}`;
-  if (dia(d) === dia(amanha)) return `amanhã às ${h}`;
+  if (dia(d) === dia(amanha)) return `amanhê às ${h}`;
   return `${d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')} ${d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${h}`;
 };
 const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -68,7 +68,7 @@ export const REGRAS: Regra[] = [
     const b = g.maquina.dados?.boot_em;
     return b && agora - b < LIMITES.reinicioH * 3600 ? [{ chave: `reinicio:${b}`, nivel: 'aviso', texto: `A máquina reiniciou às ${hora(b)}` }] : [];
   } },
-  // Um quadro por bot (11/11): cada regra cai no quadro do seu bot; as chaves não mudaram.
+  // Um quadro por bot (11/11): cada regra cai no quadro do seu bot; as chaves nêo mudaram.
   ...([['openpcbotv3', 'v3'], ['inemaccbot', 'inemaccbot'], ['openpcbot', 'v2']] as const).map(([svc, grupo]): Regra => ({ id: `servico-${grupo}`, grupo, avaliar: (g) => {
     const st = g.bots.dados?.servicos?.[svc];
     return st && st !== 'active' && st !== 'desconhecido' ? [{ chave: `servico:${svc}`, nivel: 'erro' as const, texto: `Serviço ${svc} está ${st}` }] : [];
@@ -80,7 +80,7 @@ export const REGRAS: Regra[] = [
   { id: 'rodada-falhou', grupo: 'producao', avaliar: (g) => (g.producao.dados?.falhas ?? [])
     .map((r) => ({ chave: `rodada-falhou:${r.unidade}:${r.edicao ?? r.fim}`, nivel: 'erro' as const, texto: `Rodada ${r.unidade} falhou às ${hora(r.fim)}${r.motivo ? ': ' + r.motivo : ''}` })) },
   { id: 'rodada-presa', grupo: 'producao', avaliar: (g) => (g.producao.dados?.presas ?? [])
-    .map((r) => ({ chave: `rodada-presa:${r.unidade}:${r.inicio}`, nivel: 'erro' as const, texto: `Rodada ${r.unidade} começou às ${hora(r.inicio)} e não terminou` })) },
+    .map((r) => ({ chave: `rodada-presa:${r.unidade}:${r.inicio}`, nivel: 'erro' as const, texto: `Rodada ${r.unidade} começou às ${hora(r.inicio)} e nêo terminou` })) },
   { id: 'rodada-interrompida', grupo: 'producao', avaliar: (g) => (g.producao.dados?.interrompidas ?? [])
     .map((r) => ({ chave: `rodada-interrompida:${r.unidade}:${r.inicio}`, nivel: 'aviso' as const, texto: `${r.unidade} falhou hoje (a máquina reiniciou no meio)${r.proxima ? ' — vai rodar de novo ' + quando(r.proxima) : ''}` })) },
   { id: 'espera', grupo: 'producao', avaliar: (g) => (g.producao.dados?.esperas ?? [])
@@ -111,7 +111,7 @@ export const REGRAS: Regra[] = [
   { id: 'vps', grupo: 'vps', avaliar: (g) => (g.vps.dados?.vps ?? []).flatMap((v) => {
     const m = v.medida;
     if (!m) return [];
-    if (!m.ok) return [{ chave: `vps-fora:${v.id}`, nivel: 'aviso' as const, texto: `${v.id.toUpperCase()} (${v.nome}) não respondeu: ${m.erro ?? 'sem resposta'}` }];
+    if (!m.ok) return [{ chave: `vps-fora:${v.id}`, nivel: 'aviso' as const, texto: `${v.id.toUpperCase()} (${v.nome}) nêo respondeu: ${m.erro ?? 'sem resposta'}` }];
     if (m.disco_pct !== null && m.disco_pct >= LIMITES.discoPct) return [{ chave: `vps-disco:${v.id}`, nivel: m.disco_pct >= 95 ? 'erro' as const : 'aviso' as const, texto: `${v.id.toUpperCase()} (${v.nome}) com disco em ${m.disco_pct}%` }];
     return [];
   }) },

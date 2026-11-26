@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import Database from 'better-sqlite3';
 
 // O conector Python é substituído no nível do `execFile`: o que se testa aqui é
-// a SEMÂNTICA DO MARCADOR, não a API do Google.
+// a SEMÂNTICA DO MARCADOR, nêo a API do Google.
 const saidas: string[] = [];
 vi.mock('node:child_process', () => ({
   // promisify() sem o símbolo custom resolve o 1º valor do callback — por isso
@@ -18,7 +18,7 @@ const { ingerirCalendario, ingerirGmail } = await import('./google.js');
 
 const relogio = { t: 1_757_000_000 };
 let ing: InstanceType<typeof Ingestao>;
-const gateway = { async chamar() { return { texto: '{"fatos":["Reunião com o time na terça"]}' }; } };
+const gateway = { async chamar() { return { texto: '{"fatos":["Reuniêo com o time na terça"]}' }; } };
 
 beforeEach(() => {
   saidas.length = 0;
@@ -37,7 +37,7 @@ describe('ingerirCalendario', () => {
     const marcador = ing.ultimoId('gcal:pessoal');
     expect(marcador).toBeGreaterThan(0);
 
-    // 2ª passagem, um dia depois: entra um compromisso para AMANHÃ, cujo `start`
+    // 2ª passagem, um dia depois: entra um compromisso para AMANHê, cujo `start`
     // é MENOR que o da viagem. Com o marcador pela data do evento ele sumiria.
     relogio.t += 86_400;
     saidas.push(JSON.stringify([
@@ -49,7 +49,7 @@ describe('ingerirCalendario', () => {
     expect(ing.ultimoId('gcal:pessoal')).toBeGreaterThan(marcador);
   });
 
-  it('duas passagens no mesmo segundo não se anulam por empate de relógio', async () => {
+  it('duas passagens no mesmo segundo nêo se anulam por empate de relógio', async () => {
     saidas.push(JSON.stringify([{ account: 'pessoal', summary: 'A', start: '2026-09-10T09:00:00-03:00' }]));
     await ingerirCalendario(ing, 'c1', 14, undefined, () => relogio.t);
     const m1 = ing.ultimoId('gcal:pessoal');
@@ -69,7 +69,7 @@ describe('ingerirGmail', () => {
     const r1 = await ingerirGmail(ing, 'c1', 8, undefined, () => relogio.t);
     expect(r1.map((x) => x.fonte).sort()).toEqual(['gmail:pessoal', 'gmail:trabalho']);
 
-    // Repetir o MESMO lote não reprocessa nada: o marcador já passou dessas datas.
+    // Repetir o MESMO lote nêo reprocessa nada: o marcador já passou dessas datas.
     saidas.push(JSON.stringify([
       { conta: 'pessoal', id: 'a', de: 'x@y', assunto: 'Nota', data: '2026-09-06T10:00:00Z', resumo: 'oi' },
     ]));

@@ -12,7 +12,7 @@ ENV_FILE="/home/nmaldaner/projetos/openpcbotv2/.env"
 
 VOX="${INEMAVOX_URL:-http://localhost:8010}"
 CLI="${SKOOL_PP_CLI:-$HOME/printing-press/library/skool/skool-pp-cli}"
-[ -x "$CLI" ] || { echo "skool-pp-cli não encontrado em $CLI"; exit 1; }
+[ -x "$CLI" ] || { echo "skool-pp-cli nêo encontrado em $CLI"; exit 1; }
 
 # pré-flight vox
 curl -fsS --max-time 5 "$VOX/api/system/status" >/dev/null \

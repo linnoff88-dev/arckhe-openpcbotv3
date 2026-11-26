@@ -8,7 +8,7 @@ Uso:
   coletar_textos.py <url-classroom> <pasta-destino>
 
 Cookie: usa SKOOL_COOKIE do ambiente (com auth_token + aws-waf-token) ou .env do openpcbot.
-Nome do arquivo: <curso>__<NN>-<titulo>.md  (mesmo padrão do classroom.py)
+Nome do arquivo: <curso>__<NN>-<titulo>.md  (mesmo padrêo do classroom.py)
 """
 import sys, os, re, json, time, urllib.request
 
@@ -119,9 +119,9 @@ _URLFRAG = re.compile(r"^[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+$")
 
 
 def _is_url_fragment(block):
-    """Parágrafo que é só a CONTINUAÇÃO de uma URL quebrada pelo Skool:
+    """Parágrafo que é só a CONTINUAÇêO de uma URL quebrada pelo Skool:
     um único text node, sem marcas, sem espaços, com chars válidos de URL,
-    e que não inicia uma URL nova (não começa com http)."""
+    e que nêo inicia uma URL nova (nêo começa com http)."""
     if block.get("type") != "paragraph":
         return None
     c = block.get("content") or []
@@ -169,7 +169,7 @@ def desc_to_md(desc):
     try:
         doc = json.loads(d)
     except Exception:
-        return desc  # devolve cru se não for JSON
+        return desc  # devolve cru se nêo for JSON
     if isinstance(doc, dict):
         doc = doc.get("content", [])
     doc = _rejoin_broken_urls(doc)

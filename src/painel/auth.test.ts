@@ -48,7 +48,7 @@ describe('senha', () => {
     expect(bindEfetivo('0.0.0.0', true)).toEqual({ bind: '0.0.0.0', recusado: false });
     expect(bindEfetivo(undefined, false)).toEqual({ bind: '127.0.0.1', recusado: false });
   });
-  it('sessão sobrevive a reinício (arquivo 600 só com hash) e cai quando a senha muda', () => {
+  it('sessêo sobrevive a reinício (arquivo 600 só com hash) e cai quando a senha muda', () => {
     const arq = join(dir, 'sessoes.json');
     const a = new Sessoes(arq);
     const tok = a.criar('salt-1');
@@ -116,7 +116,7 @@ describe('servidor do painel (porta própria com login)', () => {
 
   const login = (senha: string, ip: string) => fetch(`${base}/login`, { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Forwarded-For': ip }, body: new URLSearchParams({ senha }).toString() });
 
-  it('sem sessão: tela vai ao login, API dá 401; cabeçalhos de segurança', async () => {
+  it('sem sessêo: tela vai ao login, API dá 401; cabeçalhos de segurança', async () => {
     const t = await fetch(`${base}/painel`, { redirect: 'manual' });
     expect(t.status).toBe(303);
     expect(t.headers.get('location')).toBe('/login');
@@ -129,7 +129,7 @@ describe('servidor do painel (porta própria com login)', () => {
     expect(((await a.json()) as { login: boolean }).login).toBe(true);
     expect((await fetch(`${base}/login`)).status).toBe(200);
   });
-  it('rotas fora da lista dão 404 mesmo com sessão', async () => {
+  it('rotas fora da lista dêo 404 mesmo com sessêo', async () => {
     const r = await login(SENHA, '10.0.0.1');
     const ck = (r.headers.get('set-cookie') ?? '').split(';')[0];
     for (const p of ['/mensagem', '/api/fila', '/health', '/dashboard', '/api/custo']) {
@@ -142,7 +142,7 @@ describe('servidor do painel (porta própria com login)', () => {
     expect((await login(SENHA, '10.9.9.9')).status).toBe(429);
     expect((await login(SENHA, '10.9.9.8')).status).toBe(303);
   });
-  it('sessão válida: 200, cookie HttpOnly/SameSite, Secure só via https do túnel; logout derruba', async () => {
+  it('sessêo válida: 200, cookie HttpOnly/SameSite, Secure só via https do túnel; logout derruba', async () => {
     const r = await login(SENHA, '10.0.0.2');
     const sc = r.headers.get('set-cookie') ?? '';
     expect(sc).toMatch(/HttpOnly/); expect(sc).toMatch(/SameSite=Lax/); expect(sc).not.toMatch(/Secure/);
@@ -156,7 +156,7 @@ describe('servidor do painel (porta própria com login)', () => {
     expect((await fetch(`${base}/logout`, { method: 'POST', redirect: 'manual', headers: { Cookie: ck } })).status).toBe(303);
     expect((await fetch(`${base}/api/painel`, { headers: { Cookie: ck } })).status).toBe(401);
   });
-  it('POST /api/vagas: sem sessão 401; sem marca/Origin estranha 403 (CSRF); com sessão funciona sem Bearer', async () => {
+  it('POST /api/vagas: sem sessêo 401; sem marca/Origin estranha 403 (CSRF); com sessêo funciona sem Bearer', async () => {
     const ck = ((await login(SENHA, '10.0.0.4')).headers.get('set-cookie') ?? '').split(';')[0];
     const host = base.replace('http://', '');
     const post = (h: Record<string, string>) => fetch(`${base}/api/vagas`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: '{"classe":"gpu","valor":2}' });
@@ -169,7 +169,7 @@ describe('servidor do painel (porta própria com login)', () => {
     expect(chamadas.length).toBe(1);
     expect(chamadas[0].slice(1)).toEqual(['gpu', '2']);
   });
-  it('JWT do Access válido autentica sem senha; inválido não', async () => {
+  it('JWT do Access válido autentica sem senha; inválido nêo', async () => {
     expect((await fetch(`${base}/api/painel`, { headers: { 'Cf-Access-Jwt-Assertion': jwt(corpoOk) } })).status).toBe(200);
     expect((await fetch(`${base}/api/painel`, { headers: { 'Cf-Access-Jwt-Assertion': jwt({ ...corpoOk, exp: T - 5 }) } })).status).toBe(401);
     expect((await fetch(`${base}/api/painel`, { headers: { 'Cf-Access-Jwt-Assertion': jwt({ ...corpoOk, email: 'x@y.z' }) } })).status).toBe(401);
@@ -241,7 +241,7 @@ describe('aparelho lembrado: 365 dias deslizantes', () => {
     expect((await fetch(`${b}/logout?todos=1`, { method: 'POST', redirect: 'manual', headers: { Cookie: ck2 } })).status).toBe(303);
     expect((await fetch(`${b}/api/painel/sites`, { headers: { Cookie: ck } })).status).toBe(401);
     expect((await fetch(`${b}/api/painel/sites`, { headers: { Cookie: ck2 } })).status).toBe(401);
-    // Sem sessão, ?todos=1 não derruba nada de ninguém.
+    // Sem sessêo, ?todos=1 nêo derruba nada de ninguém.
     const ck3 = (await entra('10.1.0.3')).split(';')[0];
     await fetch(`${b}/logout?todos=1`, { method: 'POST', redirect: 'manual' });
     expect((await fetch(`${b}/api/painel/sites`, { headers: { Cookie: ck3 } })).status).toBe(200);
@@ -260,7 +260,7 @@ describe('bordas', () => {
     expect(end.address).toBe('127.0.0.1');
     expect(logs.join('\n')).toMatch(/recusado/);
   });
-  it('cookie com "%" malformado não derruba o servidor (vira sem sessão)', async () => {
+  it('cookie com "%" malformado nêo derruba o servidor (vira sem sessêo)', async () => {
     const deps: DepsPainel = { versao: 't', caminhos: caminhosPadrao(dir, dir), exec: async () => ({ ok: false, stdout: '', stderr: '', codigo: null }), agora: () => T, cache: new Cache(), concorrenciaV3: {}, fetch: certsFetch, sitesLigado: false };
     gravarHash(await gerarHash(SENHA), arqSenha);
     const s = criarServidorPainel({ deps, sessoes: new Sessoes(null), arqSenha });
@@ -272,7 +272,7 @@ describe('bordas', () => {
     expect(l.status).toBe(200);
     expect(a.status).toBe(401);
   });
-  it('Access com chaves que não carregam: no máximo 1 busca externa a cada 5 min', async () => {
+  it('Access com chaves que nêo carregam: no máximo 1 busca externa a cada 5 min', async () => {
     let n = 0; let t = T;
     const falha = (async () => { n++; throw new Error('fora'); }) as unknown as typeof fetch;
     const v = new VerificadorAccess(ACCESS, falha, () => t);

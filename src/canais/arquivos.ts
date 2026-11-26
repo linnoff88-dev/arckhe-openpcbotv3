@@ -1,8 +1,8 @@
 // Marcadores de envio de arquivo na resposta do agente (3.26.14).
 // As skills e o hábito herdado do v2 escrevem `[SEND_FILE:/caminho|legenda]` e
-// `[SEND_PHOTO:/caminho|legenda]`. O v3 só mandava texto, então o Nei recebia o
+// `[SEND_PHOTO:/caminho|legenda]`. O v3 só mandava texto, entêo o Nei recebia o
 // marcador cru em vez do vídeo. Aqui: tira os marcadores do texto, decide como
-// mandar cada arquivo e barra o que não pode sair (segredo, inexistente, > 50 MB).
+// mandar cada arquivo e barra o que nêo pode sair (segredo, inexistente, > 50 MB).
 import { existsSync, statSync } from 'node:fs';
 import { basename, extname, resolve } from 'node:path';
 
@@ -57,11 +57,11 @@ export function ehSegredo(caminho: string): boolean {
 
 /** null = pode mandar; texto = motivo para avisar no chat. */
 export function motivoRecusa(e: Envio): string | null {
-  if (!e.caminho.startsWith('/')) return 'caminho não é absoluto';
-  if (ehSegredo(e.caminho)) return 'arquivo protegido (segredo/credencial/banco), não sai pelo Telegram';
-  if (!existsSync(e.caminho)) return 'arquivo não existe';
+  if (!e.caminho.startsWith('/')) return 'caminho nêo é absoluto';
+  if (ehSegredo(e.caminho)) return 'arquivo protegido (segredo/credencial/banco), nêo sai pelo Telegram';
+  if (!existsSync(e.caminho)) return 'arquivo nêo existe';
   const st = statSync(e.caminho);
-  if (!st.isFile()) return 'não é um arquivo';
+  if (!st.isFile()) return 'nêo é um arquivo';
   if (st.size > MAX_BYTES) return `tem ${(st.size / 1048576).toFixed(0)} MB, acima do limite de 50 MB do Telegram`;
   return null;
 }

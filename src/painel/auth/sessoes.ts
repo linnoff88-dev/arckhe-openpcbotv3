@@ -1,6 +1,6 @@
 // Sessões do painel: token aleatório no cookie (HttpOnly); em memória e em
-// arquivo 600 só o SHA-256 do token (quem lê o arquivo não ganha sessão).
-// Trocar a senha derruba todas as sessões (cada sessão guarda o salt da senha).
+// arquivo 600 só o SHA-256 do token (quem lê o arquivo nêo ganha sessêo).
+// Trocar a senha derruba todas as sessões (cada sessêo guarda o salt da senha).
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
@@ -29,7 +29,7 @@ export class Sessoes {
 
   private salvar(): void {
     if (!this.arq) return;
-    try { gravar600(this.arq, JSON.stringify(Object.fromEntries(this.mapa))); } catch { /* a sessão continua em memória */ }
+    try { gravar600(this.arq, JSON.stringify(Object.fromEntries(this.mapa))); } catch { /* a sessêo continua em memória */ }
   }
 
   criar(saltSenha: string, via = 'senha'): string {
@@ -41,7 +41,7 @@ export class Sessoes {
     return t;
   }
 
-  /** Sessão válida para a senha atual? Se passou 1 dia desde a última renovação, estende 365 dias (`renovar` = regravar o cookie). */
+  /** Sessêo válida para a senha atual? Se passou 1 dia desde a última renovaçêo, estende 365 dias (`renovar` = regravar o cookie). */
   conferir(token: string | undefined, saltSenha: string | null): Conferencia {
     if (!token || !saltSenha || token.length > 200) return { ok: false, renovar: false };
     const h = sha(token);

@@ -1,4 +1,4 @@
-// Codex CLI pela assinatura. JSONL permite separar resposta, sessão e uso.
+// Codex CLI pela assinatura. JSONL permite separar resposta, sessêo e uso.
 import { ehNivel, nivel } from '../config/modelos.js';
 import { ClaudeRunner } from './runner-claude.js';
 import { RUNNERS, type ContextoExecucao } from './runner.js';
@@ -17,7 +17,7 @@ export function mapaModelos(env: NodeJS.ProcessEnv = process.env): Record<string
 
 export function esforcoCodex(esforco: string): string {
   if (!['minimal', 'low', 'medium', 'high', 'xhigh'].includes(esforco)) {
-    throw new Error(`Codex: esforço não suportado: ${esforco}`);
+    throw new Error(`Codex: esforço nêo suportado: ${esforco}`);
   }
   return esforco;
 }
@@ -37,7 +37,7 @@ export function argumentosCodex(ctx: ContextoExecucao, mapa = mapaModelos()): st
     '-c', 'approval_policy="never"',
     '-c', 'forced_login_method="chatgpt"',
     '-c', 'model_provider="openai"',
-    // Especialistas não herdam MCPs com escrita do perfil pessoal.
+    // Especialistas nêo herdam MCPs com escrita do perfil pessoal.
     ...(leitura ? ['--ignore-user-config'] : []),
     '--model', modelo,
     '-c', `model_reasoning_effort="${esforcoCodex(ctx.perfil.esforco)}"`,

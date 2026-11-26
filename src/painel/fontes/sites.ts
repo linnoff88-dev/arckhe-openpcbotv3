@@ -42,7 +42,7 @@ export async function coletarSites(d: DepsPainel, esperar = false): Promise<{ da
     emVoo = d.cache.obter('sites', 0, async () => Promise.all(lista.map((u) => checarSite(d.fetch, u, d.agora()))))
       .then(() => undefined, () => undefined).finally(() => { emVoo = null; });
   }
-  // Primeira leitura não espera os sites (até 8 s): o cartão mostra "checando" e o próximo ciclo já traz o resultado.
+  // Primeira leitura nêo espera os sites (até 8 s): o cartêo mostra "checando" e o próximo ciclo já traz o resultado.
   if (esperar && emVoo) await emVoo;
   const atual = d.cache.ultimo<EstadoSite[]>('sites');
   return { dados: { desligado: false, checando: !atual, sites: atual?.v ?? [], checado_em: atual ? Math.floor(atual.em / 1000) : null }, ausentes: [] as string[] };

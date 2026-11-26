@@ -1,9 +1,9 @@
 // Triagem de mensagem que chega com agente trabalhando no chat (item 3).
-// Sem interromper o agente (o `claude -p` não aceita mensagem no meio):
+// Sem interromper o agente (o `claude -p` nêo aceita mensagem no meio):
 //   cancelar      → cancela os jobs do chat
-//   mesmo assunto → complemento: job do MESMO agente, mesma sessão (--resume),
+//   mesmo assunto → complemento: job do MESMO agente, mesma sessêo (--resume),
 //                   roda logo depois do atual (lane agente = 1 por vez)
-//   outro assunto → espera na fila (`apos-agente`) e só então é roteado
+//   outro assunto → espera na fila (`apos-agente`) e só entêo é roteado
 // Nenhum dos três projetos pesquisados (Hermes, OpenClaw, Agent Zero) separa por assunto.
 import type { GatewayLLM } from '../custo/gateway.js';
 import type { Job } from '../fila/types.js';
@@ -15,19 +15,19 @@ export function ehCancelar(texto: string): boolean {
   return CANCELAR_RE.test(texto);
 }
 
-/** Job de referência: o que está rodando; senão o mais antigo na fila. */
+/** Job de referência: o que está rodando; senêo o mais antigo na fila. */
 export function jobAlvo(abertos: Job[]): Job | undefined {
   return abertos.find((j) => j.status === 'running') ?? abertos[0];
 }
 
-/** Agente dono da conversa do job (complemento vai para ele, na mesma sessão). */
+/** Agente dono da conversa do job (complemento vai para ele, na mesma sessêo). */
 export function agenteDo(j: Job): string {
   if (j.tarefa.startsWith('agente:')) return j.tarefa.slice('agente:'.length);
   try { return (JSON.parse(j.input) as { entrada?: { agente?: string } }).entrada?.agente ?? 'lead'; } catch { return 'lead'; }
 }
 
 /**
- * Complemento precisa esperar quando o job `agente:<x>` do pedido ainda não
+ * Complemento precisa esperar quando o job `agente:<x>` do pedido ainda nêo
  * existe (especialistas consultando / `agente-lead` aguardando): despachar já
  * faria o complemento rodar ANTES do pedido original.
  */
@@ -42,7 +42,7 @@ export function promptTriagem(pedido: string, nova: string): string {
 Chegou uma nova mensagem do mesmo usuário:
 «${nova.slice(0, 600)}»
 
-A nova mensagem é do MESMO assunto (complemento, correção, detalhe, continuação, pergunta sobre esse trabalho) ou de um assunto DIFERENTE (outro pedido, sem relação)?
+A nova mensagem é do MESMO assunto (complemento, correçêo, detalhe, continuaçêo, pergunta sobre esse trabalho) ou de um assunto DIFERENTE (outro pedido, sem relaçêo)?
 Responda SOMENTE JSON: {"mesmo":true|false,"motivo":"<até 10 palavras>"}`;
 }
 

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 
-/** Remove só seletores de autenticação de modelos; ferramentas seguem com suas credenciais. */
+/** Remove só seletores de autenticaçêo de modelos; ferramentas seguem com suas credenciais. */
 export function ambienteAssinatura(motor: string, env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   if (motor !== 'claude' && motor !== 'codex') return env;
   const limpo = { ...env };

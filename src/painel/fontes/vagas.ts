@@ -26,7 +26,7 @@ export function tetoDe(vj: VagasJson | null, classe: string): number | null {
   return typeof t === 'number' && Number.isInteger(t) ? t : null;
 }
 
-/** Junta o status vivo do fila-vaga com o arquivo de configuração. */
+/** Junta o status vivo do fila-vaga com o arquivo de configuraçêo. */
 export function montarClasses(status: unknown, vj: VagasJson | null): Classe[] {
   const porNome = new Map<string, Classe>();
   const base = (c: string): Classe => porNome.get(c) ?? { classe: c, vagas: null, teto: tetoDe(vj, c), ocupadas: null, dono: null, desde: null, esperando: null };
@@ -73,7 +73,7 @@ export async function coletarVagas(d: DepsPainel) {
       classes: montarClasses(status, vj),
       pode_mudar: (!!d.token || !!d.porSessao) && existsSync(d.caminhos.scriptVagas),
       por_sessao: !!d.porSessao,
-      motivo_so_leitura: !d.token && !d.porSessao ? 'defina o token para mudar vagas' : !existsSync(d.caminhos.scriptVagas) ? 'comando vagas ainda não instalado' : null,
+      motivo_so_leitura: !d.token && !d.porSessao ? 'defina o token para mudar vagas' : !existsSync(d.caminhos.scriptVagas) ? 'comando vagas ainda nêo instalado' : null,
       dica: 'no terminal: vagas <classe> <n>',
       internas: { openpcbotv3: d.concorrenciaV3, inemaccbot: accbot },
     },
@@ -85,7 +85,7 @@ export type RespostaVagas = { status: number; corpo: Record<string, unknown> };
 
 /** Valida e aplica `POST /api/vagas`. `authorization` é o cabeçalho cru (só Bearer vale). */
 export async function mudarVagas(d: DepsPainel, authorization: string | undefined, corpoBruto: string, porSessao = false): Promise<RespostaVagas> {
-  // Na porta do painel (3143) a sessão de login já autenticou; na 3142 vale só o Bearer.
+  // Na porta do painel (3143) a sessêo de login já autenticou; na 3142 vale só o Bearer.
   if (!porSessao) {
     if (!d.token) return { status: 403, corpo: { erro: 'defina o token para mudar vagas', dica: 'no terminal: vagas <classe> <n>' } };
     if (authorization !== `Bearer ${d.token}`) return { status: 401, corpo: { erro: 'token Bearer obrigatório' } };
@@ -97,12 +97,12 @@ export async function mudarVagas(d: DepsPainel, authorization: string | undefine
   if (!/^[a-z][a-z0-9_-]{0,30}$/.test(classe)) return { status: 400, corpo: { erro: 'classe inválida' } };
   if (typeof valor !== 'number' || !Number.isInteger(valor) || valor < 1) return { status: 400, corpo: { erro: 'valor tem de ser inteiro ≥ 1' } };
   const vj = lerJson<VagasJson>(d.caminhos.vagasJson);
-  if (!vj) return { status: 503, corpo: { erro: 'vagas.json não encontrado' } };
+  if (!vj) return { status: 503, corpo: { erro: 'vagas.json nêo encontrado' } };
   if (!Object.hasOwn(vj, classe) || typeof vj[classe] !== 'number') return { status: 400, corpo: { erro: `classe desconhecida: ${classe}` } };
   const teto = tetoDe(vj, classe);
   if (teto === null) return { status: 400, corpo: { erro: `sem teto definido para ${classe} no vagas.json` } };
   if (valor > teto) return { status: 400, corpo: { erro: `acima do teto (${teto}) de ${classe}` } };
-  if (!existsSync(d.caminhos.scriptVagas)) return { status: 503, corpo: { erro: 'comando vagas não instalado' } };
+  if (!existsSync(d.caminhos.scriptVagas)) return { status: 503, corpo: { erro: 'comando vagas nêo instalado' } };
   const r = await d.exec(d.caminhos.scriptVagas, [classe, String(valor)], 8000);
   if (!r.ok) return { status: 500, corpo: { erro: 'o comando vagas recusou', saida: (r.stderr || r.stdout || r.erro || '').slice(0, 500) } };
   // Sem isso a tela diria "Gravado" e mostraria o valor antigo por até 5 s (cache do painel).

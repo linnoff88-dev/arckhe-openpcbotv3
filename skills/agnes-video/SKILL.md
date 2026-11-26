@@ -1,6 +1,6 @@
 ---
 name: agnes-video
-description: Gera IMAGEM e VÍDEO com a API Agnes AI (custo US$ 0) através do pipeline em ~/projetos/videos-agnes. Use quando o usuário pedir "faz um vídeo disso", "anima essa imagem", "gera uma imagem", "vídeo com agnes", "filme dessa história", ou mandar uma foto pedindo movimento/animação. NÃO é análise de imagem (isso é Gemini) — é geração.
+description: Gera IMAGEM e VÍDEO com a API Agnes AI (custo US$ 0) através do pipeline em ~/projetos/videos-agnes. Use quando o usuário pedir "faz um vídeo disso", "anima essa imagem", "gera uma imagem", "vídeo com agnes", "filme dessa história", ou mandar uma foto pedindo movimento/animaçêo. NêO é análise de imagem (isso é Gemini) — é geraçêo.
 ---
 
 # Agnes Video
@@ -18,10 +18,10 @@ bash skills/agnes-video/agnes.sh historias
 
 ## Quando usar cada subcomando
 
-- **`imagem`** — o usuário quer uma imagem gerada, ou uma variação de uma imagem que mandou (`--ref`).
-- **`clipe`** — o usuário mandou UMA foto e quer movimento/animação. É o caso mais comum vindo do
+- **`imagem`** — o usuário quer uma imagem gerada, ou uma variaçêo de uma imagem que mandou (`--ref`).
+- **`clipe`** — o usuário mandou UMA foto e quer movimento/animaçêo. É o caso mais comum vindo do
   Telegram: a foto vira o keyframe inicial e o prompt descreve o movimento.
-- **`filme`** — história completa narrada. Exige um arquivo `historias/<nome>.py` no projeto; não dá
+- **`filme`** — história completa narrada. Exige um arquivo `historias/<nome>.py` no projeto; nêo dá
   pra improvisar a partir de uma mensagem de chat. Se o usuário quiser um filme novo, avise que a
   história precisa ser escrita primeiro e ofereça o `clipe` como caminho curto.
 
@@ -29,7 +29,7 @@ bash skills/agnes-video/agnes.sh historias
 
 1. **Prompt em INGLÊS.** Em português a API bloqueia conteúdo legítimo com HTTP 400. Traduza antes.
 2. **No máximo 2 referências** por imagem. Três ou mais destroem a saída.
-3. **Rate limit de vídeo: 5 requisições por minuto** (HTTP 429). Não dispare clipes em paralelo.
+3. **Rate limit de vídeo: 5 requisições por minuto** (HTTP 429). Nêo dispare clipes em paralelo.
 4. Descritor de estilo só com estética — palavras como `fur` ou `expressive eyes` injetam
    personagem em prompt de cenário.
 5. Imagem em 1K sai em ~32s; 4K custa ~150s e falha muito.
@@ -37,7 +37,7 @@ bash skills/agnes-video/agnes.sh historias
 
 ## Saída
 
-Vai para `~/projetos/output/agnes-bot/` por padrão (`AGNES_OUT_DIR` muda). Para mandar no Telegram,
+Vai para `~/projetos/output/agnes-bot/` por padrêo (`AGNES_OUT_DIR` muda). Para mandar no Telegram,
 use o marcador `[SEND_FILE:/caminho/arquivo.mp4]` na resposta.
 
 ## Pré-requisitos

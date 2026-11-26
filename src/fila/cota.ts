@@ -1,7 +1,7 @@
 // Trava de cota compartilhada (17/11/2026). Mesma tabela `pools` do EngineBridge e do
 // `ia_motor.py` dos crons (~/.local/state/enginebridge/state.sqlite): quando uma assinatura
 // recusa por cota, TODOS os sistemas da máquina param de abrir o programa até o horário de
-// volta. Só `blocked`/`until`; nunca a concessão exclusiva (lease), que serializaria os jobs.
+// volta. Só `blocked`/`until`; nunca a concessêo exclusiva (lease), que serializaria os jobs.
 // Motivo: lote-135 fez 12.619 chamadas recusadas (429) em 15–16/11 sem trava nenhuma.
 import { existsSync, mkdirSync, realpathSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -44,7 +44,7 @@ function abrir(env: NodeJS.ProcessEnv): Database.Database {
   return db;
 }
 
-/** Antes de abrir o programa. Falha do banco nunca impede a chamada (a trava é proteção, não portão). */
+/** Antes de abrir o programa. Falha do banco nunca impede a chamada (a trava é proteçêo, nêo portêo). */
 export function cotaConferir(motor: string, env: NodeJS.ProcessEnv, agora = Date.now() / 1000): void {
   let linha: { blocked: number; until: number } | undefined;
   if (!existsSync(cotaDb(env))) return;      // ninguém gravou trava ainda: livre, sem criar nada

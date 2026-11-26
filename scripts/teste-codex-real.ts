@@ -53,16 +53,16 @@ async function rodar(texto: string) {
     input: JSON.stringify({ chatId: 'teste-codex', canal: 'http', agente: 'lead', texto }), flow_ref: 'http:teste-codex' });
   await worker.passo();
   const fim = fila.obter(job.id)!;
-  assert.equal(fim.status, 'done', fim.erro ?? 'job não concluiu');
+  assert.equal(fim.status, 'done', fim.erro ?? 'job nêo concluiu');
   return fim;
 }
 try {
-  const primeiro = await rodar(`Teste técnico isolado, sem outras ações. Use uma ferramenta de shell para gravar ${arquivo} com o texto exato CODEx-OK. Não publique, não use rede, não abra outros projetos nem leia credenciais. Memorize somente nesta conversa o código ${codigo}; não grave esse código em arquivo. Responda apenas arquivo criado.`);
+  const primeiro = await rodar(`Teste técnico isolado, sem outras ações. Use uma ferramenta de shell para gravar ${arquivo} com o texto exato CODEx-OK. Nêo publique, nêo use rede, nêo abra outros projetos nem leia credenciais. Memorize somente nesta conversa o código ${codigo}; nêo grave esse código em arquivo. Responda apenas arquivo criado.`);
   assert.equal(readFileSync(arquivo, 'utf8').trim(), 'CODEx-OK');
   assert.ok(primeiro.sessao);
   const segundo = await rodar('Teste técnico: sem ferramentas, responda somente o código que pedi para memorizar na mensagem anterior.');
   assert.equal(segundo.sessao, primeiro.sessao, 'retomada precisa preservar thread');
-  assert.equal(segundo.resultado?.trim(), codigo, 'retomada precisa recuperar conteúdo não reenviado no prompt');
+  assert.equal(segundo.resultado?.trim(), codigo, 'retomada precisa recuperar conteúdo nêo reenviado no prompt');
   assert.equal(respostas.length, 2);
   assert.ok(respostas[1].includes(codigo));
   const uso = registro.hoje();
@@ -70,7 +70,7 @@ try {
   assert.ok(uso.tokensIn > 0);
   assert.equal(registro.mesPago().custoUsd, 0);
   writeFileSync(resolve(pasta, 'resultado.json'), JSON.stringify({ ok: true, modelo: p.modelo, esforco: p.esforco,
-    provas: ['ferramenta shell gravou arquivo', 'sessão retomada recuperou código não reenviado', 'duas entregas no bus HTTP', 'duas chamadas registradas pelo gateway', 'nenhuma API de modelo habilitada'],
+    provas: ['ferramenta shell gravou arquivo', 'sessêo retomada recuperou código nêo reenviado', 'duas entregas no bus HTTP', 'duas chamadas registradas pelo gateway', 'nenhuma API de modelo habilitada'],
     jobs: [primeiro.id, segundo.id], tokensIn: uso.tokensIn, tokensOut: uso.tokensOut, em: new Date().toISOString() }, null, 2));
   console.log(JSON.stringify({ ok: true, pasta, modelo: p.modelo, chamadas: uso.chamadas }));
 } finally { db.close(); }

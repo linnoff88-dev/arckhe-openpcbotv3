@@ -1,4 +1,4 @@
-// Configuração por ambiente. Regra global: API keys vivem no `.env` do v2 e são
+// Configuraçêo por ambiente. Regra global: API keys vivem no `.env` do v2 e sêo
 // carregadas em RUNTIME (nunca copiadas). O `.env` do v3 vem POR CIMA e só
 // carrega o que é específico deste bot: token próprio, chat, porta, banco.
 //
@@ -14,7 +14,7 @@ export const RAIZ = resolve(new URL('../..', import.meta.url).pathname);
 export const RAIZ_V2 = process.env.OPENPCBOT_V2_DIR ?? resolve(homedir(), 'projetos/openpcbotv2');
 
 /** Prefixo (bot id) do token do v2. O v3 RECUSA subir com este token: dois
- * `getUpdates` no mesmo token = 409 e bot surdo (lição do v2). */
+ * `getUpdates` no mesmo token = 409 e bot surdo (liçêo do v2). */
 export const BOT_ID_V2 = '8644490375';
 
 function lerDotenv(caminho: string): Record<string, string> {
@@ -43,7 +43,7 @@ export function carregarEnv(): void {
   }
 }
 
-/** Lista separada por vírgula; `undefined` quando a variável não existe. */
+/** Lista separada por vírgula; `undefined` quando a variável nêo existe. */
 function lista(v: string | undefined): string[] | undefined {
   if (v === undefined || v.trim() === '') return undefined;
   return v.split(',').map((s) => s.trim()).filter(Boolean);
@@ -71,13 +71,13 @@ export interface Config {
   ollamaUrl: string;
   openrouterKey: string | undefined;
   anthropicKey: string | undefined;
-  /** Piso de RAM disponível (GB) para carregar modelo NÃO residente no Ollama. */
+  /** Piso de RAM disponível (GB) para carregar modelo NêO residente no Ollama. */
   pisoRamGb: number;
   orcamentoMensalUsd: number;
   whatsappAtivo: boolean;
   slackAtivo: boolean;
   claudeBin: string;
-  /** Teto de memória do escopo systemd de cada agente (`AGENTE_MEMORIA_MAX`, padrão 16G; `off` desliga). */
+  /** Teto de memória do escopo systemd de cada agente (`AGENTE_MEMORIA_MAX`, padrêo 16G; `off` desliga). */
   agenteMemoriaMax?: string;
   codexBin: string;
   logLevel: string;

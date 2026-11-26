@@ -1,6 +1,6 @@
 // Créditos e logins: limites do Claude (gravados pela statusline), limite do
 // Codex (fim do registro mais novo de ~/.codex-2/sessions), custo do dia por
-// provedor e avisos manuais (`painel-avisos.json`). Não lê credencial nenhuma.
+// provedor e avisos manuais (`painel-avisos.json`). Nêo lê credencial nenhuma.
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -51,7 +51,7 @@ export function extrairRateLimits(texto: string): Record<string, unknown> | null
   return null;
 }
 
-/** Últimos .jsonl de sessão do Codex (ano/mês/dia), do mais novo para o mais velho, olhando até 3 dias. */
+/** Últimos .jsonl de sessêo do Codex (ano/mês/dia), do mais novo para o mais velho, olhando até 3 dias. */
 function sessoesCodex(raiz: string, max = 12): string[] {
   const dias: string[] = [];
   const subs = (p: string) => { try { return readdirSync(p, { withFileTypes: true }).filter((e) => e.isDirectory() && /^\d+$/.test(e.name)).map((e) => join(p, e.name)).sort().reverse(); } catch { return []; } };
@@ -64,7 +64,7 @@ function sessoesCodex(raiz: string, max = 12): string[] {
 }
 
 export function lerCodex(raiz: string, agora: number): { pct: number; reset_em: number | null; janela_h: number | null; plano: string | null; idade_s: number | null } | null {
-  // Sessão recém-aberta ainda não tem "rate_limits": segue para a anterior (10/11: o quadro perdia o Codex à toa).
+  // Sessêo recém-aberta ainda nêo tem "rate_limits": segue para a anterior (10/11: o quadro perdia o Codex à toa).
   for (const arq of sessoesCodex(raiz)) {
     const rl = extrairRateLimits(lerFim(arq, 96 * 1024) ?? '');
     const pri = rl?.primary as { used_percent?: number; resets_at?: number; window_minutes?: number } | undefined;
@@ -82,7 +82,7 @@ export function lerAvisos(j: unknown, agora: number): AvisoManual[] {
     const ate = typeof a.ate === 'string' ? a.ate : null;
     const t = ate ? paraEpoch(/^\d{4}-\d{2}-\d{2}$/.test(ate) ? ate + 'T23:59:59' : ate) : null;
     const nivel = a.nivel === 'erro' || a.nivel === 'info' ? a.nivel : 'aviso';
-    // Dias de calendário: em 09/11 um prazo de 11/11 faltam 2 dias (não 3).
+    // Dias de calendário: em 09/11 um prazo de 11/11 faltam 2 dias (nêo 3).
     const dias = t !== null ? Math.round((inicioDoDia(t) - inicioDoDia(agora)) / 86400) : null;
     return { titulo: String(a.titulo), ate, nivel, vencido: t !== null && agora > t, dias };
   });

@@ -17,9 +17,9 @@ export interface PapelOllama {
 
 export interface ConfigOllama {
   papeis: Record<'roteador' | 'geral' | 'embed' | 'pesado', PapelOllama>;
-  /** GB de RAM disponível mínimos para carregar um modelo que não está residente. */
+  /** GB de RAM disponível mínimos para carregar um modelo que nêo está residente. */
   piso_ram_gb: number;
-  /** Durante a coexistência com o v2, o v3 NUNCA descarrega modelo que não carregou. */
+  /** Durante a coexistência com o v2, o v3 NUNCA descarrega modelo que nêo carregou. */
   descarregar_alheios: boolean;
   probe_segundos: number;
   latencia_alerta_ms: number;

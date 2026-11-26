@@ -1,4 +1,4 @@
-// Produção: placar `rodadas.jsonl` (início/fim de cada unidade), esperas do
+// Produçêo: placar `rodadas.jsonl` (início/fim de cada unidade), esperas do
 // vigia `continua` e próximos timers do systemd do usuário.
 import type { DepsPainel } from '../tipos.js';
 import { readFileSync } from 'node:fs';
@@ -11,13 +11,13 @@ export interface Rodada {
   unidade: string; edicao: string | null; inicio: number | null; fim: number | null;
   resultado: string | null; motivo: string | null; url: string | null; dur_s: number | null;
   presa: boolean; aberta_min: number | null;
-  /** Começou antes do último boot e não fechou: o processo morreu com a máquina (14/11: travou às 10:20 e três rodadas ficaram "presas há 510 min"). */
+  /** Começou antes do último boot e nêo fechou: o processo morreu com a máquina (14/11: travou às 10:20 e três rodadas ficaram "presas há 510 min"). */
   interrompida: boolean;
   /** Próximo disparo do timer da unidade (só preenchido nas interrompidas). */
   proxima?: number | null;
 }
 
-/** Junta início/fim por unidade (+ edição quando houver). Tolerante a linha sem campo. */
+/** Junta início/fim por unidade (+ ediçêo quando houver). Tolerante a linha sem campo. */
 export function montarRodadas(linhas: LinhaRodada[], agora: number, boot: number | null = null): Rodada[] {
   const ev = linhas
     .map((l) => ({ ...l, t: paraEpoch(l.ts) }))
@@ -33,7 +33,7 @@ export function montarRodadas(linhas: LinhaRodada[], agora: number, boot: number
       const k = l.unidade; abertas.set(k, [...(abertas.get(k) ?? []), r]);
       continue;
     }
-    // fim (ou linha sem fase, tratada como fim): fecha a aberta da mesma edição, senão a mais recente.
+    // fim (ou linha sem fase, tratada como fim): fecha a aberta da mesma ediçêo, senêo a mais recente.
     const lista = abertas.get(l.unidade) ?? [];
     let i = ed ? lista.findIndex((r) => r.edicao === ed) : -1;
     if (i < 0) i = lista.length - 1;

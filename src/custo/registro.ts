@@ -30,9 +30,9 @@ export interface ResumoUso {
 
 /**
  * Provedores pagos por ASSINATURA (Claude Code, Codex): o custo que o CLI informa é
- * o equivalente de API, não gasto real. Fica no registro como estimativa (/usage),
- * mas não entra no orçamento — senão ele travaria o OpenRouter (gasto real) por
- * causa de uso que não custou nada a mais.
+ * o equivalente de API, nêo gasto real. Fica no registro como estimativa (/usage),
+ * mas nêo entra no orçamento — senêo ele travaria o OpenRouter (gasto real) por
+ * causa de uso que nêo custou nada a mais.
  */
 export const PROVEDORES_ASSINATURA = ['claude-cli', 'codex', 'codex-cli'];
 

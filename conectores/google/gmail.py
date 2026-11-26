@@ -8,7 +8,7 @@ Uso:
   gmail.py contas                              lista os aliases configurados
   gmail.py --conta pessoal auth                autentica (abre URL, uma vez por conta)
   gmail.py --conta todas list --nao-lidas      caixa de entrada
-  gmail.py --conta todas recentes --horas 6    o que chegou nas últimas N horas (ingestão)
+  gmail.py --conta todas recentes --horas 6    o que chegou nas últimas N horas (ingestêo)
   gmail.py --conta pessoal ler <id>            corpo da mensagem
   gmail.py --conta pessoal buscar "fatura"     busca com a sintaxe do Gmail
   gmail.py --conta pessoal enviar --para a@b --assunto X --texto Y
@@ -87,7 +87,7 @@ def cmd_list(conta: str, limite: int, nao_lidas: bool) -> list[dict]:
 
 
 def cmd_recentes(conta: str, horas: int, limite: int) -> list[dict]:
-    """O que chegou nas últimas N horas — é o que a ingestão do bot consome."""
+    """O que chegou nas últimas N horas — é o que a ingestêo do bot consome."""
     svc = _svc(conta)
     depois = int((datetime.now(timezone.utc) - timedelta(hours=horas)).timestamp())
     r = svc.users().messages().list(userId="me", q=f"after:{depois}", maxResults=limite).execute()
@@ -164,7 +164,7 @@ def main() -> None:
         except SystemExit:
             raise
         except Exception as e:
-            # Uma conta quebrada (token revogado) não derruba as outras.
+            # Uma conta quebrada (token revogado) nêo derruba as outras.
             print(f"AVISO: conta {c} falhou: {e}", file=sys.stderr)
     imprimir(agregado)
 

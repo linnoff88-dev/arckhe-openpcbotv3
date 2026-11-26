@@ -1,6 +1,6 @@
 import { comandoJev } from './jev.js';
 // Comandos de barra. Devolve texto (markdown simples) ou `null` quando o
-// comando não existe (cai para conversa normal).
+// comando nêo existe (cai para conversa normal).
 import type { App } from '../app.js';
 import type { Job } from '../fila/types.js';
 import type { MensagemRecebida } from '../bus/bus.js';
@@ -30,8 +30,8 @@ const AJUDA = `*openpcbot v3* — comandos
 /fontes — chats observados e o que já virou memória (/fontes ingerir [gmail|agenda])
 /cron lista|on <nome>|off <nome>
 /agentes · /skills · /novo (conversa nova daqui pra frente; o que já roda termina) · /compress
-/motor [codex|claude|padrao] — motor por assinatura deste chat; não altera jobs já criados
-/consolidar — roda a consolidação de memória agora
+/motor [codex|claude|padrao] — motor por assinatura deste chat; nêo altera jobs já criados
+/consolidar — roda a consolidaçêo de memória agora
 
 *Controle da conversa*
 /parar [tudo|agentes|<agente>] [motivo] — interruptor persistente; cancela o que está em voo; sozinho lista
@@ -42,28 +42,28 @@ const AJUDA = `*openpcbot v3* — comandos
 /ajuda <comando> — detalhe de um comando`;
 
 const DETALHE: Record<string, string> = {
-  motor: '/motor mostra motor/modelo/esforço deste chat. /motor codex ou /motor claude escolhe a assinatura para os próximos pedidos. /motor padrao volta ao config/agentes-ia.yaml. Jobs já criados mantêm o perfil. Ao trocar, sessão nova recebe o contexto disponível; não há transferência de sessão nativa nem troca automática por cota.',
-  jev: '/jev observar ativa comparação neste chat pelo OpenRouter. /jev mostra a última sugestão e custo; /jev off desliga. /jev historico [n] lista as últimas comparações; /jev relatorio dia|semana resume o período (enviado sozinho às 8h05 e às segundas 8h10; /cron off jev-relatorio-diario desliga). Não altera rotas nem executa skills. Critérios e mensagem atual são enviados ao provedor, sem memória/histórico. Limiar didático não comprova calibração.',
+  motor: '/motor mostra motor/modelo/esforço deste chat. /motor codex ou /motor claude escolhe a assinatura para os próximos pedidos. /motor padrao volta ao config/agentes-ia.yaml. Jobs já criados mantêm o perfil. Ao trocar, sessêo nova recebe o contexto disponível; nêo há transferência de sessêo nativa nem troca automática por cota.',
+  jev: '/jev observar ativa comparaçêo neste chat pelo OpenRouter. /jev mostra a última sugestêo e custo; /jev off desliga. /jev historico [n] lista as últimas comparações; /jev relatorio dia|semana resume o período (enviado sozinho às 8h05 e às segundas 8h10; /cron off jev-relatorio-diario desliga). Nêo altera rotas nem executa skills. Critérios e mensagem atual sêo enviados ao provedor, sem memória/histórico. Limiar didático nêo comprova calibraçêo.',
   parar: `*/parar [tudo|agentes|<agente>] [motivo]*
-tudo: nenhuma resposta nem agente (comandos e manutenção no Ollama seguem).
+tudo: nenhuma resposta nem agente (comandos e manutençêo no Ollama seguem).
 agentes: nenhum claude -p; resposta direta no Ollama continua.
 <agente>: só aquele (ex.: /parar ops quebrou).
-Cancela o que está em voo nas lanes chat/agente/io; processo em execução morre na batida seguinte (até 30 s). Job enfileirado antes falha ao ser pego, sem gastar token. Persiste no banco; /retomar libera.`,
+Cancela o que está em voo nas lanes chat/agente/io; processo em execuçêo morre na batida seguinte (até 30 s). Job enfileirado antes falha ao ser pego, sem gastar token. Persiste no banco; /retomar libera.`,
   retomar: `*/retomar [alvo]*\nDesliga um interruptor (tudo, agentes ou <agente>). Sem alvo desliga todos.`,
-  fila: `*/fila [modo]* (por chat, padrão collect)
+  fila: `*/fila [modo]* (por chat, padrêo collect)
 collect: junta mensagens seguidas por 2 s e responde uma vez.
 followup: sem janela; ocupado → entra na fila.
-steer: ocupado → substitui o que estava na fila deste chat, prioridade alta. NÃO injeta no agente em execução (limite do claude -p).
+steer: ocupado → substitui o que estava na fila deste chat, prioridade alta. NêO injeta no agente em execuçêo (limite do claude -p).
 interrupt: cancela fila e agentes deste chat e responde à nova agora. Resposta direta já em voo termina e é descartada.`,
   personality: `*/personality [nome|off]*
 Camadas somadas: IDENTIDADE.md (base) + agents/<id>/SOUL.md (agente) + personalidades/<nome>.md (este chat).
 Trocar apaga as sessões retomadas do chat para a voz nova valer. Sem argumento: lista as disponíveis.`,
   novo: `*/novo*
-Daqui para frente o agente começa conversa nova. NÃO cancela nada: o que já está rodando ou na fila termina na conversa de antes e não grava por cima da nova. Apaga o histórico curto do chat (/compress mantém).`,
+Daqui para frente o agente começa conversa nova. NêO cancela nada: o que já está rodando ou na fila termina na conversa de antes e nêo grava por cima da nova. Apaga o histórico curto do chat (/compress mantém).`,
   job: `*/job <id> <texto>*
-Manda um complemento para o job <id> deste chat. Não entra no meio da execução (limite do claude -p): vira um job novo que retoma a conversa DAQUELE job e roda na vez dele — se o <id> ainda roda, espera ele acabar. Se o <id> não deixou conversa (travou), começa nova levando o pedido original.`,
+Manda um complemento para o job <id> deste chat. Nêo entra no meio da execuçêo (limite do claude -p): vira um job novo que retoma a conversa DAQUELE job e roda na vez dele — se o <id> ainda roda, espera ele acabar. Se o <id> nêo deixou conversa (travou), começa nova levando o pedido original.`,
   context: `*/context [detail] [texto]*
-Mede tokens por camada do prompt (identidade, persona, USER.md, memória+insights, histórico, skills, regras, mensagem) para resposta direta e agente. detail lista os itens. Sem texto usa sua última mensagem. Não toca saliência.`,
+Mede tokens por camada do prompt (identidade, persona, USER.md, memória+insights, histórico, skills, regras, mensagem) para resposta direta e agente. detail lista os itens. Sem texto usa sua última mensagem. Nêo toca saliência.`,
 };
 
 
@@ -97,12 +97,12 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
     case 'status': {
       if (args[0]) {
         const j = app.fila.obter(Number(args[0]));
-        if (!j) return `Job #${args[0]} não existe.`;
+        if (!j) return `Job #${args[0]} nêo existe.`;
         const dur = j.iniciado_em ? fmtDur((j.terminado_em ?? app.agora()) - j.iniciado_em) : '-';
         const p = pedidoDe(j);
         return `*Job #${j.id}* ${j.fila}/${j.tarefa}\nstatus: ${j.status} · tentativas ${j.tentativas}/${j.max_tentativas} · ${dur}` +
           (p ? `\npedido: "${p.slice(0, 200)}${p.length > 200 ? '…' : ''}"` : '') +
-          (j.kind === 'agent' ? `\nmotor: ${j.motor ?? 'legado'} · ${j.modelo ?? '-'} · ${j.esforco ?? '-'}\nconversa salva: ${j.sessao ? 'sim (/job ' + j.id + ' <texto> continua)' : 'não'}` : '') +
+          (j.kind === 'agent' ? `\nmotor: ${j.motor ?? 'legado'} · ${j.modelo ?? '-'} · ${j.esforco ?? '-'}\nconversa salva: ${j.sessao ? 'sim (/job ' + j.id + ' <texto> continua)' : 'nêo'}` : '') +
           (j.erro ? `\nerro: ${j.erro.slice(0, 300)}` : '') + (j.resultado && j.status === 'done' ? `\n\n${j.resultado.slice(0, 1500)}` : '');
       }
       // Primeiro o que é SEU e está aberto; o cron `lembretes` (1/min) enterrava tudo nos "recentes".
@@ -125,8 +125,8 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
       if (!id || !texto) return 'Uso: /job <id> <texto> — continua aquele job na mesma conversa dele.';
       const j = app.fila.obter(id);
       const flow = `${m.canal}:${chat}`;
-      if (!j || j.flow_ref !== flow) return `Job #${id} não é deste chat.`;
-      if (j.kind !== 'agent' || !j.tarefa.startsWith('agente:')) return `Job #${id} (${j.tarefa}) não é de agente; /job só continua job de agente.`;
+      if (!j || j.flow_ref !== flow) return `Job #${id} nêo é deste chat.`;
+      if (j.kind !== 'agent' || !j.tarefa.startsWith('agente:')) return `Job #${id} (${j.tarefa}) nêo é de agente; /job só continua job de agente.`;
       const agente = j.tarefa.slice('agente:'.length);
       const perfil = perfilAgente(app.prefs, chat, agentesCacheados().find(a => a.id === agente) ?? { modelo: 'sonnet', esforco: 'medium' });
       const original = pedidoDe(j);
@@ -135,7 +135,7 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
         perfil,
         input: JSON.stringify({
           chatId: chat, canal: m.canal, agente, continuaJob: id,
-          texto: `[Continuação do job #${id} — pedido original: "${original.slice(0, 800)}"]\n${texto}`,
+          texto: `[Continuaçêo do job #${id} — pedido original: "${original.slice(0, 800)}"]\n${texto}`,
         }),
         chat_id: /^-?\d+$/.test(chat) ? Number(chat) : null, max_tentativas: 1, flow_ref: flow,
       });
@@ -143,19 +143,19 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
       const aberto = j.status === 'running' || j.status === 'queued';
       const mesmoMotor = (j.motor ?? 'claude') === perfil.motor;
       const conversa = mesmoMotor && (aberto || j.sessao) ? 'na mesma conversa dele' : 'em conversa nova, levando o pedido original e o contexto disponível';
-      return `↪️ Continuação do #${id} virou o job #${novo.id} (${agente}), ${conversa}.${aberto ? ` Roda quando o #${id} terminar.` : ''} /status ${novo.id} acompanha.`;
+      return `↪️ Continuaçêo do #${id} virou o job #${novo.id} (${agente}), ${conversa}.${aberto ? ` Roda quando o #${id} terminar.` : ''} /status ${novo.id} acompanha.`;
     }
 
     case 'cancelar': {
       const id = Number(args[0]);
       if (!id) return 'Uso: /cancelar <id>';
-      return app.fila.cancelar(id) ? `Job #${id} cancelado.` : `Job #${id} não é cancelável (terminado ou inexistente).`;
+      return app.fila.cancelar(id) ? `Job #${id} cancelado.` : `Job #${id} nêo é cancelável (terminado ou inexistente).`;
     }
 
     case 'prioridade': {
       const id = Number(args[0]); const n = Number(args[1]);
       if (!id || Number.isNaN(n)) return 'Uso: /prioridade <id> <n>';
-      return app.fila.priorizar(id, n) ? `Job #${id} com prioridade ${n}.` : `Job #${id} não está na fila (só queued muda de prioridade).`;
+      return app.fila.priorizar(id, n) ? `Job #${id} com prioridade ${n}.` : `Job #${id} nêo está na fila (só queued muda de prioridade).`;
     }
 
     case 'usage': {
@@ -191,9 +191,9 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
         return `*Memória* (${c.total} · ${c.semanticas} semânticas)\n${l.join('\n') || '-'}`;
       }
       if (sub === 'buscar') return app.cerebro.buscar(chat, args.slice(1).join(' '), 8).map((x) => `#${x.id} ${x.content.slice(0, 120)}`).join('\n') || 'Nada encontrado.';
-      if (sub === 'esquecer') return app.cerebro.esquecer(Number(args[1])) ? `Memória #${args[1]} apagada.` : 'Não encontrei.';
-      if (sub === 'aprovar') { const p = app.vault.aprovar(Number(args[1])); return p ? `✅ Gravado em ${p.arquivo}.` : 'Proposta não encontrada ou já decidida.'; }
-      if (sub === 'descartar') return app.vault.descartar(Number(args[1])) ? 'Descartada.' : 'Proposta não encontrada.';
+      if (sub === 'esquecer') return app.cerebro.esquecer(Number(args[1])) ? `Memória #${args[1]} apagada.` : 'Nêo encontrei.';
+      if (sub === 'aprovar') { const p = app.vault.aprovar(Number(args[1])); return p ? `✅ Gravado em ${p.arquivo}.` : 'Proposta nêo encontrada ou já decidida.'; }
+      if (sub === 'descartar') return app.vault.descartar(Number(args[1])) ? 'Descartada.' : 'Proposta nêo encontrada.';
       if (sub === 'propostas') return app.vault.pendentes(chat).map((p) => `#${p.id} → ${p.arquivo}: ${p.texto.slice(0, 100)}`).join('\n') || 'Nenhuma proposta pendente.';
       if (sub === 'salvar' || sub === 'brain') { const t = args.slice(1).join(' '); if (!t) return 'Uso: /memoria salvar <texto>'; app.cerebro.salvar(chat, t, 'semantic', 'manual'); const p = app.vault.propor(chat, 'MEMORY.md', t); return `Guardado. Também no vault? /memoria aprovar ${p.id}`; }
       return 'Uso: /memoria lista|buscar <termo>|esquecer <id>|salvar <texto>|propostas|aprovar <id>|descartar <id>';
@@ -204,12 +204,12 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
       const sub = args[0] ?? 'lista';
       if (sub === 'add' || sub === 'nova') {
         const { quando, resto: texto } = parsearQuando(args.slice(1).join(' '), app.agora());
-        if (!texto) return 'Uso: /tarefa add [amanhã 9h|em 2h|15/09 14h] <texto>';
+        if (!texto) return 'Uso: /tarefa add [amanhê 9h|em 2h|15/09 14h] <texto>';
         const t = app.tarefas.adicionar(chat, texto, quando);
         return `Tarefa #${t.id} criada${quando ? ` · lembrete ${new Date(quando * 1000).toLocaleString('pt-BR')}` : ''}.`;
       }
-      if (sub === 'feita' || sub === 'done') return app.tarefas.concluir(chat, Number(args[1])) ? `✅ #${args[1]} feita.` : 'Não encontrei essa tarefa pendente.';
-      if (sub === 'remover') return app.tarefas.remover(chat, Number(args[1])) ? 'Removida.' : 'Não encontrei.';
+      if (sub === 'feita' || sub === 'done') return app.tarefas.concluir(chat, Number(args[1])) ? `✅ #${args[1]} feita.` : 'Nêo encontrei essa tarefa pendente.';
+      if (sub === 'remover') return app.tarefas.remover(chat, Number(args[1])) ? 'Removida.' : 'Nêo encontrei.';
       return `*Tarefas*\n${app.tarefas.formatar(app.tarefas.pendentes(chat))}`;
     }
 
@@ -224,8 +224,8 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
 
     case 'cron': {
       const sub = args[0] ?? 'lista';
-      if (sub === 'on' && args[1]) return app.cron.ativar(args[1], true) ? `Cron ${args[1]} ligado.` : 'Não existe.';
-      if (sub === 'off' && args[1]) return app.cron.ativar(args[1], false) ? `Cron ${args[1]} desligado.` : 'Não existe.';
+      if (sub === 'on' && args[1]) return app.cron.ativar(args[1], true) ? `Cron ${args[1]} ligado.` : 'Nêo existe.';
+      if (sub === 'off' && args[1]) return app.cron.ativar(args[1], false) ? `Cron ${args[1]} desligado.` : 'Nêo existe.';
       return `*Cron*\n${app.cron.listar().map((c) => `${c.ativo ? '🟢' : '⚪'} ${c.nome} · ${c.expressao} · ${c.tarefa} · próx ${c.proxima_em ? new Date(c.proxima_em * 1000).toLocaleString('pt-BR') : '-'}`).join('\n') || '-'}`;
     }
 
@@ -249,7 +249,7 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
 
     case 'consolidar': {
       const j = app.fila.enfileirar({ fila: 'ollama', kind: 'function', tarefa: 'consolidacao', input: '{}', chat_id: /^-?\d+$/.test(chat) ? Number(chat) : null, max_tentativas: 1 });
-      return `Consolidação enfileirada (job #${j.id}).`;
+      return `Consolidaçêo enfileirada (job #${j.id}).`;
     }
 
     case 'fontes': {
@@ -257,7 +257,7 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
         // `ingerir` = chats observados; `ingerir gmail|agenda` = conectores Google.
         const alvo = args[1] === 'gmail' ? 'ingestao:gmail' : args[1] === 'agenda' ? 'ingestao:agenda' : 'ingestao';
         const j = app.fila.enfileirar({ fila: 'ollama', kind: 'function', tarefa: alvo, input: '{}', chat_id: /^-?\d+$/.test(chat) ? Number(chat) : null, max_tentativas: 1 });
-        return `Ingestão enfileirada (job #${j.id}).`;
+        return `Ingestêo enfileirada (job #${j.id}).`;
       }
       const est = app.ingestao.estado();
       const obs = app.cfg.chatsObservar.length ? app.cfg.chatsObservar.join(', ') : '(nenhum)';
@@ -276,7 +276,7 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
       if (!alvo) return `Alvo desconhecido. Use tudo, agentes ou um de: ${ids.join(', ')}`;
       app.interruptores.ligar(alvo, args.slice(1).join(' '));
       const n = cancelarEmVoo(app.fila, filtroDoAlvo(alvo));
-      return `⛔ ${alvo} parado.${n ? ` ${n} job(s) cancelado(s); processo em execução morre na próxima batida (até 30 s).` : ''} /retomar ${alvo === 'tudo' ? '' : alvo} libera.`;
+      return `⛔ ${alvo} parado.${n ? ` ${n} job(s) cancelado(s); processo em execuçêo morre na próxima batida (até 30 s).` : ''} /retomar ${alvo === 'tudo' ? '' : alvo} libera.`;
     }
 
     case 'retomar':
@@ -284,7 +284,7 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
       if (!args[0] || args[0] === 'tudo') { const n = app.interruptores.desligarTodos(); return n ? `✅ ${n} interruptor(es) desligado(s).` : 'Nenhum interruptor ligado.'; }
       const alvo = parsearAlvo(args[0], agentesCacheados().map((a) => a.id));
       if (!alvo) return 'Alvo desconhecido.';
-      return app.interruptores.desligar(alvo) ? `✅ ${alvo} liberado.` : `${alvo} não estava parado.`;
+      return app.interruptores.desligar(alvo) ? `✅ ${alvo} liberado.` : `${alvo} nêo estava parado.`;
     }
 
     case 'fila':
@@ -304,11 +304,11 @@ export async function executarComando(app: App, m: MensagemRecebida): Promise<st
       const nomes = listarPersonalidades();
       if (!args[0] || args[0] === 'lista') {
         const atual = personalidadeDoChat(app.prefs, chat);
-        return `*Personalidade deste chat: ${atual ?? 'padrão (IDENTIDADE.md)'}*\ndisponíveis: ${nomes.join(', ') || 'nenhuma em personalidades/'}\n\n/personality <nome> liga · /personality off volta ao padrão.`;
+        return `*Personalidade deste chat: ${atual ?? 'padrêo (IDENTIDADE.md)'}*\ndisponíveis: ${nomes.join(', ') || 'nenhuma em personalidades/'}\n\n/personality <nome> liga · /personality off volta ao padrêo.`;
       }
-      if (args[0] === 'off' || args[0] === 'padrao') { definirPersonalidade(app.prefs, chat, null); app.sessoes.limpar(chat); return 'Personalidade padrão. Sessões de agente reiniciadas.'; }
+      if (args[0] === 'off' || args[0] === 'padrao') { definirPersonalidade(app.prefs, chat, null); app.sessoes.limpar(chat); return 'Personalidade padrêo. Sessões de agente reiniciadas.'; }
       const t = lerPersonalidade(args[0]);
-      if (!t) return `Não existe. Disponíveis: ${nomes.join(', ') || 'nenhuma'}`;
+      if (!t) return `Nêo existe. Disponíveis: ${nomes.join(', ') || 'nenhuma'}`;
       definirPersonalidade(app.prefs, chat, args[0]);
       app.sessoes.limpar(chat);
       return `Personalidade: ${args[0]}. Sessões de agente reiniciadas para a voz nova valer.\n\n${t.split('\n').slice(0, 4).join('\n')}`;

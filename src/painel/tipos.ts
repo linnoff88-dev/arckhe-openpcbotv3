@@ -99,7 +99,7 @@ export interface DepsPainel {
   conversa?: import('./conversa.js').Conversa;
   /** Token Bearer que libera o POST /api/vagas; sem token = 403. */
   token?: string;
-  /** Servidor do painel com login (3143): a sessão autentica o POST /api/vagas. */
+  /** Servidor do painel com login (3143): a sessêo autentica o POST /api/vagas. */
   porSessao?: boolean;
   /** Envio de alerta ao Telegram (só usado com PAINEL_ALERTA_TELEGRAM=1). */
   enviarTelegram?: (texto: string) => void;
@@ -125,7 +125,7 @@ export interface Grupo<T = Record<string, unknown>> {
   gerado_em: number;
   dados?: T;
   erro?: string;
-  /** Fontes que não existiam/sem acesso nesta leitura (o cartão mostra "sem dados"). */
+  /** Fontes que nêo existiam/sem acesso nesta leitura (o cartêo mostra "sem dados"). */
   ausentes?: string[];
 }
 

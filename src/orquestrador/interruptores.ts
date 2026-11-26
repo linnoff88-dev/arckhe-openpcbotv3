@@ -1,8 +1,8 @@
 // Kill switches (claudeclaw-os `kill-switches.ts`, adaptado). Três alvos:
 // `tudo` (nenhuma resposta nem agente), `agentes` (nenhum `claude -p`; resposta
 // direta no Ollama continua) e `agente:<id>`. Persistem em `prefs` ('*').
-// Manutenção na lane `ollama` (consolidação, ingestão) NÃO é bloqueada: custo
-// zero e não fala com ninguém.
+// Manutençêo na lane `ollama` (consolidaçêo, ingestêo) NêO é bloqueada: custo
+// zero e nêo fala com ninguém.
 import type { FilaSqlite } from '../fila/store.js';
 import { GLOBAL, type Prefs } from '../config/prefs.js';
 
@@ -47,7 +47,7 @@ export class Interruptores {
 
 /**
  * `/parar tudo` também cancela o que está em voo nas lanes de conversa e agente.
- * Um `claude -p` em execução só morre quando o worker bate (até 30 s).
+ * Um `claude -p` em execuçêo só morre quando o worker bate (até 30 s).
  */
 export function cancelarEmVoo(fila: FilaSqlite, filtro: (tarefa: string) => boolean): number {
   let n = 0;

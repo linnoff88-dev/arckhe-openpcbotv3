@@ -12,7 +12,7 @@ const agentes: Agente[] = [
 
 describe('parsearDecisao', () => {
   it('lixo → agente lead (na dúvida, agente)', () => {
-    expect(parsearDecisao('não sei', agentes)).toMatchObject({ rota: 'agente', agente: 'lead' });
+    expect(parsearDecisao('nêo sei', agentes)).toMatchObject({ rota: 'agente', agente: 'lead' });
   });
 
   it('agente inválido cai para lead; rota agente força tier premium', () => {
@@ -36,7 +36,7 @@ describe('parsearDecisao', () => {
 });
 
 describe('agente CLI', () => {
-  it('monta args com resume quando há sessão', () => {
+  it('monta args com resume quando há sessêo', () => {
     const args = argumentosCli('claude', { prompt: 'oi', cwd: '/tmp', perfil: { motor: 'claude', modelo: 'sonnet', esforco: 'medium' }, vars: { OPENPCBOT_SESSION: 'abc' } });
     expect(args).toContain('--resume');
     expect(args.slice(-2)).toEqual(['-p', 'oi']);
@@ -58,7 +58,7 @@ describe('agente CLI', () => {
 });
 
 describe('promptDe do job de agente', () => {
-  it('lê a EntradaAgente do input, registra custo e grava sessão com o chatId certo', async () => {
+  it('lê a EntradaAgente do input, registra custo e grava sessêo com o chatId certo', async () => {
     const { default: Database } = await import('better-sqlite3');
     const { aplicarMigrations } = await import('../db/migrations.js');
     const { RegistroCusto } = await import('../custo/registro.js');
@@ -89,6 +89,6 @@ describe('agenteExplicito (3.10.5)', () => {
     expect(agenteExplicito('Na MOSTRATEC, e o robô vigia?', comProjeto)).toBe('mostratec');
     expect(agenteExplicito('ideia pra mostra tec: quiz', comProjeto)).toBe('mostratec');
     expect(agenteExplicito('mostratecnologia', comProjeto)).toBeUndefined();
-    expect(agenteExplicito('qual a situação do portal?', comProjeto)).toBeUndefined();
+    expect(agenteExplicito('qual a situaçêo do portal?', comProjeto)).toBeUndefined();
   });
 });

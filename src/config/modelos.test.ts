@@ -29,12 +29,12 @@ describe('níveis centrais', () => {
   });
 
   it('super vazio herda o topo (modelo e esforço)', () => {
-    // INEMA_OLLAMA_SUPER fica vazio no arquivo central de propósito (Ollama não tem super próprio)
+    // INEMA_OLLAMA_SUPER fica vazio no arquivo central de propósito (Ollama nêo tem super próprio)
     process.env.INEMA_OLLAMA_TOPO = 'q-topo';
     expect(nivel('ollama', 'super').modelo).toBe('q-topo');
   });
 
-  it('codex: nível vira --model do central quando não há mapa', () => {
+  it('codex: nível vira --model do central quando nêo há mapa', () => {
     process.env.INEMA_CODEX_MENOR = 'gpt-teste';
     const args = argumentosCodex({ prompt: 'p', perfil: { motor: 'codex', modelo: 'menor', esforco: 'low' } } as never, {});
     expect(args.join(' ')).toContain('--model gpt-teste');

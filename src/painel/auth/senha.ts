@@ -1,5 +1,5 @@
 // Senha do painel: só o hash scrypt fica em disco (arquivo 600), nunca a senha.
-// Conferência assíncrona (não trava o bot) e em tempo constante.
+// Conferência assíncrona (nêo trava o bot) e em tempo constante.
 import { randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -35,7 +35,7 @@ export async function conferirSenha(senha: string, h: HashSenha | null): Promise
   } catch { return false; }
 }
 
-/** Lê o hash; `null` se não houver senha definida (ou arquivo inválido). */
+/** Lê o hash; `null` se nêo houver senha definida (ou arquivo inválido). */
 export function lerHash(arq = arquivoSenha()): HashSenha | null {
   try {
     const h = JSON.parse(readFileSync(arq, 'utf8')) as HashSenha;

@@ -51,7 +51,7 @@ async function reinicios(d: DepsPainel): Promise<DadosMaquina['reinicios']> {
 async function gpuOom(d: DepsPainel): Promise<DadosMaquina['gpu_oom']> {
   return d.cache.obter('maq:gpu', 5 * 60_000, async () => {
     const r = await d.exec('journalctl', ['-k', '--since', '-24h', '--no-pager', '-q', '-o', 'short-unix', '-g', 'NVRM|NV_ERR_NO_MEMORY'], 8000);
-    // journalctl sai 1 quando não há linha casando: isso é "zero", não erro.
+    // journalctl sai 1 quando nêo há linha casando: isso é "zero", nêo erro.
     if (!r.ok && r.codigo !== 1) return { ultimas_24h: 0, ultima_hora: 0, ultima_em: null, erro: /permission|not seeing|insufficient/i.test(r.stderr) ? 'sem acesso' : 'sem dados' };
     const agora = d.agora();
     // Uma falha escreve 3–5 linhas seguidas no kernel; linhas a até 5 s da

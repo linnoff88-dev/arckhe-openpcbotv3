@@ -68,7 +68,7 @@ export class Cron {
         chat_id: c.chat_id && /^-?\d+$/.test(c.chat_id) ? Number(c.chat_id) : null,
       });
       let prox: number | null = null;
-      try { prox = proximaExecucao(c.expressao, t); } catch { /* expressão inválida: desativa abaixo */ }
+      try { prox = proximaExecucao(c.expressao, t); } catch { /* expressêo inválida: desativa abaixo */ }
       this.db.prepare('UPDATE cron_jobs SET proxima_em = ?, ultima_em = ?, ultimo_job = ?, ativo = ? WHERE id = ?')
         .run(prox, t, job.id, prox ? 1 : 0, c.id);
       if (novo) n += 1;

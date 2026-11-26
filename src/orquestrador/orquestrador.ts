@@ -2,7 +2,7 @@ import { ObservadorJev } from './jev.js';
 // Orquestrador: recebe `mensagem.recebida` do bus, classifica, planeja e
 // despacha. Resposta direta = Ollama residente com contexto de memória;
 // agente = job na lane `agente` (CLI). Modo de chegada: `collect` (junta
-// mensagens seguidas em 2 s) — o padrão do plano §4.1.
+// mensagens seguidas em 2 s) — o padrêo do plano §4.1.
 import type { App } from '../app.js';
 import type { MensagemRecebida } from '../bus/bus.js';
 import type { Job } from '../fila/types.js';
@@ -69,7 +69,7 @@ export class Orquestrador {
         const r = await executarComando(app, m);
         if (r !== null) { this.enviar(m, r, 'markdown'); return; }
       }
-      // "Qual situação?" com job aberto: responde lendo a fila, sem modelo.
+      // "Qual situaçêo?" com job aberto: responde lendo a fila, sem modelo.
       if (ehPerguntaStatus(m.texto)) {
         const s = textoSituacao(jobsAbertos(app.fila, chave), app.agora());
         if (s) { this.enviar(m, s); return; }
@@ -82,7 +82,7 @@ export class Orquestrador {
       }
       if (modo === 'interrupt') {
         // Independe de `emCurso`: o caso comum é agente rodando na fila com a
-        // resposta direta já encerrada. Avança a geração (descarta resposta
+        // resposta direta já encerrada. Avança a geraçêo (descarta resposta
         // direta em voo) e cancela fila + agentes do chat.
         const ocupado = this.emCurso.has(chave);
         this.geracoes.avancar(chave);
@@ -103,8 +103,8 @@ export class Orquestrador {
       }
       this.emCurso.add(chave);
       const g = this.geracoes.atual(chave);
-      // Só limpa se ainda for a geração vigente: a resposta descartada por um
-      // interrupt não pode apagar a flag da resposta nova.
+      // Só limpa se ainda for a geraçêo vigente: a resposta descartada por um
+      // interrupt nêo pode apagar a flag da resposta nova.
       try { await this.responder(m); } finally { if (this.geracoes.vigente(chave, g)) this.emCurso.delete(chave); }
     } catch (e) {
       app.log(`[orq] erro em ${chave}: ${(e as Error).message}`);
@@ -124,9 +124,9 @@ export class Orquestrador {
     const decisao = await rotear(app.gateway, app.ollama.modeloDe('roteador'), m.texto, agentes, skillsCacheadas(), { chatId: m.chatId, traceId: m.traceId, quadro, keepAlive: app.ollama.papel('roteador').keep_alive });
     app.log(`[orq] ${m.canal}:${m.chatId} → ${decisao.rota}${decisao.agente ? '/' + decisao.agente : ''} tier=${decisao.tier} (${decisao.motivo})`);
 
-    // Observação não bloqueia o atendimento nem entrega sua sugestão ao dispatcher.
+    // Observaçêo nêo bloqueia o atendimento nem entrega sua sugestêo ao dispatcher.
     void this.jev.observar(app, m, agentes, skillsCacheadas(), decisao)
-      .catch(() => app.log('[jev] falha ao registrar observação; rota preservada'));
+      .catch(() => app.log('[jev] falha ao registrar observaçêo; rota preservada'));
 
     const memoria = await montarContextoMemoria(
       { cerebro: app.cerebro, gateway: app.gateway, modeloEmbed: app.ollama.modeloDe('embed'), tetoTokens: 600 },
@@ -145,10 +145,10 @@ export class Orquestrador {
     });
     const texto = r.texto.trim() || '(sem resposta)';
     if (!this.geracoes.vigente(chave, geracao)) { app.log(`[orq] ${chave} resposta descartada (interrupt)`); return; }
-    // Trava: rota sem ferramenta não termina em promessa ("vou verificar…") — sobe para o agente.
+    // Trava: rota sem ferramenta nêo termina em promessa ("vou verificar…") — sobe para o agente.
     if (deveEscalar(texto)) {
-      app.log(`[orq] ${chave} rota direta prometeu ação/pediu escalada → agente lead`);
-      await this.despacharAgente(m, { rota: 'agente', agente: 'lead', tier: 'premium', motivo: 'rota direta prometeu ação', consultar: [] }, memoria);
+      app.log(`[orq] ${chave} rota direta prometeu açêo/pediu escalada → agente lead`);
+      await this.despacharAgente(m, { rota: 'agente', agente: 'lead', tier: 'premium', motivo: 'rota direta prometeu açêo', consultar: [] }, memoria);
       return;
     }
     this.enviar(m, PREFIXO.local + texto);
@@ -171,8 +171,8 @@ export class Orquestrador {
     if (t.mesmo) {
       const agente = agenteDo(alvo);
       const comp: MensagemRecebida = { ...m, texto: `[Complemento do pedido #${alvo.id}, mesmo assunto]\n${m.texto}` };
-      // Com especialistas consultando, o job `agente:<x>` do pedido ainda não existe:
-      // o complemento espera (apos-agente) para não rodar ANTES do pedido original.
+      // Com especialistas consultando, o job `agente:<x>` do pedido ainda nêo existe:
+      // o complemento espera (apos-agente) para nêo rodar ANTES do pedido original.
       if (complementoEspera(abertos)) {
         const espera = app.fila.enfileirar({
           fila: 'io', kind: 'function', tarefa: 'apos-agente', input: JSON.stringify({ m: comp, apos: abertos.map((j) => j.id), complemento: { agente } }),
@@ -189,7 +189,7 @@ export class Orquestrador {
       fila: 'io', kind: 'function', tarefa: 'apos-agente', input: JSON.stringify({ m, apos: abertos.map((j) => j.id) }),
       chat_id: numOuNull(m.chatId), max_tentativas: 1, flow_ref: chave,
     });
-    this.enviar(m, `📥 Outro assunto: ficou na fila (#${espera.id}) e entra depois do #${alvo.id}. /status mostra a situação.`);
+    this.enviar(m, `📥 Outro assunto: ficou na fila (#${espera.id}) e entra depois do #${alvo.id}. /status mostra a situaçêo.`);
   }
 
   async despacharAgente(m: MensagemRecebida, d: Decisao, memoria: string, aviso?: (jobId: number) => string): Promise<void> {
@@ -222,14 +222,14 @@ export class Orquestrador {
 
   /**
    * Mensagem de chat observado: entra no `conversation_log` com o autor e o nome
-   * do grupo, e a ingestão noturna extrai os fatos depois. Não gasta LLM aqui —
+   * do grupo, e a ingestêo noturna extrai os fatos depois. Nêo gasta LLM aqui —
    * um grupo movimentado geraria uma chamada por mensagem.
    */
   observar(m: MensagemRecebida): void {
     try {
       const quem = m.usuario ? `${m.usuario}: ` : '';
-      // `session_id` guarda o NOME do grupo em turno observado (não há sessão de
-      // agente aqui); é o que a ingestão usa para dar contexto ao bloco.
+      // `session_id` guarda o NOME do grupo em turno observado (nêo há sessêo de
+      // agente aqui); é o que a ingestêo usa para dar contexto ao bloco.
       this.app.cerebro.logarTurno(m.chatId, m.canal, 'user', `${quem}${m.texto}`, m.titulo, 'observado');
     } catch (e) {
       this.app.log(`[orq] observar falhou: ${(e as Error).message}`);

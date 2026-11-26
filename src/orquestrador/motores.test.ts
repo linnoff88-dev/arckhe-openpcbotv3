@@ -34,7 +34,7 @@ describe('agentes com motores separados', () => {
     expect(db.prepare('SELECT motor, session_id, resumo FROM sessions').get()).toEqual({ motor: 'claude', session_id: 'antiga', resumo: 'resumo' });
     expect(aplicarMigrations(db, () => 3)).toBe(0);
   });
-  it('/motor persiste no chat, não aceita API e não interfere em outro chat', async () => {
+  it('/motor persiste no chat, nêo aceita API e nêo interfere em outro chat', async () => {
     const x = montar();
     expect(await executarComando(x.app, msg('/motor claude'))).toContain('claude pela assinatura');
     expect(x.prefs.obter('42', CHAVE_MOTOR)).toBe('claude');
@@ -50,7 +50,7 @@ describe('agentes com motores separados', () => {
     expect((await x.prompt(j)).perfil.motor).toBe('codex');
     expect((await x.prompt(x.criar())).perfil.motor).toBe('claude');
   });
-  it('nunca envia sessão Claude ao Codex nem retoma uma sessão anterior à troca', () => {
+  it('nunca envia sessêo Claude ao Codex nem retoma uma sessêo anterior à troca', () => {
     const x = montar();
     x.sessoes.gravar('42', 'lead', 'c1');
     x.avancar(1);
@@ -60,7 +60,7 @@ describe('agentes com motores separados', () => {
     expect(x.sessoes.obter('42', 'lead', x.agora(), 'codex')).toBe('x1');
     expect(x.db.prepare('SELECT count(*) AS n FROM sessions').get()).toEqual({ n: 2 });
   });
-  it('nova sessão Codex recebe histórico e salva seu próprio identificador', async () => {
+  it('nova sessêo Codex recebe histórico e salva seu próprio identificador', async () => {
     const x = montar();
     x.turno('Arquivo pronto: /tmp/exemplo.txt; falta conferir.');
     x.sessoes.gravar('42', 'lead', 'claude-antiga');
@@ -78,7 +78,7 @@ describe('agentes com motores separados', () => {
     expect(proximo.vars.OPENPCBOT_SESSION).toBe('codex-nova');
     expect(proximo.vigia).toBeUndefined(); // nunca vigiar o transcript Claude
   });
-  it('/novo invalida sessões dos dois motores e não leva histórico anterior', () => {
+  it('/novo invalida sessões dos dois motores e nêo leva histórico anterior', () => {
     const x = montar();
     x.turno('ANTERIOR');
     x.sessoes.gravar('42', 'lead', 'x1', x.agora(), 'codex');
@@ -86,7 +86,7 @@ describe('agentes com motores separados', () => {
     expect(x.sessoes.obter('42', 'lead', x.agora(), 'codex')).toBeUndefined();
     expect(x.sessoes.contextoNovo('42', 'lead', x.agora())).toBeUndefined();
   });
-  it('/job segue o motor selecionado e não reutiliza id de outro motor', async () => {
+  it('/job segue o motor selecionado e nêo reutiliza id de outro motor', async () => {
     const x = montar(), pai = x.criar();
     x.sessoes.fixarPerfil(pai.id, { motor: 'claude', modelo: 'sonnet', esforco: 'low' });
     x.sessoes.gravarDoJob(pai.id, 'c1');
@@ -95,7 +95,7 @@ describe('agentes com motores separados', () => {
     expect(filho.motor).toBe('codex');
     expect((await x.prompt(filho)).vars.OPENPCBOT_SESSION).toBeUndefined();
   });
-  it('resumidor Claude não recebe sessões Codex nem altera seus resumos', async () => {
+  it('resumidor Claude nêo recebe sessões Codex nem altera seus resumos', async () => {
     const x = montar();
     x.sessoes.gravar('42', 'lead', 'c1');
     x.sessoes.gravar('42', 'lead', 'x1', x.agora(), 'codex');
@@ -105,7 +105,7 @@ describe('agentes com motores separados', () => {
     expect(ids).toEqual(['c1']);
     expect(x.db.prepare("SELECT resumo_de FROM sessions WHERE motor = 'codex'").get()).toEqual({ resumo_de: null });
   });
-  it('especialista recebe restrição de leitura mesmo sem flag no pedido', async () => {
+  it('especialista recebe restriçêo de leitura mesmo sem flag no pedido', async () => {
     const x = montar(), j = x.criar();
     j.input = JSON.stringify({ ...x.entrada, agente: 'research' });
     expect((await x.prompt(j)).vars.OPENPCBOT_SOMENTE_LEITURA).toBe('1');

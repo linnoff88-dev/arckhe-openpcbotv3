@@ -1,5 +1,5 @@
 // Teste REAL do worker instalado: job em chat HTTP isolado, sem Telegram/WhatsApp.
-// Não carrega .env nem lê credenciais. Não roda se houver agente aberto.
+// Nêo carrega .env nem lê credenciais. Nêo roda se houver agente aberto.
 import assert from 'node:assert/strict';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';

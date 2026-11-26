@@ -24,7 +24,7 @@ export const CLAUDE_TOPO = lerCentral('INEMA_CLAUDE_TOPO') ?? 'claude-opus-5-5';
 /**
  * Níveis neutros do central (super/topo/executor/menor), um valor por motor:
  * `INEMA_<MOTOR>_<NIVEL>` (modelo) e `INEMA_<MOTOR>_<NIVEL>_EFFORT` (esforço).
- * SUPER vazio herda TOPO. Esforço vazio = não mandar.
+ * SUPER vazio herda TOPO. Esforço vazio = nêo mandar.
  */
 export const NIVEIS = ['super', 'topo', 'executor', 'menor'] as const;
 export type Nivel = (typeof NIVEIS)[number];

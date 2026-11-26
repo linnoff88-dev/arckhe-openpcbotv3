@@ -1,6 +1,6 @@
 // JS do cliente, parte 1 (ajudantes) e parte 3 (laço, voz, detalhe, vagas).
-// Sem template literal dentro do JS: o arquivo inteiro é um String.raw, então
-// crase e "${" quebrariam calados. Só concatenação de string.
+// Sem template literal dentro do JS: o arquivo inteiro é um String.raw, entêo
+// crase e "${" quebrariam calados. Só concatenaçêo de string.
 export const JS_AJUDA = String.raw`
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var E={dados:null,modo:LS.get('painel.modo','lista'),voz:LS.get('painel.voz','0')==='1',aberto:null,tiles:{},folha:'',erro:null,msgVaga:''};
@@ -14,7 +14,7 @@ function ha(t){return t?'há '+dur(Date.now()/1000-t):'–'}
 function usd(v){return'US$ '+Number(v||0).toFixed(2)}
 function plural(q,um,varios){return q+' '+(q===1?um:varios)}
 function host(u){return String(u||'').replace(/^https?:\/\//,'').replace(/\/$/,'')}
-// Cores de identificação (projeto/canal), nunca de estado; o amarelo da marca fica de fora.
+// Cores de identificaçêo (projeto/canal), nunca de estado; o amarelo da marca fica de fora.
 var CORES=['#7CE0C6','#93c5fd','#f9a8d4','#fdba74','#c4b5fd','#86efac','#a5b4fc','#e2e8f0','#67e8f9','#fda4af'];
 function cor(s){s=String(s||'?');var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return CORES[h%CORES.length]}
 function inicial(s){var m=String(s||'?').replace(/^(lives|fila-|inema)/i,'').match(/[a-z0-9]/i);return(m?m[0]:'?').toUpperCase()}
@@ -32,8 +32,8 @@ function okId(v){return/^[\w-]{11}$/.test(String(v||''))}
 `;
 
 export const JS_LACO = String.raw`
-var NOMES={esperando:'Esperando você',maquina:'Máquina',bots:'Bots',v3:'Bot v3',inemaccbot:'inemaccbot',v2:'Bot v2',producao:'Produção',publicacao:'Publicação',creditos:'Claude e Codex',sites:'Sites',vagas:'Vagas',radar:'Radar Viral',escada:'Minha escada',tendencias:'Tendências de rede',pay:'Pay e bancos',inemapro:'INEMA.PRO',portal:'Portal',terminais:'Terminais',vps:'VPS',apis:'Outras APIs'};
-var ROT={ok:'✓ ok',erro:'✕ erro',aviso:'! atenção',semdados:'– sem dados'};
+var NOMES={esperando:'Esperando você',maquina:'Máquina',bots:'Bots',v3:'Bot v3',inemaccbot:'inemaccbot',v2:'Bot v2',producao:'Produçêo',publicacao:'Publicaçêo',creditos:'Claude e Codex',sites:'Sites',vagas:'Vagas',radar:'Radar Viral',escada:'Minha escada',tendencias:'Tendências de rede',pay:'Pay e bancos',inemapro:'INEMA.PRO',portal:'Portal',terminais:'Terminais',vps:'VPS',apis:'Outras APIs'};
+var ROT={ok:'✓ ok',erro:'✕ erro',aviso:'! atençêo',semdados:'– sem dados'};
 function estadoGrupo(nome,g,al){if(!g||!g.ok)return'semdados';var e=al.filter(function(a){return a.grupo===nome});if(e.some(function(a){return a.nivel==='erro'}))return'erro';if(e.length)return'aviso';if(nome==='esperando'&&g.dados){var it=g.dados.itens;if(it.some(function(i){return i.nivel==='erro'}))return'erro';if(it.some(function(i){return i.nivel==='aviso'}))return'aviso'}return'ok'}
 function tok(){return LS.get('painel.token','')}
 function hdr(){var t=tok();return t?{Authorization:'Bearer '+t}:{}}
@@ -44,7 +44,7 @@ function desenhar(){var d=E.dados;if(!d)return;
   document.getElementById('ver').textContent='v'+d.versao+' · leitura '+hm(d.gerado_em)+' em '+d.ms+' ms';
   var f=document.getElementById('faixa'),al=d.alertas,ne=al.filter(function(a){return a.nivel==='erro'}).length,na=al.length-ne,hf;
   if(al.length)hf='<span class="conta">'+(ne?plural(ne,'erro','erros'):'')+(ne&&na?', ':'')+(na?plural(na,'aviso','avisos'):'')+'</span><div class="lista">'+al.map(function(a){return'<span>'+simb(a.nivel)+' '+esc(a.texto)+'</span>'}).join('')+'</div>';
-  else hf='<span class="conta s-ok">✓</span><span class="calmo">Nada pedindo atenção agora. Última leitura às '+hm(d.gerado_em)+'.</span>';
+  else hf='<span class="conta s-ok">✓</span><span class="calmo">Nada pedindo atençêo agora. Última leitura às '+hm(d.gerado_em)+'.</span>';
   f.className='faixa'+(al.length?' tem':'');if(E.tiles._faixa!==hf){f.innerHTML=hf;E.tiles._faixa=hf}
   Object.keys(NOMES).forEach(function(nome){var el=document.getElementById('t-'+nome);if(!el)return;var t=tile(nome);if(el.className!==t.cls)el.className=t.cls;if(E.tiles[nome]!==t.html){el.innerHTML=t.html;E.tiles[nome]=t.html}});
   marcarRolagem();
@@ -63,27 +63,27 @@ function vozNovos(al){var novos=al.filter(function(a){return!falados[a.chave]});
   var ks=Object.keys(falados);if(ks.length>400)ks=ks.slice(-400);LS.set('painel.falados',JSON.stringify(ks));
   if(!E.voz||!novos.length||!window.speechSynthesis)return;
   var txt=novos.slice(0,3).map(function(a){return a.texto}).join('. ')+(novos.length>3?'. E mais '+(novos.length-3)+' alertas.':'');
-  try{var u=new SpeechSynthesisUtterance('Atenção. '+txt);u.lang='pt-BR';speechSynthesis.speak(u)}catch(e){}}
+  try{var u=new SpeechSynthesisUtterance('Atençêo. '+txt);u.lang='pt-BR';speechSynthesis.speak(u)}catch(e){}}
 var primeira=true;
 async function ler(){try{var r=await fetch('/api/painel',{headers:hdr(),cache:'no-store'});
   if(r.status===401){var j401={};try{j401=await r.json()}catch(e){}if(j401.login){location.href='/login';return}pedirToken();return}
   if(!r.ok)throw new Error('HTTP '+r.status);E.dados=await r.json();E.erro=null;
   // Na primeira leitura os alertas que já existem contam como vistos: a voz fala só o que aparecer depois.
   if(primeira){E.dados.alertas.forEach(function(a){falados[a.chave]=1});primeira=false}else vozNovos(E.dados.alertas);
-  // Na porta com login (3143) a resposta traz a sessão: mostra "Sair".
+  // Na porta com login (3143) a resposta traz a sessêo: mostra "Sair".
   var sair=document.getElementById('sair'),ss=E.dados.sessao;if(sair){sair.hidden=!ss||ss.via!=='senha';
     var bt=document.getElementById('sair-todos-btn');if(bt&&ss)bt.textContent='Sair de todos ('+plural(ss.aparelhos||1,'aparelho','aparelhos')+')'}
-  desenhar()}catch(e){E.erro=e.message;document.getElementById('ver').textContent='sem conexão com o bot ('+e.message+') — tento de novo em 15 s'}}
+  desenhar()}catch(e){E.erro=e.message;document.getElementById('ver').textContent='sem conexêo com o bot ('+e.message+') — tento de novo em 15 s'}}
 function pedirToken(){var f=document.getElementById('faixa');f.className='faixa tem';f.innerHTML='<span class="conta">Token</span><div><p class="calmo" style="margin:0 0 .4rem">Este painel pede o token do bot (DASHBOARD_TOKEN_V3). Ele fica guardado só neste navegador.</p><input type="password" id="tok-faixa" aria-label="Token do painel"> <button class="btn" id="tok-ok">Entrar</button></div>';
   document.getElementById('tok-ok').onclick=function(){LS.set('painel.token',document.getElementById('tok-faixa').value.trim());E.tiles._faixa='';ler()}}
 async function mudarVaga(classe,valor){
   if(classe==='gpu'&&valor>1&&!confirm('A máquina só foi medida estável com 1 vaga de GPU. Mudar gpu para '+valor+' mesmo assim?'))return;
   E.msgVaga='Gravando '+classe+' = '+valor+'…';desenharFolha(true);
   try{var r=await fetch('/api/vagas',{method:'POST',headers:Object.assign({'Content-Type':'application/json','X-Painel':'1'},hdr()),body:JSON.stringify({classe:classe,valor:valor})});var j=await r.json();
-    E.msgVaga=r.ok?('Gravado: '+classe+' = '+valor+(j.aviso?' — '+j.aviso:'')):('Não mudou: '+(j.erro||('HTTP '+r.status)));}catch(e){E.msgVaga='Não mudou: '+e.message}
+    E.msgVaga=r.ok?('Gravado: '+classe+' = '+valor+(j.aviso?' — '+j.aviso:'')):('Nêo mudou: '+(j.erro||('HTTP '+r.status)));}catch(e){E.msgVaga='Nêo mudou: '+e.message}
   E.tiles={};await ler();desenharFolha(true)}
 async function verFalha(bot,id){var c=document.getElementById('falha-'+bot+'-'+id);if(!c)return;c.style.display='block';c.textContent='carregando…';
-  try{var r=await fetch('/api/painel/falha?bot='+encodeURIComponent(bot)+'&id='+encodeURIComponent(id),{headers:hdr()});var j=await r.json();c.textContent=(j.erro?'erro:\n'+j.erro+'\n\n':'')+(j.resultado?'resultado:\n'+j.resultado:'')||JSON.stringify(j,null,2)}catch(e){c.textContent='não consegui ler: '+e.message}}
+  try{var r=await fetch('/api/painel/falha?bot='+encodeURIComponent(bot)+'&id='+encodeURIComponent(id),{headers:hdr()});var j=await r.json();c.textContent=(j.erro?'erro:\n'+j.erro+'\n\n':'')+(j.resultado?'resultado:\n'+j.resultado:'')||JSON.stringify(j,null,2)}catch(e){c.textContent='nêo consegui ler: '+e.message}}
 function relogio(){var d=new Date();document.getElementById('hora').firstChild.nodeValue=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});document.getElementById('data').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}
 function marcarModo(){document.querySelectorAll('[data-modo]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.modo===E.modo))})}
 function marcarVoz(){var b=document.getElementById('voz');b.setAttribute('aria-pressed',String(E.voz));b.textContent=E.voz?'Voz ligada':'Voz desligada'}

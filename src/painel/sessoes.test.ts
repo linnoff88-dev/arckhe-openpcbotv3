@@ -1,4 +1,4 @@
-// Sessões do Claude no painel: máscara de segredos, conversa legível e quem abriu a sessão.
+// Sessões do Claude no painel: máscara de segredos, conversa legível e quem abriu a sessêo.
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -57,7 +57,7 @@ describe('lerOrigem', () => {
   // agente de timer
   p(200, 199, ['claude', '-p'], '0::/user.slice/user@1000.service/app.slice/finviral-diario.service\n');
   p(199, 198, ['timeout', '10800', 'env', 'claude', '-p']); p(198, 1, ['bash', '/home/x/finviral/rodar.sh']);
-  // sub-sessão de outra sessão do Claude
+  // sub-sessêo de outra sessêo do Claude
   p(300, 301, ['claude', '-p'], '0::/user.slice/app.slice/vte-spawn-2.scope\n');
   p(301, 1, ['claude', '--chrome']);
 
@@ -72,22 +72,22 @@ describe('lerOrigem', () => {
     expect(o.quem).toBe('timer/serviço finviral-diario');
     expect(o.cadeia.join(' ')).toContain('rodar.sh');
   });
-  it('aberta por outra sessão do Claude', () => {
+  it('aberta por outra sessêo do Claude', () => {
     const o = lerOrigem(300, null, 'headless', proc);
     expect(o.tipo).toBe('agente');
-    expect(o.quem).toContain('outra sessão do Claude');
+    expect(o.quem).toContain('outra sessêo do Claude');
   });
 });
 
 describe('perguntaPendente', () => {
   const m = (quem: 'voce' | 'claude' | 'ferramenta', texto: string) => ({ quando: null, quem, texto });
   it('pega a linha "Sua resposta:" do bloco diff', () => {
-    expect(perguntaPendente([m('voce', 'faz'), m('claude', 'Pronto.\n```diff\n- Terminei: X\n! Sua resposta: publico também a versão EN?\n```')])).toBe('publico também a versão EN?');
+    expect(perguntaPendente([m('voce', 'faz'), m('claude', 'Pronto.\n```diff\n- Terminei: X\n! Sua resposta: publico também a versêo EN?\n```')])).toBe('publico também a versêo EN?');
   });
   it('cai na última linha com "?"', () => {
     expect(perguntaPendente([m('claude', 'Fiz o A.\nQuer que eu faça o B também?')])).toBe('Quer que eu faça o B também?');
   });
-  it('null se depois veio ferramenta ou pedido, ou se não pergunta', () => {
+  it('null se depois veio ferramenta ou pedido, ou se nêo pergunta', () => {
     expect(perguntaPendente([m('claude', 'Vou ver isso?'), m('ferramenta', 'Bash: ls')])).toBeNull();
     expect(perguntaPendente([m('claude', 'Quer?'), m('voce', 'sim')])).toBeNull();
     expect(perguntaPendente([m('claude', 'Terminei: render do vídeo.')])).toBeNull();

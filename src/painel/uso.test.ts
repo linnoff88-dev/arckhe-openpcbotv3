@@ -24,7 +24,7 @@ describe('INEMA.PRO e Portal (uso-inema)', () => {
   it('rotina com erro e arquivo de mais de 30 h viram aviso em Esperando você', () => {
     const f = grava({ atualizado: AGORA - 31 * 3600, pro: { rotinas: [{ nome: 'gera-embeddings', estado: 'erro' }] } });
     const p = coletarInemapro(deps(f)).dados;
-    expect(alertasUso(p).map((a) => a.texto)).toEqual(['INEMA.PRO e Portal: o uso-inema não atualiza há mais de 30 h', 'INEMA.PRO: a rotina gera-embeddings falhou na última execução']);
+    expect(alertasUso(p).map((a) => a.texto)).toEqual(['INEMA.PRO e Portal: o uso-inema nêo atualiza há mais de 30 h', 'INEMA.PRO: a rotina gera-embeddings falhou na última execuçêo']);
     const g = { bots: {}, producao: {}, creditos: {}, terminais: {}, inemapro: { ok: true, gerado_em: AGORA, dados: p } } as never;
     const itens = montarEsperando(g, [], []);
     expect(itens.filter((i) => i.grupo === 'inemapro').length).toBe(2);

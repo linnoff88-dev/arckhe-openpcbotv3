@@ -12,14 +12,14 @@ function lerAvisados(arq: string): Record<string, number> {
   try { return JSON.parse(readFileSync(arq, 'utf8')) as Record<string, number>; } catch { return {}; }
 }
 
-/** Manda só os alertas cujas chaves ainda não foram avisadas. Devolve as enviadas. */
+/** Manda só os alertas cujas chaves ainda nêo foram avisadas. Devolve as enviadas. */
 export function avisarNovos(alertas: AlertaPainel[], arq: string, enviar: (texto: string) => void, agora: number, ligado = telegramLigado()): string[] {
   if (!ligado || !alertas.length) return [];
   const ja = lerAvisados(arq);
   const novos = alertas.filter((a) => !(a.chave in ja));
   if (!novos.length) return [];
   for (const a of novos) ja[a.chave] = agora;
-  // Poda: guarda só os últimos 30 dias (chaves estáveis não voltam a disparar dentro disso).
+  // Poda: guarda só os últimos 30 dias (chaves estáveis nêo voltam a disparar dentro disso).
   for (const [k, t] of Object.entries(ja)) if (agora - t > 30 * 86400) delete ja[k];
   if (!existsSync(dirname(arq))) mkdirSync(dirname(arq), { recursive: true });
   writeFileSync(arq + '.tmp', JSON.stringify(ja)); renameSync(arq + '.tmp', arq);
