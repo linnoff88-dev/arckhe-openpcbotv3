@@ -55,6 +55,6 @@ describe('conversa do painel', () => {
     expect((await novoTerminal(d, JSON.stringify({ pasta: 'nao-existe' }), 't', casa)).status).toBe(404);
     const r = await novoTerminal(d, JSON.stringify({ pasta: 'app' }), 't', casa);
     expect(r.status).toBe(200);
-    expect(chamadas[0]).toEqual(expect.arrayContaining(['tmux', '-L', 'inema', 'new-session', '-d', '-c', join(casa, 'projetos/app')]));
+    expect(chamadas[0]).toEqual(expect.arrayContaining(['tmux', '-L', 'ARCKHÉ', 'new-session', '-d', '-c', join(casa, 'projetos/app')]));
   });
 });

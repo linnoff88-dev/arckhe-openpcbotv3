@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dublagem de post Skool via inemaVOX.
+# Dublagem de post Skool via ARCKHÉVOX.
 # Reusa skool-pp-cli posts dub (Skool MP4 -> vox dubbing -> MP4 dublado).
 # Uso:
 #   dub-vox.sh <url-skool> [out.mp4] [--tgt pt] [--tts chatterbox] [--quality medium]
@@ -10,13 +10,13 @@ ENV_FILE="/home/nmaldaner/projetos/openpcbotv2/.env"
 [ -f "$ENV_FILE" ] && { set -a; . "$ENV_FILE"; set +a; }
 : "${SKOOL_COOKIE:?Defina SKOOL_COOKIE no .env}"
 
-VOX="${INEMAVOX_URL:-http://localhost:8010}"
+VOX="${ARCKHÉVOX_URL:-http://localhost:8010}"
 CLI="${SKOOL_PP_CLI:-$HOME/printing-press/library/skool/skool-pp-cli}"
 [ -x "$CLI" ] || { echo "skool-pp-cli nêo encontrado em $CLI"; exit 1; }
 
 # pré-flight vox
 curl -fsS --max-time 5 "$VOX/api/system/status" >/dev/null \
-  || { echo "[dub-vox] inemaVOX offline em $VOX. sudo systemctl start inemavox-api"; exit 2; }
+  || { echo "[dub-vox] ARCKHÉVOX offline em $VOX. sudo systemctl start ARCKHÉvox-api"; exit 2; }
 
 # resume mode
 if [ "${1:-}" = "resume" ]; then
@@ -24,7 +24,7 @@ if [ "${1:-}" = "resume" ]; then
   JID="${1:?resume <job-id> [out.mp4]}"; shift || true
   OUT="${1:-./out/skool-dub-${JID}.mp4}"
   mkdir -p "$(dirname "$OUT")"
-  exec "$CLI" posts dub-resume "$JID" --inemavox "$VOX" --out "$OUT"
+  exec "$CLI" posts dub-resume "$JID" --ARCKHÉvox "$VOX" --out "$OUT"
 fi
 
 URL="${1:?Uso: dub-vox.sh <url-skool> [out.mp4] [--tgt pt] [--tts chatterbox] [--quality medium] | dub-vox.sh resume <id>}"
@@ -45,7 +45,7 @@ OUT="${OUT:-./out/skool-dub-$(date +%Y%m%d-%H%M%S)-${TGT}.mp4}"
 mkdir -p "$(dirname "$OUT")"
 
 echo "[dub-vox] dublando $URL -> $OUT (tgt=$TGT quality=$QUAL${TTS:+ tts=$TTS})"
-ARGS=(posts dub "$URL" --inemavox "$VOX" --target-lang "$TGT" --quality "$QUAL" --out "$OUT")
+ARGS=(posts dub "$URL" --ARCKHÉvox "$VOX" --target-lang "$TGT" --quality "$QUAL" --out "$OUT")
 [ -n "$TTS" ] && ARGS+=(--tts-engine "$TTS")
 "$CLI" "${ARGS[@]}"
 echo "[dub-vox] OK: $OUT"

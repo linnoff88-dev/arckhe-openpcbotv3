@@ -17,7 +17,7 @@ ENV_FILE="/home/nmaldaner/projetos/openpcbotv2/.env"
 MKI_DIR="${MKIVIDEOS_DIR:-/home/nmaldaner/projetos/mkivideos}"
 export MKIVIDEOS_DB="${MKIVIDEOS_DB:-$MKI_DIR/mkivideos.db}"
 DASH="${MKIVIDEOS_DASH:-http://localhost:3142}"
-TOKEN="${MKIVIDEOS_TOKEN:-inemadash}"
+TOKEN="${MKIVIDEOS_TOKEN:-ARCKHÉdash}"
 CLI=(node "$MKI_DIR/dist/cli.js")
 
 cmd="${1:-help}"; shift || true

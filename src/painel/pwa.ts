@@ -11,8 +11,8 @@ const ASSETS = resolve(dirname(fileURLToPath(import.meta.url)), '../../assets/pa
 const COR = '#0c0c10';
 
 export const MANIFESTO = {
-  name: 'Painel INEMA', short_name: 'Painel INEMA', lang: 'pt-BR',
-  description: 'Painel da máquina, bots, produçêo, INEMA.PRO e portal.',
+  name: 'Painel ARCKHÉ', short_name: 'Painel ARCKHÉ', lang: 'pt-BR',
+  description: 'Painel da máquina, bots, produçêo, ARCKHÉ.PRO e portal.',
   start_url: '/', scope: '/', id: '/', display: 'standalone', orientation: 'portrait',
   background_color: COR, theme_color: COR,
   icons: [
@@ -22,13 +22,13 @@ export const MANIFESTO = {
   ],
 };
 
-export const SW_JS = `// Painel INEMA: sem cache (dado ao vivo); só a tela "sem conexêo" quando a rede cai.
+export const SW_JS = `// Painel ARCKHÉ: sem cache (dado ao vivo); só a tela "sem conexêo" quando a rede cai.
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', function (e) {
   if (e.request.mode !== 'navigate') return;
   e.respondWith(fetch(e.request).catch(function () {
-    return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel INEMA</title><body style="background:${COR};color:#e7e7ea;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0;text-align:center"><div><p style="color:#FACC15;font-weight:700;font-size:1.3rem">Sem conexêo com o painel</p><p>Confira a internet e toque para tentar de novo.</p><button onclick="location.reload()" style="margin-top:1rem;padding:.7rem 1.4rem;border-radius:.6rem;border:0;background:#FACC15;color:#0c0c10;font-weight:700">Tentar de novo</button></div>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel ARCKHÉ</title><body style="background:${COR};color:#e7e7ea;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0;text-align:center"><div><p style="color:#FACC15;font-weight:700;font-size:1.3rem">Sem conexêo com o painel</p><p>Confira a internet e toque para tentar de novo.</p><button onclick="location.reload()" style="margin-top:1rem;padding:.7rem 1.4rem;border-radius:.6rem;border:0;background:#FACC15;color:#0c0c10;font-weight:700">Tentar de novo</button></div>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }));
 });
 `;
@@ -37,7 +37,7 @@ self.addEventListener('fetch', function (e) {
 export const PWA_HEAD = `<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
 <meta name="theme-color" content="${COR}"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Painel INEMA"><link rel="icon" href="/icone-192.png"><link rel="apple-touch-icon" href="/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Painel ARCKHÉ"><link rel="icon" href="/icone-192.png"><link rel="apple-touch-icon" href="/icone-180.png">
 <script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>`;
 
 const ICONES = new Set(['/icone-180.png', '/icone-192.png', '/icone-512.png', '/icone-maskable.png']);

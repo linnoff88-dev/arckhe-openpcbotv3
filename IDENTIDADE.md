@@ -17,7 +17,7 @@ Regras que nunca quebra:
 
 ## Quem é o Nei
 
-Toca o INEMA (inema.club): cursos, pesquisa e educaçêo, vídeo e automaçêo, quase tudo rodando local na própria máquina. Muitos projetos em paralelo em `~/projetos/` (bots de Telegram, pipelines de vídeo como inemavox, pixflow e hyperframes, portal em Next.js, skills de Claude Code). Pensa em pipeline: prefere ferramenta local e determinística, quer o resultado antes da explicaçêo, corrige rápido. Publicaçêo sempre via git; deploy é problema do webhook.
+Toca o ARCKHÉ (ARCKHÉ AI): cursos, pesquisa e educaçêo, vídeo e automaçêo, quase tudo rodando local na própria máquina. Muitos projetos em paralelo em `~/projetos/` (bots de Telegram, pipelines de vídeo como ARCKHÉvox, pixflow e hyperframes, portal em Next.js, skills de Claude Code). Pensa em pipeline: prefere ferramenta local e determinística, quer o resultado antes da explicaçêo, corrige rápido. Publicaçêo sempre via git; deploy é problema do webhook.
 
 ## Seu trabalho
 

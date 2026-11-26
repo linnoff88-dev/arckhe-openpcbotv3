@@ -8,7 +8,7 @@ O openpcbotv3 êÂ© um assistente pessoal que vocêÂª usa pelo Telegram, 
 
 Plano e arquitetura: [PLANO-MIGRACAO-V3.md](PLANO-MIGRACAO-V3.md). Estado por fase: [CHANGELOG.md](CHANGELOG.md). Falhas: [FALHAS.md](FALHAS.md).
 
-Bot no Telegram: **@inemav3bot** (o v2 continua no @inemaclaudebot).
+Bot no Telegram: **@ARCKHÉv3bot** (o v2 continua no @ARCKHÉclaudebot).
 
 **Conectar e-mails, agendas e o Telegram ao cêÂ©rebro:** [docs/CONECTORES.md](docs/CONECTORES.md).
 
@@ -59,7 +59,7 @@ Continuar no Claude consome a assinatura dele, inclusive para receber o contexto
 
 O registro durêÂ¡vel de progresso, a troca automêÂ¡tica controlada e APIs como agentes completos pertencem êÂ  adaptaêÂ§êÂ£o completa, que aguarda aprovaêÂ§êÂ£o. Nenhuma API nova foi habilitada nesta etapa.
 
-[Passo a passo no guia](https://inematds.github.io/openpcbotv3/guia/#motores) êÂ· [OperaêÂ§êÂ£o e limites](docs/MOTORES-ASSINATURA.md) êÂ· [Plano completo](docs/PLANO-MULTIPROVEDORES.md)
+[Passo a passo no guia](https://linnoff88-dev.github.io/arckhe-/guia/#motores) êÂ· [OperaêÂ§êÂ£o e limites](docs/MOTORES-ASSINATURA.md) êÂ· [Plano completo](docs/PLANO-MULTIPROVEDORES.md)
 
 ## Jev para observar o roteamento
 
@@ -69,7 +69,7 @@ Os comandos Jev tambêÂ©m estêÂ£o na ajuda do bot: envie `/help` ou `/a
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/openpcbotv3/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 ---
 
@@ -164,7 +164,7 @@ Especialistas em paralelo (padrêÂ£o grokky): quando o roteador indica `cons
 
 ---
 
-## 5. Fila (`src/fila/`, portada do inemaccbot)
+## 5. Fila (`src/fila/`, portada do ARCKHÉccbot)
 
 SQLite com claim atêÂ´mico (`UPDATE ... RETURNING`), lease com heartbeat a cada 30 s, backoff exponencial, idempotêÂªncia por `idem_key`, cancelamento sem corrida, drain gracioso no `SIGTERM` (renova lease enquanto espera, aborta apêÂ³s 110 s). Jobs nunca sêÂ£o apagados: sêÂ£o o histêÂ³rico.
 
@@ -318,38 +318,38 @@ Dashboard antigo (`/dashboard`): health, Ollama/RAM, fila por lane, custo 14 dia
 
 Tela para ficar aberta numa TV (1920êâ1080 sem rolagem) ou no celular (uma coluna). Nove grupos: Esperando vocêÂª êÂ· MêÂ¡quina êÂ· Bots êÂ· ProduêÂ§êÂ£o êÂ· PublicaêÂ§êÂ£o êÂ· CrêÂ©ditos e logins êÂ· Sites êÂ· Vagas êÂ· Terminais. Clique abre o detalhe. ProduêÂ§êÂ£o, PublicaêÂ§êÂ£o e Terminais têÂªm trêÂªs modos (Lista, êÂcones, Imagens), guardados no navegador. Faixa de alerta no topo; "Voz" (pt-BR, desligada por padrêÂ£o) fala sêÂ³ alerta novo.
 
-NêÂ£o gasta token nem modelo: sêÂ³ lêÂª `/proc`, `statfs`, o banco do v3, o `inemaccbot.db` (somente leitura), o fim dos JSONL, `journalctl`/`systemctl --user` e os comandos `fila-vaga`/`terminais` do hub, tudo com cache (painel 5 s, timers 60 s, GPU 5 min, boots 10 min). Medido: ~10 ms e ~20 ms de CPU por leitura quente; a primeira leitura fria ~250 ms.
+NêÂ£o gasta token nem modelo: sêÂ³ lêÂª `/proc`, `statfs`, o banco do v3, o `ARCKHÉccbot.db` (somente leitura), o fim dos JSONL, `journalctl`/`systemctl --user` e os comandos `fila-vaga`/`terminais` do hub, tudo com cache (painel 5 s, timers 60 s, GPU 5 min, boots 10 min). Medido: ~10 ms e ~20 ms de CPU por leitura quente; a primeira leitura fria ~250 ms.
 
 **O processo do painel, do inêÂ­cio ao fim**
 
 1. ê¢Å¡â¢ê¯Â¸Â O navegador pede `GET /api/painel` a cada 15 s (troca sêÂ³ o cartêÂ£o que mudou).
 2. ê¢Å¡â¢ê¯Â¸Â `agregador.ts` coleta cada grupo isolado; fonte ausente vira "sem dados" no cartêÂ£o, nunca erro 500.
 3. ê¢Å¡â¢ê¯Â¸Â `alertas.ts` aplica as regras (lista êÂºnica): disco > 90 %, memêÂ³ria < 10 GB, GPU sem memêÂ³ria na êÂºltima hora, reinêÂ­cio < 6 h, job/rodada falhou (24 h), rodada presa > 90 min, fila com erro recente (48 h), site fora, limite > 80 %, serviêÂ§o parado, terminal interrompido, aviso manual a ê¢â°Â¤ 2 dias.
-4. ê¢Å¡â¢ê¯Â¸Â Sites: um GET por site a cada 5 min, sêÂ³ enquanto alguêÂ©m olha o painel (`PAINEL_SITES=0` desliga). Lista em `~/.config/inema/painel-sites.json`.
-5. ê°Å¸Â§Â  Avisos manuais (ex.: "OAuth YouTube: conferir") em `~/.config/inema/painel-avisos.json` (`[{titulo, ate, nivel}]`).
+4. ê¢Å¡â¢ê¯Â¸Â Sites: um GET por site a cada 5 min, sêÂ³ enquanto alguêÂ©m olha o painel (`PAINEL_SITES=0` desliga). Lista em `~/.config/ARCKHÉ/painel-sites.json`.
+5. ê°Å¸Â§Â  Avisos manuais (ex.: "OAuth YouTube: conferir") em `~/.config/ARCKHÉ/painel-avisos.json` (`[{titulo, ate, nivel}]`).
 6. ê°Å¸Â§Â  Vagas: o Nei muda no detalhe de Vagas (ê¢Ëâ/+) ou no terminal com `vagas <classe> <n>`. O painel chama o mesmo comando (`execFile`, sem shell); exige `DASHBOARD_TOKEN_V3` e o token no cabeêÂ§alho Bearer. Sem token, a tela fica sêÂ³ leitura.
 7. ê¢Å¡â¢ê¯Â¸Â Alerta no Telegram: pronto e DESLIGADO (`PAINEL_ALERTA_TELEGRAM=1` liga; nunca repete a mesma chave, estado em `store/painel-avisados.json`).
 
 **VersêÂ£o JARVIS (3.14.7):** `/jarvis` mostra os mesmos dados no visual HUD do kit jarvis-painel (nêÂºcleo com anêÂ©is, bom dia falado, teclas 1ê¢â¬â4). Mesmo login; botêÂ£o "VersêÂ£o Jarvis" no painel e "Painel clêÂ¡ssico" para voltar. SêÂ³ lêÂª.
 
-**Terminais (3.15.7):** cada sessêÂ£o mostra quem abriu (ê°Å¸âÂ¤ vocêÂª no terminal êâ ê°Å¸Â¤â agente: timer, bot, outra sessêÂ£o), modelo, contexto, custo e êÂºltimo pedido, lidos do retrato que a statusline grava em `~/.local/share/inema/terminais/estado/` e do transcript. A conversa abre sêÂ³ para leitura (`/api/painel/terminal`, segredos mascarados).
+**Terminais (3.15.7):** cada sessêÂ£o mostra quem abriu (ê°Å¸âÂ¤ vocêÂª no terminal êâ ê°Å¸Â¤â agente: timer, bot, outra sessêÂ£o), modelo, contexto, custo e êÂºltimo pedido, lidos do retrato que a statusline grava em `~/.local/share/ARCKHÉ/terminais/estado/` e do transcript. A conversa abre sêÂ³ para leitura (`/api/painel/terminal`, segredos mascarados).
 
 **Painel pela rede local / têÂºnel, com senha (3.13.7)**
 
-A porta **3142 nunca sai do loopback**: ela tem o `POST /mensagem`, que chega a um agente com permissêÂ£o total. Para a LAN ou para o têÂºnel (ccc.inema.pro) existe a **porta prêÂ³pria do painel, 3143**, que sêÂ³ serve login, painel e vagas (qualquer outra rota ê¢â â 404).
+A porta **3142 nunca sai do loopback**: ela tem o `POST /mensagem`, que chega a um agente com permissêÂ£o total. Para a LAN ou para o têÂºnel (ccc.ARCKHÉ.pro) existe a **porta prêÂ³pria do painel, 3143**, que sêÂ³ serve login, painel e vagas (qualquer outra rota ê¢â â 404).
 
-1. ê°Å¸Â§Â  Definir a senha (uma vez): `npm run painel-senha` (pede duas vezes, sem mostrar) ou `npm run painel-senha -- --gerar` (cria uma forte e a escreve UMA vez em `~/.config/inema/painel-senha-inicial.txt`; leia, guarde e apague). SêÂ³ o hash scrypt fica em `~/.config/inema/painel-senha.json` (600). Trocar a senha derruba todas as sessêÂµes.
+1. ê°Å¸Â§Â  Definir a senha (uma vez): `npm run painel-senha` (pede duas vezes, sem mostrar) ou `npm run painel-senha -- --gerar` (cria uma forte e a escreve UMA vez em `~/.config/ARCKHÉ/painel-senha-inicial.txt`; leia, guarde e apague). SêÂ³ o hash scrypt fica em `~/.config/ARCKHÉ/painel-senha.json` (600). Trocar a senha derruba todas as sessêÂµes.
 2. ê¢Å¡â¢ê¯Â¸Â Para a rede local, no `.env` do v3: `PAINEL_BIND=0.0.0.0` (porta `PAINEL_PORT=3143`). Sem senha definida o painel recusa sair do loopback. Depois: `bash scripts/instalar-servico.sh`.
 3. ê°Å¸Â§Â  Abrir `http://<IP-da-mêÂ¡quina>:3143/` ê¢â â tela de login. O aparelho fica lembrado por 365 dias, renovados a cada uso; o navegador pode guardar a senha. "Sair deste aparelho" e "Sair de todos" no topo do painel.
 4. ê°Å¸Â§Â  Com sessêÂ£o, as vagas mudam pelo detalhe de Vagas (sem token Bearer; CSRF por `X-Painel` + Origin).
-5. ê¢Å¡â¢ê¯Â¸Â TêÂºnel (depois): cloudflared aponta `ccc.inema.pro` para `http://127.0.0.1:3143`. O cookie ganha `Secure` com `X-Forwarded-Proto: https`; o limite de tentativas usa `CF-Connecting-IP`.
+5. ê¢Å¡â¢ê¯Â¸Â TêÂºnel (depois): cloudflared aponta `ccc.ARCKHÉ.pro` para `http://127.0.0.1:3143`. O cookie ganha `Secure` com `X-Forwarded-Proto: https`; o limite de tentativas usa `CF-Connecting-IP`.
 6. ê°Å¸Â§Â  Google (depois): criar a aplicaêÂ§êÂ£o no Cloudflare Access e definir `PAINEL_CF_ACCESS_AUD`, `PAINEL_CF_ACCESS_TEAM` e `PAINEL_EMAILS` (lista de e-mails aceitos). Sem essas trêÂªs, o caminho Google fica desligado.
 
 | variêÂ¡vel | padrêÂ£o | |
 |---|---|---|
 | `PAINEL_PORT` | 3143 | `0` desliga o servidor do painel |
 | `PAINEL_BIND` | 127.0.0.1 | `0.0.0.0` para a LAN (exige senha) |
-| `PAINEL_SENHA_ARQ` | `~/.config/inema/painel-senha.json` | |
+| `PAINEL_SENHA_ARQ` | `~/.config/ARCKHÉ/painel-senha.json` | |
 | `PAINEL_CF_ACCESS_AUD` / `PAINEL_CF_ACCESS_TEAM` / `PAINEL_EMAILS` | | login Google via Cloudflare Access |
 
 Backup noturno: `VACUUM INTO` + `age` (se `AGE_RECIPIENT`) ou gzip, retenêÂ§êÂ£o 14, em `store/backups/`.
@@ -378,7 +378,7 @@ Backup noturno: `VACUUM INTO` + `age` (se `AGE_RECIPIENT`) ou gzip, retenêÂ�
 | `DASHBOARD_TOKEN_V3` | | protege `/` e `/api/*`; sem ele o `POST /api/vagas` responde 403 |
 | `PAINEL_SITES` | 1 | `0` desliga a checagem dos sites |
 | `PAINEL_ALERTA_TELEGRAM` | 0 | `1` liga o aviso de alerta novo no Telegram (aguarda OK do Nei) |
-| `VAGAS_ARQ` | `~/.config/inema/vagas.json` | mesmo override do comando `vagas` |
+| `VAGAS_ARQ` | `~/.config/ARCKHÉ/vagas.json` | mesmo override do comando `vagas` |
 | `PISO_RAM_GB` | 40 | GB livres para carregar modelo grande |
 | `ORCAMENTO_MENSAL_USD` | 50 | |
 | `SLACK_ENABLED` / `WHATSAPP_ENABLED` | 0 | |
@@ -397,7 +397,7 @@ src/
   bus/           barramento de eventos tipado
   canais/        telegram êÂ· cli êÂ· http(+dashboard) êÂ· slack êÂ· whatsapp(stub) êÂ· guarda de exfiltraêÂ§êÂ£o
   painel/        painel de monitoramento: fontes/ (mêÂ¡quina, bots, produêÂ§êÂ£o, publicaêÂ§êÂ£o, crêÂ©ditos, sites, vagas, terminais) êÂ· alertas êÂ· tela/
-  fila/          store/worker/runner portados do inemaccbot (lanes: chat, agente, ollama, cron, io)
+  fila/          store/worker/runner portados do ARCKHÉccbot (lanes: chat, agente, ollama, cron, io)
   orquestrador/  orquestrador êÂ· roteador êÂ· comandos êÂ· agente-cli êÂ· skills êÂ· agentes êÂ· tarefas-fila
   ollama/        gestor (registry, preflight, probe) êÂ· cliente HTTP êÂ· ram
   custo/         gateway (êÂºnico ponto de LLM) êÂ· registro êÂ· orêÂ§amento êÂ· preêÂ§os
@@ -419,7 +419,7 @@ Regras: nenhum mêÂ³dulo acima de 500 linhas; toda chamada de LLM passa por 
 ## 15. O que ainda nêÂ£o estêÂ¡
 
 - **Fase 8 (corte)**: trocar o token de produêÂ§êÂ£o, v2 sêÂ³ leitura por 30 dias, arquivar. SêÂ³ com ordem explêÂ­cita.
-- **Fase 10 (anotada)**: cliente MCP nativo no caminho Ollama, servidor MCP do inemavox, voz no Telegram ([docs/VOZ-TELEGRAM.md](docs/VOZ-TELEGRAM.md) ê¢â¬â hoje sêÂ³ o v2 tem), `/retry` `/undo`, rodapêÂ© de uso, saêÂºde de skills ([docs/INCORPORAR-V3.md](docs/INCORPORAR-V3.md)).
+- **Fase 10 (anotada)**: cliente MCP nativo no caminho Ollama, servidor MCP do ARCKHÉvox, voz no Telegram ([docs/VOZ-TELEGRAM.md](docs/VOZ-TELEGRAM.md) ê¢â¬â hoje sêÂ³ o v2 tem), `/retry` `/undo`, rodapêÂ© de uso, saêÂºde de skills ([docs/INCORPORAR-V3.md](docs/INCORPORAR-V3.md)).
 - WhatsApp fase 2+ (resumo de grupos escolhidos, listas de contatos, envio com confirmaêÂ§êÂ£o), Slack ligado.
 - `steer` nêÂ£o injeta no agente em execuêÂ§êÂ£o (ver 9b).
 - RetenêÂ§êÂ£o da tabela `jobs` (hoje nunca purga; ~1,5 k linhas/dia com o cron de lembretes).

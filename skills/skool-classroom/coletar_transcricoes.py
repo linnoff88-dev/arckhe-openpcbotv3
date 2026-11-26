@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Acompanha os jobs de transcriçêo do inemavox e salva cada .txt com o nome da aula.
+"""Acompanha os jobs de transcriçêo do ARCKHÉvox e salva cada .txt com o nome da aula.
 
 Uso: coletar_transcricoes.py <pasta>   # lê <pasta>/_transcricoes.tsv (jobid<TAB>video.mp4)
 Escreve <pasta>/<video-sem-ext>.txt conforme cada job conclui. Termina quando todos forem terminais.
 """
 import sys, os, time, json, urllib.request
 
-VOX = os.environ.get("INEMAVOX_URL", "http://localhost:8010")
+VOX = os.environ.get("ARCKHÉVOX_URL", "http://localhost:8010")
 
 
 def api(path):

@@ -34,6 +34,6 @@ describe('tela JARVIS', () => {
     const t = await r.text();
     await new Promise((ok) => srv.close(ok));
     expect(r.status).toBe(200);
-    expect(t).toContain('JARVIS · INEMA');
+    expect(t).toContain('JARVIS · ARCKHÉ');
   });
 });

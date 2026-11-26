@@ -16,19 +16,19 @@ G.maquina={tile:function(d){var m=d.memoria,k=d.disco,c=d.carga,gp=d.gpu_oom,h='
   +sec('Reinícios recentes',d.reinicios.erro?'<p class="sem">'+esc(d.reinicios.erro)+'</p>':tabela(['Início do boot'],d.reinicios.em.slice().reverse().map(function(t){return[quando(t)+' <span class="mut">('+ha(t)+')</span>']})))
   +sec('Falhas de memória da GPU (kernel, 24 h)',gp.erro?'<p class="sem">'+esc(gp.erro)+'</p>':tabela(['Últimas 24 h','Última hora','Último'],[[gp.ultimas_24h,gp.ultima_hora,quando(gp.ultima_em)]]))}};
 
-function falhasDe(d){var v=(d.v3&&d.v3.falhas_24h||[]).map(function(f){f.bot='v3';return f}),a=(d.inemaccbot&&d.inemaccbot.falhas_24h||[]).map(function(f){f.bot='inemaccbot';return f});return v.concat(a).sort(function(x,y){return(y.quando||0)-(x.quando||0)})}
-G.bots={tile:function(d){var fl=falhasDe(d),v=d.v3,a=d.inemaccbot,rod=(v?v.jobs.rodando:0)+(a?a.jobs.rodando:0),fi=(v?v.jobs.na_fila:0)+(a?a.jobs.na_fila:0);
+function falhasDe(d){var v=(d.v3&&d.v3.falhas_24h||[]).map(function(f){f.bot='v3';return f}),a=(d.ARCKHÉccbot&&d.ARCKHÉccbot.falhas_24h||[]).map(function(f){f.bot='ARCKHÉccbot';return f});return v.concat(a).sort(function(x,y){return(y.quando||0)-(x.quando||0)})}
+G.bots={tile:function(d){var fl=falhasDe(d),v=d.v3,a=d.ARCKHÉccbot,rod=(v?v.jobs.rodando:0)+(a?a.jobs.rodando:0),fi=(v?v.jobs.na_fila:0)+(a?a.jobs.na_fila:0);
   var fr=fl.length?'<p class="frase s-erro">'+plural(fl.length,'falha','falhas')+' em 24 h</p>':'<p class="frase">'+rod+' rodando, '+fi+' na fila</p>';
   var h=Object.keys(d.servicos).map(function(s){var st=d.servicos[s],ok=st==='active';return linha(esc(s),(ok?'✓ ativo':st==='desconhecido'?'– desconhecido':'✕ '+esc(st)),ok?'s-ok':st==='desconhecido'?'fraco':'s-erro')}).join('');
   if(v)h+=linha('v3 hoje',v.jobs.criados_hoje+' jobs, '+usd(v.custo_hoje.usd));
-  if(a)h+=linha('inemaccbot',plural(a.fluxos_abertos.length,'fluxo aberto','fluxos abertos')+(a.aguardando_ok.length?', '+a.aguardando_ok.length+' aguardando OK':''),a.aguardando_ok.length?'s-aviso':'');
+  if(a)h+=linha('ARCKHÉccbot',plural(a.fluxos_abertos.length,'fluxo aberto','fluxos abertos')+(a.aguardando_ok.length?', '+a.aguardando_ok.length+' aguardando OK':''),a.aguardando_ok.length?'s-aviso':'');
   if(fl[0])h+=linhaTx(simb('erro')+' '+esc(fl[0].bot+' #'+fl[0].id+' '+fl[0].tarefa),hm(fl[0].quando));
   return{frase:fr,corpo:h}},
- detalhe:function(d){var v=d.v3,a=d.inemaccbot,fl=falhasDe(d);
+ detalhe:function(d){var v=d.v3,a=d.ARCKHÉccbot,fl=falhasDe(d);
   var hf=fl.length?fl.map(function(f){return'<div class="sec"><div class="linha"><span class="tx">'+simb('erro')+' <b>'+esc(f.bot)+' #'+f.id+'</b> '+esc(f.fila+'/'+f.tarefa)+'</span><span class="v mut">'+quando(f.quando)+'</span></div><div class="mut">'+esc(f.erro)+'</div><button class="link" data-falha="'+esc(f.bot)+':'+f.id+'">ver resultado completo</button><pre id="falha-'+esc(f.bot)+'-'+f.id+'" style="display:none"></pre></div>'}).join(''):'<p class="sem">nenhuma falha nas últimas 24 h</p>';
   return sec('Serviços',tabela(['Serviço','Estado'],Object.keys(d.servicos).map(function(s){var st=d.servicos[s];return[esc(s),st==='active'?'<span class="s-ok">✓ ativo</span>':'<span class="s-erro">✕ '+esc(st)+'</span>']})))
   +(v?sec('openpcbotv3',tabela(['Medida','Valor'],[['Rodando / na fila',v.jobs.rodando+' / '+v.jobs.na_fila],['Jobs criados hoje',v.jobs.criados_hoje],['Sessões usadas na última hora',v.sessoes_1h],['Custo do dia',usd(v.custo_hoje.usd)+' em '+v.custo_hoje.chamadas+' chamadas'],['Por estado (jobs recentes)',Object.keys(v.jobs.por_estado_recente).map(function(k){return esc(k)+' '+v.jobs.por_estado_recente[k]}).join(', ')]])+'<h3 style="margin-top:.8rem">Próximos crons</h3>'+tabela(['Nome','Quando'],v.cron.map(function(c){return[esc(c.nome),quando(c.proxima_em)]}))):'')
-  +(a?sec('inemaccbot',tabela(['Medida','Valor'],[['Rodando / na fila',a.jobs.rodando+' / '+a.jobs.na_fila]])+'<h3 style="margin-top:.8rem">Fluxos abertos</h3>'+tabela(['#','Tipo','Assunto','Estado'],a.fluxos_abertos.map(function(f){return[f.id,esc(f.tipo),esc(f.slug),esc(f.status)]}))+'<h3 style="margin-top:.8rem">Aguardando seu OK</h3>'+tabela(['Fluxo','Fase'],a.aguardando_ok.map(function(x){return['#'+x.fluxo_id+' '+esc(x.slug),esc(x.fase)]}))):'')
+  +(a?sec('ARCKHÉccbot',tabela(['Medida','Valor'],[['Rodando / na fila',a.jobs.rodando+' / '+a.jobs.na_fila]])+'<h3 style="margin-top:.8rem">Fluxos abertos</h3>'+tabela(['#','Tipo','Assunto','Estado'],a.fluxos_abertos.map(function(f){return[f.id,esc(f.tipo),esc(f.slug),esc(f.status)]}))+'<h3 style="margin-top:.8rem">Aguardando seu OK</h3>'+tabela(['Fluxo','Fase'],a.aguardando_ok.map(function(x){return['#'+x.fluxo_id+' '+esc(x.slug),esc(x.fase)]}))):'')
   +sec('Falhas das últimas 24 h',hf,1)}};
 
 function rodadaEstado(r){if(r.interrompida)return['aviso','interrompida pelo reinício'];if(r.presa)return['erro','parada há '+dur(r.aberta_min*60)];if(r.fim==null)return['aviso','rodando há '+dur((r.aberta_min||0)*60)];if(r.resultado==='falhou')return['erro','falhou'];return['ok',r.resultado.replace('_',' ')+(r.dur_s!=null?', '+dur(r.dur_s):'')]}
@@ -78,7 +78,7 @@ G.radar={tile:function(d){var fi=d.fila||[],lib=fi.filter(function(i){return i.e
 // Pay e bancos (Nei, 14/11): robôs de pagamento (PIX Nubank na VPS1), pelo pay-monitor (10 min).
 function real(v){return v==null?'–':'R$ '+n(v,2)}
 var PAYE={ok:['','funcionando'],aviso:['s-aviso','atençêo'],erro:['s-erro','PARADO']};
-G.pay={tile:function(d,g){if(g.ausentes&&g.ausentes.length)return{frase:'<p class="frase s-erro">sem leitura do pay-monitor</p>',corpo:'<div class="sem">timer pay-monitor (10 min) nêo gravou ~/.local/share/inema/pay.json</div>'};
+G.pay={tile:function(d,g){if(g.ausentes&&g.ausentes.length)return{frase:'<p class="frase s-erro">sem leitura do pay-monitor</p>',corpo:'<div class="sem">timer pay-monitor (10 min) nêo gravou ~/.local/share/ARCKHÉ/pay.json</div>'};
   var rs=d.robos||[],er=rs.filter(function(r){return r.estado==='erro'}),av=rs.filter(function(r){return r.estado==='aviso'});
   var fr=d.parado?'<p class="frase s-erro">monitor parado</p>':er.length?'<p class="frase s-erro">'+esc(er[0].nome)+' PARADO</p>':av.length?'<p class="frase s-aviso">'+esc(av[0].nome)+': atençêo</p>':'<p class="frase">'+plural(rs.length,'robô funcionando','robôs funcionando')+'</p>';
   var c=rs.map(function(r){var e=PAYE[r.estado]||PAYE.erro;return linhaTx('<b>'+esc(r.nome)+'</b> <span class="fraco">'+esc(r.onde)+'</span>','<span class="'+e[0]+'">'+e[1]+'</span>','mut')
@@ -143,19 +143,19 @@ G.publicacao={tile:function(d){var fr='<p class="frase">'+plural(d.hoje,'vídeo 
   +sec('Por canal',tabela(['Canal','Hoje','7 dias'],cs.map(function(k){return[esc(k),d.hoje_por_canal[k]||0,d.semana_por_canal[k]]})))
   +(d.filas_itens?'':sec('Filas de publicaçêo',tabela(['Fila','Total','Por estado'],d.filas.map(function(f){return[esc(f.nome),f.total,Object.keys(f.por_estado).map(function(k){return esc(k)+' '+f.por_estado[k]}).join(', ')]}))+d.filas.map(function(f){return f.erros_recentes.length?'<h3 style="margin-top:.8rem">Erros recentes na fila '+esc(f.nome)+'</h3>'+tabela(['Item','Erro'],f.erros_recentes.map(function(e){return[esc(e.nome),esc(e.erro)]})):''}).join('')))}};
 
-// Um quadro por bot (Nei, 11/11/2026: "card do inemaccbot e do v2 e v3"). O detalhe reaproveita o do grupo bots.
+// Um quadro por bot (Nei, 11/11/2026: "card do ARCKHÉccbot e do v2 e v3"). O detalhe reaproveita o do grupo bots.
 function svcLinha(st){var ok=st==='active';return linha('Serviço',ok?'✓ ativo':st==='desconhecido'?'– desconhecido':'✕ '+esc(st),ok?'s-ok':st==='desconhecido'?'fraco':'s-erro')}
 function botFalhas(b,nome){return((b&&b.falhas_24h)||[]).map(function(f){f.bot=nome;return f})}
 G.v3={tile:function(d){var b=d.bot,fl=botFalhas(b,'v3');
   var fr=d.servico!=='active'?'<p class="frase s-erro">serviço '+esc(d.servico)+'</p>':!b?'<p class="frase vazia">sem leitura do banco</p>':fl.length?'<p class="frase s-erro">'+plural(fl.length,'falha','falhas')+' em 24 h</p>':'<p class="frase">'+b.jobs.rodando+' rodando, '+b.jobs.na_fila+' na fila</p>';
   var h=svcLinha(d.servico);if(b){h+=linha('Jobs hoje',b.jobs.criados_hoje+' · '+usd(b.custo_hoje.usd));h+=linha('Sessões na última hora',b.sessoes_1h);if(b.cron&&b.cron[0])h+=linha('Próxima rotina',esc(b.cron[0].nome)+' às '+hm(b.cron[0].proxima_em))}
   if(fl[0])h+=linhaTx(simb('erro')+' #'+fl[0].id+' '+esc(fl[0].tarefa),hm(fl[0].quando));return{frase:fr,corpo:h}},
- detalhe:function(d){return G.bots.detalhe({v3:d.bot,inemaccbot:null,servicos:{openpcbotv3:d.servico}})}};
-G.inemaccbot={tile:function(d){var b=d.bot,fl=botFalhas(b,'inemaccbot');
+ detalhe:function(d){return G.bots.detalhe({v3:d.bot,ARCKHÉccbot:null,servicos:{openpcbotv3:d.servico}})}};
+G.ARCKHÉccbot={tile:function(d){var b=d.bot,fl=botFalhas(b,'ARCKHÉccbot');
   var fr=d.servico!=='active'?'<p class="frase s-erro">serviço '+esc(d.servico)+'</p>':!b?'<p class="frase vazia">sem leitura do banco</p>':fl.length?'<p class="frase s-erro">'+plural(fl.length,'falha','falhas')+' em 24 h</p>':b.aguardando_ok.length?'<p class="frase s-aviso">'+plural(b.aguardando_ok.length,'fluxo esperando seu OK','fluxos esperando seu OK')+'</p>':'<p class="frase">'+plural(b.fluxos_abertos.length,'fluxo aberto','fluxos abertos')+'</p>';
   var h=svcLinha(d.servico);if(b){h+=linha('Rodando / na fila',b.jobs.rodando+' / '+b.jobs.na_fila);b.fluxos_abertos.slice(0,3).forEach(function(f){h+=linhaTx(esc(f.tipo)+' · '+esc(f.slug),esc(f.status),'mut')})}
   if(fl[0])h+=linhaTx(simb('erro')+' #'+fl[0].id+' '+esc(fl[0].tarefa),hm(fl[0].quando));return{frase:fr,corpo:h}},
- detalhe:function(d){return G.bots.detalhe({v3:null,inemaccbot:d.bot,servicos:{inemaccbot:d.servico}})}};
+ detalhe:function(d){return G.bots.detalhe({v3:null,ARCKHÉccbot:d.bot,servicos:{ARCKHÉccbot:d.servico}})}};
 G.v2={tile:function(d){var b=d.bot;
   var fr=d.servico!=='active'?'<p class="frase s-erro">serviço '+esc(d.servico)+'</p>':!b?'<p class="frase vazia">sem leitura do banco</p>':'<p class="frase">'+(b.msgs_24h?plural(b.msgs_24h,'mensagem','mensagens')+' em 24 h':'parado: última conversa '+(b.ultima_msg?'há '+dur(Date.now()/1000-b.ultima_msg):'–'))+'</p>';
   var h=svcLinha(d.servico);if(b){h+=linha('Mensagens em 7 dias',b.msgs_7d);h+=linha('Custo em 7 dias',usd(b.custo_7d_usd));if(b.ultimo_video)h+=linha('Último vídeo','#'+b.ultimo_video.id+' '+esc(b.ultimo_video.skill)+' · '+esc(b.ultimo_video.status),b.ultimo_video.status==='failed'?'s-erro':'')}
@@ -186,7 +186,7 @@ G.vps={tile:function(d){var v=d.vps||[],ok=v.filter(function(x){return x.medida&
   return sec('As VPS',tabela(['VPS','Onde','Disco','Memória (GB)','Carga','Containers','No ar há','O que roda'],(d.vps||[]).map(function(x){var m=x.medida||{},ok=x.medida&&m.ok;
     return[esc(vpsNome(x)),esc(x.local||'–'),ok?esc(m.disco||'')+' ('+m.disco_pct+'%)':(x.medida?'<span class="s-erro">'+esc(m.erro||'sem resposta')+'</span>':'medindo…'),
       ok?gb(m.ram_mb)+' / '+gb(m.ram_total_mb):'–',ok&&m.carga!=null?m.carga+(m.cpus?' em '+m.cpus+' CPU':''):'–',ok&&m.containers!=null?m.containers:'–',ok?esc(m.uptime||'–'):'–',esc((x.papel||[]).join(' · '))]})),true)
-    +'<p class="nota">Leitura por SSH só de consulta (df, free, carga, docker ps) a cada 10 min, tentando as chaves padrêo, _inema e _vps. Inventário: vps.json da telemetria; detalhes e acessos em wifi/VPS.md.</p>'}};
+    +'<p class="nota">Leitura por SSH só de consulta (df, free, carga, docker ps) a cada 10 min, tentando as chaves padrêo, _ARCKHÉ e _vps. Inventário: vps.json da telemetria; detalhes e acessos em wifi/VPS.md.</p>'}};
 
 // Outras APIs (10/11/2026): uso medido pelo v3 + o que está liberado (painel-apis.json) + avisos de login.
 var SIT={'liberada':'ok','só leitura':'info','pedir antes':'aviso','desligada':'erro'};
@@ -198,8 +198,8 @@ G.apis={tile:function(d){var hj=d.hoje||[],ch=hj.reduce(function(s,x){return s+x
   return{frase:fr,corpo:h||'<div class="sem">nada medido hoje</div>'}},
  detalhe:function(d){var lin=function(l){return l.map(function(x){return[esc(x.provedor),x.chamadas,usd(x.usd)]})};
   return sec('Uso hoje (bot v3)',tabela(['Provedor','Chamadas','Custo'],lin(d.hoje||[])))+sec('Uso em 7 dias (bot v3)',tabela(['Provedor','Chamadas','Custo'],lin(d.semana||[])))
-  +sec('O que está liberado',tabela(['API','Para quê','Situaçêo','Nota'],(d.apis||[]).map(function(a){return[esc(a.nome),esc(a.para),simb(SIT[a.situacao]||'info')+' '+esc(a.situacao),esc(a.nota||'')]}))+'<p class="nota">Espelha a regra do CLAUDE.md: API fora de "liberada" só com o seu OK. Edite em ~/.config/inema/painel-apis.json.</p>',true)
-  +sec('Avisos de login e prazos',tabela(['Aviso','Prazo','Faltam'],(d.avisos||[]).map(function(a){return[esc(a.titulo),esc(a.ate||'–'),a.vencido?'<span class="s-erro">✕ passou</span>':a.dias!=null?plural(a.dias,'dia','dias'):'–']}))+'<p class="nota">Edite em ~/.config/inema/painel-avisos.json (lista de {titulo, ate, nivel}).</p>')+'<p class="nota">Só o que o bot v3 registra. Saldo de serviço externo (HeyGen, Magnific, Kling) nêo é consultado: isso exigiria chamar a API.</p>'}};
+  +sec('O que está liberado',tabela(['API','Para quê','Situaçêo','Nota'],(d.apis||[]).map(function(a){return[esc(a.nome),esc(a.para),simb(SIT[a.situacao]||'info')+' '+esc(a.situacao),esc(a.nota||'')]}))+'<p class="nota">Espelha a regra do CLAUDE.md: API fora de "liberada" só com o seu OK. Edite em ~/.config/ARCKHÉ/painel-apis.json.</p>',true)
+  +sec('Avisos de login e prazos',tabela(['Aviso','Prazo','Faltam'],(d.avisos||[]).map(function(a){return[esc(a.titulo),esc(a.ate||'–'),a.vencido?'<span class="s-erro">✕ passou</span>':a.dias!=null?plural(a.dias,'dia','dias'):'–']}))+'<p class="nota">Edite em ~/.config/ARCKHÉ/painel-avisos.json (lista de {titulo, ate, nivel}).</p>')+'<p class="nota">Só o que o bot v3 registra. Saldo de serviço externo (HeyGen, Magnific, Kling) nêo é consultado: isso exigiria chamar a API.</p>'}};
 
 G.sites={tile:function(d){if(d.desligado)return{frase:'<p class="frase vazia">checagem desligada</p>',corpo:'<div class="sem">PAINEL_SITES=0</div>'};
   if(d.checando)return{frase:'<p class="frase vazia">checando os sites…</p>',corpo:''};
@@ -207,7 +207,7 @@ G.sites={tile:function(d){if(d.desligado)return{frase:'<p class="frase vazia">ch
   var fr=fora.length?'<p class="frase s-erro">'+plural(fora.length,'site fora','sites fora')+'</p>':'<p class="frase">'+d.sites.length+' de '+d.sites.length+' no ar</p>';
   var l=fora.concat(d.sites.filter(function(s){return s.ok}));
   return{frase:fr,corpo:l.slice(0,5).map(function(s){return linhaTx(simb(s.ok?'ok':'erro')+' '+esc(host(s.url)),s.ok?(s.ms+' ms'):esc(s.erro||'fora'),s.ok?'mut':'s-erro')}).join('')+mais(l.length,5)}},
- detalhe:function(d){return sec('Sites',tabela(['Site','Estado','HTTP','Tempo'],d.sites.map(function(s){return['<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(host(s.url))+'</a>',s.ok?'<span class="s-ok">✓ no ar</span>':'<span class="s-erro">✕ '+esc(s.erro||'fora')+'</span>',s.status||'–',s.ms!=null?s.ms+' ms':'–']}))+'<p class="nota">Um GET por site a cada 5 min enquanto o painel está aberto. Checado '+quando(d.checado_em)+'. Lista em ~/.config/inema/painel-sites.json.</p>',1)}};
+ detalhe:function(d){return sec('Sites',tabela(['Site','Estado','HTTP','Tempo'],d.sites.map(function(s){return['<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(host(s.url))+'</a>',s.ok?'<span class="s-ok">✓ no ar</span>':'<span class="s-erro">✕ '+esc(s.erro||'fora')+'</span>',s.status||'–',s.ms!=null?s.ms+' ms':'–']}))+'<p class="nota">Um GET por site a cada 5 min enquanto o painel está aberto. Checado '+quando(d.checado_em)+'. Lista em ~/.config/ARCKHÉ/painel-sites.json.</p>',1)}};
 
 G.vagas={tile:function(d){var cl=d.classes;
   var fr=cl.length?'<p class="frase">'+cl.filter(function(c){return c.ocupadas}).length+' de '+cl.length+' classes em uso</p>':'<p class="frase vazia">vagas ainda nêo configuradas</p>';
@@ -223,7 +223,7 @@ G.vagas={tile:function(d){var cl=d.classes;
   else if(!d.por_sessao&&!tok())h+='<p class="nota">Informe o token abaixo para liberar os botões.</p>';
   var tk='<p class="nota">O token (DASHBOARD_TOKEN_V3) fica só neste navegador e vai no cabeçalho Bearer.</p><div class="ctl"><input type="password" id="tok" aria-label="Token do painel" value=""><button class="btn" id="tok-salvar">Guardar token</button></div>';
   var it=d.internas,tab=function(o){return o?tabela(['Fila','Ao mesmo tempo'],Object.keys(o).map(function(k){return[esc(k),o[k]]})):'<p class="sem">sem dados</p>'};
-  return sec('Vagas por classe',h,1)+(d.por_sessao?'':sec('Token',tk))+sec('Concorrência interna do openpcbotv3 (só leitura)',tab(it.openpcbotv3))+sec('Concorrência interna do inemaccbot (só leitura)',tab(it.inemaccbot))}};
+  return sec('Vagas por classe',h,1)+(d.por_sessao?'':sec('Token',tk))+sec('Concorrência interna do openpcbotv3 (só leitura)',tab(it.openpcbotv3))+sec('Concorrência interna do ARCKHÉccbot (só leitura)',tab(it.ARCKHÉccbot))}};
 
 function pastaCurta(c){return String(c||'').replace(/^\/home\/[^\/]+\//,'~/')}
 function termProj(t){var r=t.retrato||{};return r.ativo||t.projeto||'?'}

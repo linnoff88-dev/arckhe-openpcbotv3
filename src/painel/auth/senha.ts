@@ -12,7 +12,7 @@ const TAM = 64;
 export const SENHA_MIN = 12;
 
 export function arquivoSenha(): string {
-  return process.env.PAINEL_SENHA_ARQ || resolve(homedir(), '.config/inema/painel-senha.json');
+  return process.env.PAINEL_SENHA_ARQ || resolve(homedir(), '.config/ARCKHÉ/painel-senha.json');
 }
 
 function scrypt(senha: string, salt: Buffer, o: { N: number; r: number; p: number }): Promise<Buffer> {

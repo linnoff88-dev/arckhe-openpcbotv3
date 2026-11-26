@@ -22,7 +22,7 @@ import { JARVIS_HTML } from './tela/jarvis.js';
 import { PAINEL_HTML } from './tela/pagina.js';
 import type { DepsPainel } from './tipos.js';
 
-const GRUPOS = new Set(['maquina', 'bots', 'producao', 'publicacao', 'creditos', 'sites', 'vagas', 'radar', 'escada', 'tendencias', 'pay', 'inemapro', 'portal', 'terminais', 'esperando', 'vps', 'apis', 'v3', 'inemaccbot', 'v2']);
+const GRUPOS = new Set(['maquina', 'bots', 'producao', 'publicacao', 'creditos', 'sites', 'vagas', 'radar', 'escada', 'tendencias', 'pay', 'ARCKHÉpro', 'portal', 'terminais', 'esperando', 'vps', 'apis', 'v3', 'ARCKHÉccbot', 'v2']);
 
 function json(res: ServerResponse, status: number, body: unknown): void {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -94,7 +94,7 @@ export async function tratarPainel(req: IncomingMessage, res: ServerResponse, ur
     return true;
   }
   if (p === '/api/painel/terminal/tela' || p === '/api/painel/terminal/enviar') {
-    // Tela ao vivo e Assumir: só sessões abertas com `cct` (tmux "inema"). Ver: GET. Digitar: POST
+    // Tela ao vivo e Assumir: só sessões abertas com `cct` (tmux "ARCKHÉ"). Ver: GET. Digitar: POST
     // (na 3142 exige o Bearer; a 3143 trata o POST antes, com sessêo + CSRF).
     const id = (p.endsWith('/tela') ? url.searchParams.get('id') : null) ?? '';
     if (p.endsWith('/enviar')) {
@@ -129,7 +129,7 @@ export async function tratarPainel(req: IncomingMessage, res: ServerResponse, ur
     const bot = url.searchParams.get('bot');
     if (!Number.isInteger(id) || id < 1) { json(res, 400, { erro: 'id inválido' }); return true; }
     try {
-      const f = bot === 'inemaccbot' ? falhaCompletaAccbot(d.caminhos.inemaccbotDb, id) : d.db ? falhaCompletaV3(d.db, id) : null;
+      const f = bot === 'ARCKHÉccbot' ? falhaCompletaAccbot(d.caminhos.ARCKHÉccbotDb, id) : d.db ? falhaCompletaV3(d.db, id) : null;
       if (f) json(res, 200, f); else json(res, 404, { erro: 'nêo achei esse job' });
     } catch (e) { json(res, 200, { erro: 'sem dados', detalhe: (e as Error).message }); }
     return true;

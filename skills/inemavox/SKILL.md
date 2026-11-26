@@ -1,11 +1,11 @@
 ---
-name: inemavox
-description: Envia jobs (transcrever, baixar, dublar, cortar) pro inemaVOX local (Whisper/Chatterbox GPU) e consulta o que já foi processado. Use quando o usuário mandar URL de vídeo (YouTube, TikTok, Instagram, Skool, Vimeo), pedir "transcreve/baixa/dubla/corta", perguntar "que jobs rodei", "tem aquela transcriçêo do X", ou citar inemavox/vox/whisper/parakeet.
+name: ARCKHÉvox
+description: Envia jobs (transcrever, baixar, dublar, cortar) pro ARCKHÉVOX local (Whisper/Chatterbox GPU) e consulta o que já foi processado. Use quando o usuário mandar URL de vídeo (YouTube, TikTok, Instagram, Skool, Vimeo), pedir "transcreve/baixa/dubla/corta", perguntar "que jobs rodei", "tem aquela transcriçêo do X", ou citar ARCKHÉvox/vox/whisper/parakeet.
 ---
 
-# inemaVOX bridge
+# ARCKHÉVOX bridge
 
-Wrapper único: `bash /home/nmaldaner/projetos/openpcbotv2/skills/inemavox/vox.sh <subcmd> ...`
+Wrapper único: `bash /home/nmaldaner/projetos/openpcbotv2/skills/ARCKHÉvox/vox.sh <subcmd> ...`
 
 API em `http://localhost:8010`. Fila do vox é **serial FIFO** (1 job por vez), entêo o bot só dispara, recebe `job_id`, e o usuário pode mandar outras URLs — elas enfileiram sozinhas. Sempre devolva o `job_id` pro usuário.
 
@@ -29,40 +29,40 @@ Se faltar contexto (ex.: URL + nada), default = `transcribe`.
 ## Pré-flight
 
 ```bash
-bash skills/inemavox/vox.sh ping
+bash skills/ARCKHÉvox/vox.sh ping
 ```
-Se DOWN, avise o usuário e ofereça: `sudo systemctl start inemavox-api`.
+Se DOWN, avise o usuário e ofereça: `sudo systemctl start ARCKHÉvox-api`.
 
 ## Subcomandos
 
 ### Submeter job
 ```bash
-bash skills/inemavox/vox.sh submit transcribe "<url-ou-path>" [--lang pt] [--model large-v3] [--asr whisper|parakeet]
-bash skills/inemavox/vox.sh submit download   "<url>"
-bash skills/inemavox/vox.sh submit dub        "<url>" [--tgt pt]
-bash skills/inemavox/vox.sh submit cut        "<url-ou-path>"
+bash skills/ARCKHÉvox/vox.sh submit transcribe "<url-ou-path>" [--lang pt] [--model large-v3] [--asr whisper|parakeet]
+bash skills/ARCKHÉvox/vox.sh submit download   "<url>"
+bash skills/ARCKHÉvox/vox.sh submit dub        "<url>" [--tgt pt]
+bash skills/ARCKHÉvox/vox.sh submit cut        "<url-ou-path>"
 ```
 Saída: `[vox] <kind> enfileirado. job_id=XXXX` + dump do job.
 
 ### Consultar
 ```bash
-bash skills/inemavox/vox.sh status  <job_id>
-bash skills/inemavox/vox.sh logs    <job_id> [N]
-bash skills/inemavox/vox.sh list    [--status completed|running|queued|failed] [--type transcription|dubbing|cutting|download] [--limit 20]
+bash skills/ARCKHÉvox/vox.sh status  <job_id>
+bash skills/ARCKHÉvox/vox.sh logs    <job_id> [N]
+bash skills/ARCKHÉvox/vox.sh list    [--status completed|running|queued|failed] [--type transcription|dubbing|cutting|download] [--limit 20]
 ```
 
 ### Baixar resultado
 ```bash
-bash skills/inemavox/vox.sh get <job_id> --format txt|srt|json   # transcript
-bash skills/inemavox/vox.sh get <job_id> --format mp4            # vídeo (dub/download)
-bash skills/inemavox/vox.sh get <job_id> --format audio          # áudio (tts/voice clone)
+bash skills/ARCKHÉvox/vox.sh get <job_id> --format txt|srt|json   # transcript
+bash skills/ARCKHÉvox/vox.sh get <job_id> --format mp4            # vídeo (dub/download)
+bash skills/ARCKHÉvox/vox.sh get <job_id> --format audio          # áudio (tts/voice clone)
 ```
 Salva em `./out/`. Depois mande pro Telegram via `[SEND_FILE:...]`.
 
 ### Biblioteca de áudio
 ```bash
-bash skills/inemavox/vox.sh library music|sfx
-bash skills/inemavox/vox.sh search "<query>"
+bash skills/ARCKHÉvox/vox.sh library music|sfx
+bash skills/ARCKHÉvox/vox.sh search "<query>"
 ```
 
 ## Fluxo típico no bot
@@ -77,7 +77,7 @@ bash skills/inemavox/vox.sh search "<query>"
 
 Para múltiplas URLs em sequência: chame `submit` pra cada uma na ordem recebida. O vox enfileira sozinho — nêo precisa lógica extra de queue do lado do bot.
 
-## Perguntas sobre o que tem no inemavox
+## Perguntas sobre o que tem no ARCKHÉvox
 
 Quando o usuário perguntar coisas tipo "que vídeos transcrevi essa semana?", "tem dub em espanhol?", "qual o status daquele job grande?":
 - Comece por `list` (filtra por --status/--type/--limit).

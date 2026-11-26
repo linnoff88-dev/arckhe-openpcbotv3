@@ -60,7 +60,7 @@ Telegram ── nota de voz ──► canais/telegram.ts
                               │ baixa (getFile) → store/voz/in/<id>.ogg
                               │ enfileira job 'voz.transcrever' na fila 'io'
                               ▼
-                        voz/stt.ts  ─► inemavox :8010 (Whisper/Parakeet, local)
+                        voz/stt.ts  ─► ARCKHÉvox :8010 (Whisper/Parakeet, local)
                               │          └─ fallback: Groq whisper-large-v3-turbo
                               ▼
                    bus.emit('mensagem.recebida', {texto, origemVoz: true, …})
@@ -72,7 +72,7 @@ Telegram ── nota de voz ──► canais/telegram.ts
                         canais/telegram.ts ─► sendMessage (texto, sempre)
                               │ se voz: job 'voz.falar' na fila 'io'
                               ▼
-                        voz/tts.ts ─► inemavox /api/jobs/tts (chatterbox, rachel)
+                        voz/tts.ts ─► ARCKHÉvox /api/jobs/tts (chatterbox, rachel)
                               │          └─ fallback: ElevenLabs
                               ▼
                      ffmpeg → OGG/Opus 48 kHz mono → sendVoice (reply ao texto)
@@ -82,8 +82,8 @@ Telegram ── nota de voz ──► canais/telegram.ts
 
 | Arquivo | Conteúdo |
 |---|---|
-| `src/voz/stt.ts` | `transcrever(arquivo): Promise<{texto, provedor, ms}>`. Tenta o inemavox; se ele nêo responder em 3 s ou a GPU estiver ocupada, vai para o Groq |
-| `src/voz/tts.ts` | `falar(texto): Promise<Buffer /* ogg opus */>`. Usa o inemavox e, se falhar, o ElevenLabs; converte com o ffmpeg |
+| `src/voz/stt.ts` | `transcrever(arquivo): Promise<{texto, provedor, ms}>`. Tenta o ARCKHÉvox; se ele nêo responder em 3 s ou a GPU estiver ocupada, vai para o Groq |
+| `src/voz/tts.ts` | `falar(texto): Promise<Buffer /* ogg opus */>`. Usa o ARCKHÉvox e, se falhar, o ElevenLabs; converte com o ffmpeg |
 | `src/voz/limpar.ts` | Texto → fala: tira markdown, `[1]`, URLs e emojis; escreve valores por extenso ("R$ 1.500" → "mil e quinhentos reais"); corta em ~400 caracteres, começando pelo principal |
 | `src/canais/telegram.ts` | `bot.on('message:voice')` e `message:audio`; `sendVoice` quando `mensagem.enviar` traz `voz: true` |
 | `src/bus/bus.ts` | `MensagemRecebida.origemVoz?: boolean`; `MensagemEnviar.voz?: boolean` |
@@ -95,7 +95,7 @@ Modos de `/voz`:
 - `sempre`: toda resposta vem também em áudio.
 - `off`: nunca responde em áudio, mas continua **entendendo** a voz recebida.
 
-### 2.3 inemavox (local, sem custo) — chamadas usadas
+### 2.3 ARCKHÉvox (local, sem custo) — chamadas usadas
 
 ```text
 # transcrever (upload do .ogg recebido)
@@ -109,14 +109,14 @@ GET  /api/jobs/<id>                → aguarda completed
 GET  /api/jobs/<id>/audio          → generated.wav|mp3|ogg
 ```
 
-Sem `engine`, a API do inemavox usa `edge`. A regra global pede **`chatterbox` com a voz `rachel`**, entêo o campo precisa ir explícito. O nome exato do campo do modelo Whisper em `config_json` deve ser conferido no `api/job_manager.py` antes de implementar.
+Sem `engine`, a API do ARCKHÉvox usa `edge`. A regra global pede **`chatterbox` com a voz `rachel`**, entêo o campo precisa ir explícito. O nome exato do campo do modelo Whisper em `config_json` deve ser conferido no `api/job_manager.py` antes de implementar.
 
 ### 2.4 Variáveis (`~/projetos/openpcbotv3/.env`)
 
 Hoje o `.env` do v3 **nêo tem** nenhuma delas. Todas sêo opcionais: sem elas, o recurso correspondente fica desligado e o bot avisa em uma linha.
 
 ```dotenv
-INEMAVOX_URL=http://localhost:8010   # STT + TTS locais (preferencial)
+ARCKHÉVOX_URL=http://localhost:8010   # STT + TTS locais (preferencial)
 VOZ_TTS_ENGINE=chatterbox
 VOZ_TTS_VOICE=rachel
 GROQ_API_KEY=                        # fallback de STT (copiar do .env do v2 ou do wifi, nêo duplicar à toa)
@@ -128,7 +128,7 @@ VOZ_MAX_CHARS_FALA=400               # teto do texto que vira áudio
 
 ### 2.5 Regras a respeitar
 
-- **Custo:** o `custo/gateway.ts` hoje registra chamadas de LLM. As chamadas pagas de voz (Groq, ElevenLabs) devem gravar uma linha de custo equivalente (ou uma tabela `chamadas_voz`), para aparecerem em `/usage` e no orçamento. O inemavox é local e grava custo 0, mas grava a latência.
+- **Custo:** o `custo/gateway.ts` hoje registra chamadas de LLM. As chamadas pagas de voz (Groq, ElevenLabs) devem gravar uma linha de custo equivalente (ou uma tabela `chamadas_voz`), para aparecerem em `/usage` e no orçamento. O ARCKHÉvox é local e grava custo 0, mas grava a latência.
 - **Fila `io`:** transcrever e sintetizar nêo podem travar a fila `chat`. Um áudio de 5 minutos nêo segura as outras conversas.
 - **Chats observados:** uma nota de voz num chat só **observado** nêo é transcrita por padrêo (custa GPU ou Groq). Opçêo `VOZ_OBSERVAR=1` para ligar.
 - **Guarda:** o mesmo filtro de `papelDoChat`. Voz vinda de chat `ignorar` é descartada antes do download.
@@ -137,14 +137,14 @@ VOZ_MAX_CHARS_FALA=400               # teto do texto que vira áudio
 
 ### 2.6 Verificaçêo
 
-- Testes (vitest): `limpar.ts` (markdown, citações, valores); escolha de provedor (inemavox fora do ar → Groq); `/voz` persistido; `papelDoChat` antes do download.
-- `npm run doctor`: linha "voz" com o inemavox respondendo `/api/health`, o `ffmpeg` presente e os provedores de reserva configurados.
+- Testes (vitest): `limpar.ts` (markdown, citações, valores); escolha de provedor (ARCKHÉvox fora do ar → Groq); `/voz` persistido; `papelDoChat` antes do download.
+- `npm run doctor`: linha "voz" com o ARCKHÉvox respondendo `/api/health`, o `ffmpeg` presente e os provedores de reserva configurados.
 - Aceite manual no chat de conversa do v3:
   1. mandar uma nota de voz "que horas sêo no Japêo?" e receber a transcriçêo, o texto e a voz;
   2. `/voz sempre` e depois mandar texto: recebe texto e voz;
-  3. parar o inemavox e mandar voz: a transcriçêo vem pelo Groq, e o log mostra o fallback;
+  3. parar o ARCKHÉvox e mandar voz: a transcriçêo vem pelo Groq, e o log mostra o fallback;
   4. reiniciar o serviço: `/voz` continua `sempre`.
 
 ### 2.7 Relaçêo com o Jarvis v7
 
-A especificaçêo do Jarvis no Telegram (`~/projetos/jarvisv7/docs/especificacao-telegram.md`) usa o mesmo desenho: long-polling, voz OGG/Opus via ffmpeg e inemavox com reserva paga. Ela acrescenta pareamento por código e uma tabela de envios idempotente. Se os dois forem implementados, `limpar.ts` e o cliente do inemavox sêo candidatos a um pacote comum.
+A especificaçêo do Jarvis no Telegram (`~/projetos/jarvisv7/docs/especificacao-telegram.md`) usa o mesmo desenho: long-polling, voz OGG/Opus via ffmpeg e ARCKHÉvox com reserva paga. Ela acrescenta pareamento por código e uma tabela de envios idempotente. Se os dois forem implementados, `limpar.ts` e o cliente do ARCKHÉvox sêo candidatos a um pacote comum.

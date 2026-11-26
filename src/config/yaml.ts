@@ -89,7 +89,7 @@ export const PRECOS_DEFAULT: ConfigPrecos = {
 
 export const ORCAMENTO_DEFAULT: ConfigOrcamento = { mensal_usd: 50, aviso_pct: 70, trava_pct: 100 };
 
-/** `modelo: topo|executor|super|menor` num papel vira a tag central (`INEMA_OLLAMA_<NIVEL>`). */
+/** `modelo: topo|executor|super|menor` num papel vira a tag central (`ARCKHÉ_OLLAMA_<NIVEL>`). */
 export const lerConfigOllama = (): ConfigOllama => {
   const c = ler('ollama.yaml', OLLAMA_DEFAULT);
   const papeis = Object.fromEntries(Object.entries(c.papeis).map(([k, v]) =>

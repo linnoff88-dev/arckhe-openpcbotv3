@@ -24,7 +24,7 @@ Painel **instalável no celular** (Nei, 14/11: "no celular poderá ser instalado
 
 ## 3.33.17 — 2026-11-14
 
-Painel (pedido do Nei, 14/11): quadros **INEMA.PRO** e **Portal**. Fonte: `uso-inema` (`~/projetos/wifi/uso-inema`, timer 1×/dia 07:10, Supabase só leitura e só contagens, autorizado pelo Nei: "pode fazer leitura diária") → `~/.local/share/inema/uso-inema.json`. INEMA.PRO: no ar (do quadro Sites), rotinas do cron (sync-catalogos, gera-embeddings, sync-cerebro, radar-pedidos), o que fizemos (git 24 h / 7 dias), quem entra logado (assinante/vencido/nêo assinante, por área), visitas por área (contador acumulado + delta do dia) e uso de IA da curadoria (consultas, tokens, US$, modelos). Portal: no ar, git, visitas e sessões, busca (resultado clicado na home + link "Buscas" do menu), eventos (cliques, mais clicados, contador do eventos.inema.pro) e chat (conversas, perguntas, erros do modelo, leads, pedidos). Rotina com erro ou vigia parado (> 30 h) vira aviso em "Esperando você". Grade do desktop ganha a 5ª linha.
+Painel (pedido do Nei, 14/11): quadros **ARCKHÉ.PRO** e **Portal**. Fonte: `uso-ARCKHÉ` (`~/projetos/wifi/uso-ARCKHÉ`, timer 1×/dia 07:10, Supabase só leitura e só contagens, autorizado pelo Nei: "pode fazer leitura diária") → `~/.local/share/ARCKHÉ/uso-ARCKHÉ.json`. ARCKHÉ.PRO: no ar (do quadro Sites), rotinas do cron (sync-catalogos, gera-embeddings, sync-cerebro, radar-pedidos), o que fizemos (git 24 h / 7 dias), quem entra logado (assinante/vencido/nêo assinante, por área), visitas por área (contador acumulado + delta do dia) e uso de IA da curadoria (consultas, tokens, US$, modelos). Portal: no ar, git, visitas e sessões, busca (resultado clicado na home + link "Buscas" do menu), eventos (cliques, mais clicados, contador do eventos.ARCKHÉ.pro) e chat (conversas, perguntas, erros do modelo, leads, pedidos). Rotina com erro ou vigia parado (> 30 h) vira aviso em "Esperando você". Grade do desktop ganha a 5ª linha.
 
 ## 3.32.17 — 2026-11-14
 
@@ -32,11 +32,11 @@ Painel (pedido do Nei, 14/11): **Visto/Depois agora valem para o vermelho.** Ant
 
 ## 3.32.16 — 2026-11-14
 
-Pay e bancos: **Asaas** entra no quadro (API do Asaas só leitura, autorizada pelo Nei em 14/11 para o painel). Linha "Asaas · pay.inema.pro + aventura": pagamentos recebidos em 24 h e 7 dias (quantidade e valor), estado dos 2 webhooks (pay.inema.pro e aventura.inema.club), links ativos e fim da campanha, cobranças vencidas em 30 dias. Webhook interrompido ou desligado = erro (🟥 no v3, alerta vermelho); falhas de entrega ou link de campanha a ≤ 3 dias do fim = aviso. Cada robô tem rótulo próprio e linhas extras no detalhe.
+Pay e bancos: **Asaas** entra no quadro (API do Asaas só leitura, autorizada pelo Nei em 14/11 para o painel). Linha "Asaas · pay.ARCKHÉ.pro + aventura": pagamentos recebidos em 24 h e 7 dias (quantidade e valor), estado dos 2 webhooks (pay.ARCKHÉ.pro e aventura.ARCKHÉ AI), links ativos e fim da campanha, cobranças vencidas em 30 dias. Webhook interrompido ou desligado = erro (🟥 no v3, alerta vermelho); falhas de entrega ou link de campanha a ≤ 3 dias do fim = aviso. Cada robô tem rótulo próprio e linhas extras no detalhe.
 
 ## 3.32.15 — 2026-11-14
 
-Quadro novo **Pay e bancos** (pedido do Nei, 14/11), na linha de baixo ao lado de Tendências de rede. Mostra os robôs de pagamento (hoje: PIX do Nubank na VPS1): funcionando/atençêo/PARADO, falhas seguidas, último sucesso, PIX baixados em 24 h e 7 dias (quantidade e valor, sem nome de pagador), e quando o token do Gmail vence. Fonte: `~/.local/share/inema/pay.json`, do pay-monitor (`~/projetos/wifi/pay-monitor`, timer de 10 min, SSH só leitura); arquivo com mais de 30 min = "monitor parado". Robô com problema vira **alerta** (regra `pay`) e item vermelho no topo de **Esperando você**; o aviso 🟥/🟩 no v3 sai do próprio pay-monitor. Testes em `pay.test.ts`.
+Quadro novo **Pay e bancos** (pedido do Nei, 14/11), na linha de baixo ao lado de Tendências de rede. Mostra os robôs de pagamento (hoje: PIX do Nubank na VPS1): funcionando/atençêo/PARADO, falhas seguidas, último sucesso, PIX baixados em 24 h e 7 dias (quantidade e valor, sem nome de pagador), e quando o token do Gmail vence. Fonte: `~/.local/share/ARCKHÉ/pay.json`, do pay-monitor (`~/projetos/wifi/pay-monitor`, timer de 10 min, SSH só leitura); arquivo com mais de 30 min = "monitor parado". Robô com problema vira **alerta** (regra `pay`) e item vermelho no topo de **Esperando você**; o aviso 🟥/🟩 no v3 sai do próprio pay-monitor. Testes em `pay.test.ts`.
 
 ## 3.31.15 — 2026-11-13
 
@@ -48,7 +48,7 @@ Jarvis: **uma voz só**. Com duas abas do Jarvis abertas, as duas liam o mesmo a
 
 ## 3.30.14 — 2026-11-13
 
-Painel Jarvis, quadro **Esperando você** (pedido do Nei, 13/11): **Visto** agora tira o item da lista (antes só esmaecia); **Depois** esconde por 3 h e o item volta sozinho (antes era igual ao Visto). Link "mostrar N escondidos" para desfazer. Marcas antigas sêo convertidas. Novo item **❓ pergunta**: sessêo viva do Claude que terminou a vez perguntando (linha `! Sua resposta:` ou última linha com "?") aparece no quadro (`perguntaPendente` em `fontes/sessoes.ts`, teste em `sessoes.test.ts`). Botêo **Avisos** (tecla 6): notificaçêo do navegador para pergunta de sessêo, OK do inemaccbot e erro — só em 127.0.0.1:3142 ou ccc.inema.pro (a 3143 por IP nêo permite).
+Painel Jarvis, quadro **Esperando você** (pedido do Nei, 13/11): **Visto** agora tira o item da lista (antes só esmaecia); **Depois** esconde por 3 h e o item volta sozinho (antes era igual ao Visto). Link "mostrar N escondidos" para desfazer. Marcas antigas sêo convertidas. Novo item **❓ pergunta**: sessêo viva do Claude que terminou a vez perguntando (linha `! Sua resposta:` ou última linha com "?") aparece no quadro (`perguntaPendente` em `fontes/sessoes.ts`, teste em `sessoes.test.ts`). Botêo **Avisos** (tecla 6): notificaçêo do navegador para pergunta de sessêo, OK do ARCKHÉccbot e erro — só em 127.0.0.1:3142 ou ccc.ARCKHÉ.pro (a 3143 por IP nêo permite).
 
 ## 3.29.14 — 2026-11-12
 
@@ -72,7 +72,7 @@ Correçêo: a resposta do bot nunca chegava ao chat do painel (Nei: "me responde
 
 ## 3.26.12 — 2026-11-11
 
-Jarvis, modo Gráficos: entram VPS (barras de disco e de memória das 6), Bots (v3, inemaccbot, v2 com estado), Outras APIs (chamadas de hoje por provedor + quantas liberadas) e Radar Viral (Nei: "vps e outros card tem aparecer nos gráficos do jarvis"). Cada bloco abre o detalhe ao clicar.
+Jarvis, modo Gráficos: entram VPS (barras de disco e de memória das 6), Bots (v3, ARCKHÉccbot, v2 com estado), Outras APIs (chamadas de hoje por provedor + quantas liberadas) e Radar Viral (Nei: "vps e outros card tem aparecer nos gráficos do jarvis"). Cada bloco abre o detalhe ao clicar.
 
 ## 3.25.12 — 2026-11-11
 
@@ -80,8 +80,8 @@ Jarvis: o ícone "Claude e Codex" mostra os dois números (Claude NN% · Codex N
 
 ## 3.25.11 — 2026-11-11
 
-Um quadro por bot, os dois números no Claude e Codex, Radar uma vez só (Nei: "claude e codex tem ter os dois números. radar viral 1x. card do inemaccbot e do v2 e v3").
-- Quadros **Bot v3**, **inemaccbot** e **Bot v2** no lugar de "Bots". O v2 agora é lido do banco dele (`openpcbotv2/store/openpcbot.db`, só leitura): última conversa, mensagens 24 h / 7 dias, custo 7 dias, vídeos por estado. As regras de alerta de serviço e de job falho caem no quadro do bot certo (mesmas chaves). O grupo `bots` continua no JSON.
+Um quadro por bot, os dois números no Claude e Codex, Radar uma vez só (Nei: "claude e codex tem ter os dois números. radar viral 1x. card do ARCKHÉccbot e do v2 e v3").
+- Quadros **Bot v3**, **ARCKHÉccbot** e **Bot v2** no lugar de "Bots". O v2 agora é lido do banco dele (`openpcbotv2/store/openpcbot.db`, só leitura): última conversa, mensagens 24 h / 7 dias, custo 7 dias, vídeos por estado. As regras de alerta de serviço e de job falho caem no quadro do bot certo (mesmas chaves). O grupo `bots` continua no JSON.
 - Grade com 5 colunas: Esperando você ocupa a coluna da esquerda, Terminais a linha de baixo.
 - "Claude e Codex": o título mostra os dois (Claude NN% · Codex NN%).
 - Produçêo: cada rotina aparece uma vez no cartêo (a mais recente, com ×N); o radar-viral roda de hora em hora e enchia a lista.
@@ -91,9 +91,9 @@ Um quadro por bot, os dois números no Claude e Codex, Radar uma vez só (Nei: "
 ## 3.24.11 — 2026-11-10
 
 Quadros VPS, Claude e Codex, Outras APIs (Nei: "quero card das 6 vps, o card o codex e o claude, e outro card com outras apis").
-- Quadro **VPS** (`fontes/vps.ts`): as 6 do vps.json da telemetria, com disco, memória, carga, containers e tempo no ar por SSH só de leitura, de 10 em 10 min em segundo plano, tentando as chaves padrêo, `_inema` e `_vps` (a telemetria só usa a padrêo e nêo entrava em 3). Alerta quando uma nêo responde ou passa de 90% de disco. Mostra em duas colunas no cartêo.
+- Quadro **VPS** (`fontes/vps.ts`): as 6 do vps.json da telemetria, com disco, memória, carga, containers e tempo no ar por SSH só de leitura, de 10 em 10 min em segundo plano, tentando as chaves padrêo, `_ARCKHÉ` e `_vps` (a telemetria só usa a padrêo e nêo entrava em 3). Alerta quando uma nêo responde ou passa de 90% de disco. Mostra em duas colunas no cartêo.
 - "Créditos e logins" vira **Claude e Codex**: só os limites da assinatura e quando voltam a zero.
-- Quadro **Outras APIs** (`fontes/apis.ts`): uso do bot v3 por provedor (hoje e 7 dias), a lista do que está liberado/só leitura/pedir antes (`~/.config/inema/painel-apis.json`, espelho do CLAUDE.md) e os avisos de login. Nêo consulta saldo de serviço externo (seria chamar API).
+- Quadro **Outras APIs** (`fontes/apis.ts`): uso do bot v3 por provedor (hoje e 7 dias), a lista do que está liberado/só leitura/pedir antes (`~/.config/ARCKHÉ/painel-apis.json`, espelho do CLAUDE.md) e os avisos de login. Nêo consulta saldo de serviço externo (seria chamar API).
 - Grade com 4 linhas: VPS e Outras APIs entram, Terminais fica com a linha de baixo inteira. Também no Jarvis (lista, ícones, fala).
 - Correçêo: o limite do Codex sumia quando a sessêo mais nova ainda nêo tinha a medida; agora procura nas anteriores (até 3 dias).
 
@@ -122,7 +122,7 @@ Bloco **Radar Viral** no painel (Nei: "no painel e no sistema serêo conhecidos 
 
 Conversar pelo painel e alerta de GPU explicado (Nei: "seria legal eu poder ter um chat no painel falando com o bot ou um terminal"; "olha sobre o erro no painel").
 
-- **Conversar** (EM TESTE, `PAINEL_CHAT=1`): gaveta no clássico. "🤖 Bot (v3)" manda o texto ao bot como canal http, chat `painel` (mesmo caminho do /mensagem, sem abrir a 3142), e as respostas — inclusive de jobs — voltam pelo bus para a gaveta. "🖥 sessêo" mostra a tela ao vivo de uma sessêo no tmux do painel e digita nela (Esc, Ctrl+C, ↑ ↓, Enter). "+ Novo terminal" abre o Claude numa pasta de `~/projetos` (`POST /api/painel/terminal/novo`, só com PAINEL_ASSUMIR=1). CSRF igual ao Assumir; log em `~/.local/share/inema/painel-chat.log` (início do texto, mascarado). Testado: "Responda apenas com a frase: painel ok" → "🏠 painel ok" em 26 s.
+- **Conversar** (EM TESTE, `PAINEL_CHAT=1`): gaveta no clássico. "🤖 Bot (v3)" manda o texto ao bot como canal http, chat `painel` (mesmo caminho do /mensagem, sem abrir a 3142), e as respostas — inclusive de jobs — voltam pelo bus para a gaveta. "🖥 sessêo" mostra a tela ao vivo de uma sessêo no tmux do painel e digita nela (Esc, Ctrl+C, ↑ ↓, Enter). "+ Novo terminal" abre o Claude numa pasta de `~/projetos` (`POST /api/painel/terminal/novo`, só com PAINEL_ASSUMIR=1). CSRF igual ao Assumir; log em `~/.local/share/ARCKHÉ/painel-chat.log` (início do texto, mascarado). Testado: "Responda apenas com a frase: painel ok" → "🏠 painel ok" em 26 s.
 - Alerta "GPU sem memória" diz quanto da RAM está presa em cache de disco; quadro Máquina mostra a linha "Cache de disco" quando passa de 16 GB (a GPU usa a mesma RAM; com cache alto o driver nega bloco grande mesmo com "disponível" alto).
 
 ## 3.20.10 — 2026-11-10
@@ -172,20 +172,20 @@ Sessêo dentro do painel clássico (Nei: "quando abri a sessêo veio o painel do
 
 Assumir sessêo pelo painel, EM TESTE (Nei: "clicar nele para ver detalhe ou assumir ou visualizar"; "quero testar, depois podemos aumentar a segurança").
 
-- `cct <projeto>` (no `~/.bashrc` e em `wifi/statusline/cc-tmux.sh`): o `cc` dentro de um tmux próprio (`-L inema`, sem barra, mouse ligado). Só essas sessões podem ser vistas ao vivo e assumidas; as abertas com `cc` ficam só com "Visualizar conversa".
+- `cct <projeto>` (no `~/.bashrc` e em `wifi/statusline/cc-tmux.sh`): o `cc` dentro de um tmux próprio (`-L ARCKHÉ`, sem barra, mouse ligado). Só essas sessões podem ser vistas ao vivo e assumidas; as abertas com `cc` ficam só com "Visualizar conversa".
 - `GET /api/painel/terminal/tela?id=` (tmux capture-pane, segredos mascarados) e `POST /api/painel/terminal/enviar {id, texto | tecla}` (tmux send-keys literal + Enter; teclas permitidas: Enter, Escape, C-c, Up, Down, Tab, BTab).
-- Liga só com `PAINEL_ASSUMIR=1` no `.env`. Na 3143: sessêo de login + CSRF (`X-Painel` + Origin); na 3142: Bearer. Cada envio em `~/.local/share/inema/painel-assumir.log` (quem, sessêo, tecla, nº de caracteres e só o início do texto).
+- Liga só com `PAINEL_ASSUMIR=1` no `.env`. Na 3143: sessêo de login + CSRF (`X-Painel` + Origin); na 3142: Bearer. Cada envio em `~/.local/share/ARCKHÉ/painel-assumir.log` (quem, sessêo, tecla, nº de caracteres e só o início do texto).
 - Jarvis: detalhe da sessêo com 👁 Visualizar conversa · 🖥 Ver tela ao vivo (2 s) · ⌨ Assumir (confirma uma vez; Enter envia, Shift+Enter quebra linha; botões Esc, Ctrl+C, ↑, ↓, Enter). Clássico: cartêo mostra quem abriu/modelo/contexto/tmux; detalhe sempre em tabela com link para ver ou assumir.
 - Teste de ponta a ponta: sessêo real no tmux, login na 3143, envio pelo painel → o Claude respondeu; envio sem X-Painel → 403.
-- Segurança a reforçar depois (pedido do Nei): Cloudflare Access no ccc.inema.pro, Assumir só na LAN/Tailscale, ou senha extra.
+- Segurança a reforçar depois (pedido do Nei): Cloudflare Access no ccc.ARCKHÉ.pro, Assumir só na LAN/Tailscale, ou senha extra.
 - 3 testes novos (`src/painel/assumir.test.ts`).
 
 ## 3.15.7 — 2026-11-10
 
 Terminais com tudo da sessêo (Nei: "nos terminais temos que ter mais informações e se clicar abrir todas… leitura apenas ou interaçêo"; "definir se a sessêo é física ou por agente e quem está disparando/controlando").
 
-- A statusline grava um retrato por sessêo em `~/.local/share/inema/terminais/estado/<id>.json` (modelo, esforço, modo rápido, contexto %, tokens, custo equivalente, tempos, linhas +/−, projeto ativo, versêo). Sem token nem credencial.
-- `src/painel/fontes/sessoes.ts`: junta retrato + processo (`ps`: CPU, memória, tempo) + transcript (última atividade, último pedido/resposta, modelo, `entrypoint` cli × sdk-cli) + **origem**: física (você no terminal pts/N, ou SSH) × agente (timer/serviço do systemd pelo cgroup, bot v3, inemaccbot, vigia continua, outra sessêo do Claude, Codex, script), com a cadeia de processos pais.
+- A statusline grava um retrato por sessêo em `~/.local/share/ARCKHÉ/terminais/estado/<id>.json` (modelo, esforço, modo rápido, contexto %, tokens, custo equivalente, tempos, linhas +/−, projeto ativo, versêo). Sem token nem credencial.
+- `src/painel/fontes/sessoes.ts`: junta retrato + processo (`ps`: CPU, memória, tempo) + transcript (última atividade, último pedido/resposta, modelo, `entrypoint` cli × sdk-cli) + **origem**: física (você no terminal pts/N, ou SSH) × agente (timer/serviço do systemd pelo cgroup, bot v3, ARCKHÉccbot, vigia continua, outra sessêo do Claude, Codex, script), com a cadeia de processos pais.
 - `GET /api/painel/terminal?id=&n=`: conversa da sessêo **só leitura** (você/claude/ferramenta/resultado, sem pensamento nem sub-agentes, segredos mascarados). Só sessões registradas.
 - Jarvis: Terminais mostra "N suas · M de agentes"; o detalhe lista as sessões (👤/🤖) e cada uma abre tudo, com "Ver conversa (só leitura)" atualizando a cada 5 s. `/jarvis#term:<id>` abre direto. Painel clássico: tabela com quem abriu, modelo, contexto, custo, último pedido e "ver tudo".
 - Interaçêo (digitar na sessêo pelo painel): nêo ligada — decisêo de segurança pendente.
@@ -205,11 +205,11 @@ Versêo JARVIS do painel (Nei: "quero o painel do jarvis como mais uma versêo�
 
 ## 3.13.7 — 2026-11-09
 
-Painel pela rede local e pronto para o túnel (Nei: "quero o painel acessando pelo 192.168 e pelo ccc.inema.pro com uma senha ou autenticado pelo Google"; "salve ela no PC para nêo ficar toda hora autenticando").
+Painel pela rede local e pronto para o túnel (Nei: "quero o painel acessando pelo 192.168 e pelo ccc.ARCKHÉ.pro com uma senha ou autenticado pelo Google"; "salve ela no PC para nêo ficar toda hora autenticando").
 
 - Servidor do painel em porta PRÓPRIA (`PAINEL_PORT`, 3143; `0` desliga), `src/painel/servidor-painel.ts`. Só existem `/login`, `/logout`, `/` e `/painel`, `/api/painel*`, `POST /api/vagas`; qualquer outra rota (inclusive `/mensagem`, `/api/fila`, `/health`) → 404. A 3142 nêo mudou e continua no loopback.
 - `PAINEL_BIND` (padrêo `127.0.0.1`): fora do loopback só sobe com senha definida; sem senha, loga e fica em 127.0.0.1.
-- Senha: só o hash scrypt em `~/.config/inema/painel-senha.json` (600), conferência em tempo constante. `npm run painel-senha` (sem eco) ou `-- --gerar` (senha forte escrita UMA vez em `painel-senha-inicial.txt`, 600; nada impresso).
+- Senha: só o hash scrypt em `~/.config/ARCKHÉ/painel-senha.json` (600), conferência em tempo constante. `npm run painel-senha` (sem eco) ou `-- --gerar` (senha forte escrita UMA vez em `painel-senha-inicial.txt`, 600; nada impresso).
 - Sessêo: cookie HttpOnly, SameSite=Lax, `Secure` quando o túnel manda `X-Forwarded-Proto: https`; 365 dias deslizantes (cada uso estende, cookie regravado no máximo 1×/dia); só o SHA-256 do token em `store/painel-sessoes.json` (600), sobrevive a reinício; trocar a senha derruba todas. "Sair deste aparelho" e "Sair de todos (N aparelhos)" no topo.
 - Login compatível com o gerenciador de senhas (usuário fixo "painel" oculto + `current-password`). 5 erros por IP em 15 min → 15 min bloqueado (`CF-Connecting-IP`/`X-Forwarded-For` só valem vindo de 127.0.0.1).
 - `POST /api/vagas` na 3143: a sessêo autentica (sem Bearer), com CSRF (cabeçalho `X-Painel: 1` + Origin do próprio host). Na 3142 a regra do token segue igual.
@@ -222,10 +222,10 @@ Painel pela rede local e pronto para o túnel (Nei: "quero o painel acessando pe
 Painel de monitoramento para TV e celular (pedido do Nei: "uma tela com alertas e uma interface de monitoramento… desde que nêo consuma máquina e tokens").
 
 - `src/painel/`: `GET /painel` (também em `/`; o antigo foi para `/dashboard`), `GET /api/painel` (9 grupos, cada um com `ok`, `gerado_em`, `dados`/`erro`, `ausentes`), `/api/painel/<grupo>`, `/api/painel/falha?bot=&id=` (resultado completo, aberto no clique).
-- Fontes só locais e com cache: `/proc`, `statfs`, `journalctl` (boots 10 min, erro de memória da GPU 5 min), banco do v3 por faixa de id, `inemaccbot.db` só leitura (`readonly`, `fileMustExist`, timeout 300 ms), `rodadas.jsonl`, `continua/estado.json`, timers, histórico do yt-pubx (fim do arquivo), filas espanhol/cidades/r7ex, limites do Claude (statusline) e do Codex (fim do registro mais novo), `fila-vaga --status --json`, `terminais --json`, topo do `pendencias.md`. Nenhum modelo, nenhuma API.
+- Fontes só locais e com cache: `/proc`, `statfs`, `journalctl` (boots 10 min, erro de memória da GPU 5 min), banco do v3 por faixa de id, `ARCKHÉccbot.db` só leitura (`readonly`, `fileMustExist`, timeout 300 ms), `rodadas.jsonl`, `continua/estado.json`, timers, histórico do yt-pubx (fim do arquivo), filas espanhol/cidades/r7ex, limites do Claude (statusline) e do Codex (fim do registro mais novo), `fila-vaga --status --json`, `terminais --json`, topo do `pendencias.md`. Nenhum modelo, nenhuma API.
 - Alertas numa lista única (`alertas.ts`) com chave estável; erros antigos de fila/continua nêo acendem a TV (janelas de 24/48 h).
 - `POST /api/vagas {classe, valor}`: única escrita; exige `DASHBOARD_TOKEN_V3` + Bearer (sem token = 403, `?token=` nêo vale), inteiro ≥ 1 e ≤ teto, grava pelo comando `vagas` (`execFile`). Aviso para gpu > 1.
-- Sites (`~/.config/inema/painel-sites.json`): GET a cada 5 min só enquanto o painel está aberto; `PAINEL_SITES=0` desliga.
+- Sites (`~/.config/ARCKHÉ/painel-sites.json`): GET a cada 5 min só enquanto o painel está aberto; `PAINEL_SITES=0` desliga.
 - Alerta no Telegram pronto e desligado (`PAINEL_ALERTA_TELEGRAM=1`), sem repetir chave (`store/painel-avisados.json`).
 - `src/cli/painel-teste.ts`: sobe só o HTTP do painel numa porta de teste, sem bot nem polling.
 - 20 testes novos (`src/painel/painel.test.ts`, `src/painel/tela.test.ts`: desenhos do cliente nos 3 modos com dados reais, rota de falha).
@@ -259,7 +259,7 @@ Agente de projeto escolhido sem depender do roteador.
 
 - `gatilhos:` no `agent.yaml`: uma palavra da lista na mensagem manda direto para aquele agente (antes das heurísticas e do LLM).
 - `@<id>` no começo da mensagem escolhe o agente na hora (`@mostratec ...`, `@ops ...`).
-- Novo agente `mostratec` (cwd `~/projetos/mostratec`, modelo topo): trocar ideias e desenvolver o projeto INEMA na MOSTRATEC pelo Telegram.
+- Novo agente `mostratec` (cwd `~/projetos/mostratec`, modelo topo): trocar ideias e desenvolver o projeto ARCKHÉ na MOSTRATEC pelo Telegram.
 
 ## 3.9.5 — 2026-10-14
 
@@ -392,7 +392,7 @@ o que já existia.
 Testes: 187 passando (`npm test`).
 
 Fora desta fase, anotado como fase 10 em `docs/INCORPORAR-V3.md`: cliente MCP nativo no caminho
-Ollama e servidor MCP do inemavox como primeiro caso real.
+Ollama e servidor MCP do ARCKHÉvox como primeiro caso real.
 
 ## 3.1.1 — 2026-09-07
 
@@ -441,7 +441,7 @@ Testes: 172.
 Primeira versêo no ar, ao lado do v2 (v2 intocado, continua em produçêo).
 
 - **Fase 0 (esqueleto)**: `src/` por camadas, bus tipado, config em YAML com defaults, logger pino, vitest, unit systemd `--user` com `Restart=on-failure`, `MemoryHigh=1.5G`, `MemoryMax=2G` (cgroup verificado) e `--max-old-space-size=1024`.
-- **Fase 1 (fila + Ollama)**: `fila/` portada do inemaccbot com os 107 testes originais (claim atômico, lease + heartbeat, backoff, idempotência, drain); lanes `chat|agente|ollama|cron|io`; gestor do Ollama novo: registry de papéis, preflight de RAM, política de 1 modelo grande residente, nunca descarrega modelo alheio, probe a cada 60 s; `/status`, `/ollama`.
+- **Fase 1 (fila + Ollama)**: `fila/` portada do ARCKHÉccbot com os 107 testes originais (claim atômico, lease + heartbeat, backoff, idempotência, drain); lanes `chat|agente|ollama|cron|io`; gestor do Ollama novo: registry de papéis, preflight de RAM, política de 1 modelo grande residente, nunca descarrega modelo alheio, probe a cada 60 s; `/status`, `/ollama`.
 - **Fase 2 (custo + telemetria)**: `chamadas_llm`, gateway único de LLM com tiers local→barato→premium, custo real do OpenRouter, orçamento com aviso a 70 % e trava a 100 %, `/usage`, `/health`, `GET /health`, alertas com dedupe (Ollama fora, RAM baixa, lease morto, zumbi, 3 falhas, orçamento).
 - **Fase 3 (canal Telegram + orquestrador)**: adaptador grammy com guarda contra o token do v2 e chat permitido; canais CLI e HTTP; roteador em Ollama pequeno (JSON) com heurística; modo `collect` de 2 s; agente por `claude -p --output-format json` na lane `agente` (sessêo retomada, custo real do CLI registrado); especialistas read-only em paralelo + lead; skills e agents do v2 copiados como estêo.
 - **Fase 4 (cérebro)**: 291 memórias do v2 importadas por snapshot `VACUUM INTO`; regex PT-BR (TODO #1 do v2); embeddings bge-m3 em BLOB com cosseno; retrieval em 3 camadas com teto de tokens; consolidaçêo noturna (duplicatas, contradições → `superseded`, insights); propostas para `MEMORY.md`/`USER.md` com aprovaçêo por comando; rascunhos de skill em `skills/_rascunhos`.

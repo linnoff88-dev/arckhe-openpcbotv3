@@ -17,7 +17,7 @@ function host(u){return String(u||'').replace(/^https?:\/\//,'').replace(/\/$/,'
 // Cores de identificaçêo (projeto/canal), nunca de estado; o amarelo da marca fica de fora.
 var CORES=['#7CE0C6','#93c5fd','#f9a8d4','#fdba74','#c4b5fd','#86efac','#a5b4fc','#e2e8f0','#67e8f9','#fda4af'];
 function cor(s){s=String(s||'?');var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return CORES[h%CORES.length]}
-function inicial(s){var m=String(s||'?').replace(/^(lives|fila-|inema)/i,'').match(/[a-z0-9]/i);return(m?m[0]:'?').toUpperCase()}
+function inicial(s){var m=String(s||'?').replace(/^(lives|fila-|ARCKHÉ)/i,'').match(/[a-z0-9]/i);return(m?m[0]:'?').toUpperCase()}
 function linha(k,v,cls){return'<div class="linha"><span class="k">'+k+'</span><span class="v '+(cls||'')+'">'+v+'</span></div>'}
 function linhaTx(tx,v,cls){return'<div class="linha"><span class="tx">'+tx+'</span><span class="v '+(cls||'')+'">'+(v||'')+'</span></div>'}
 function barra(p,lim){p=Math.max(0,Math.min(100,p||0));var c=p>=(lim||90)?'erro':p>=(lim||90)-15?'aviso':'';return'<span class="bar '+c+'"><i style="width:'+p+'%"></i></span>'}
@@ -32,7 +32,7 @@ function okId(v){return/^[\w-]{11}$/.test(String(v||''))}
 `;
 
 export const JS_LACO = String.raw`
-var NOMES={esperando:'Esperando você',maquina:'Máquina',bots:'Bots',v3:'Bot v3',inemaccbot:'inemaccbot',v2:'Bot v2',producao:'Produçêo',publicacao:'Publicaçêo',creditos:'Claude e Codex',sites:'Sites',vagas:'Vagas',radar:'Radar Viral',escada:'Minha escada',tendencias:'Tendências de rede',pay:'Pay e bancos',inemapro:'INEMA.PRO',portal:'Portal',terminais:'Terminais',vps:'VPS',apis:'Outras APIs'};
+var NOMES={esperando:'Esperando você',maquina:'Máquina',bots:'Bots',v3:'Bot v3',ARCKHÉccbot:'ARCKHÉccbot',v2:'Bot v2',producao:'Produçêo',publicacao:'Publicaçêo',creditos:'Claude e Codex',sites:'Sites',vagas:'Vagas',radar:'Radar Viral',escada:'Minha escada',tendencias:'Tendências de rede',pay:'Pay e bancos',ARCKHÉpro:'ARCKHÉ.PRO',portal:'Portal',terminais:'Terminais',vps:'VPS',apis:'Outras APIs'};
 var ROT={ok:'✓ ok',erro:'✕ erro',aviso:'! atençêo',semdados:'– sem dados'};
 function estadoGrupo(nome,g,al){if(!g||!g.ok)return'semdados';var e=al.filter(function(a){return a.grupo===nome});if(e.some(function(a){return a.nivel==='erro'}))return'erro';if(e.length)return'aviso';if(nome==='esperando'&&g.dados){var it=g.dados.itens;if(it.some(function(i){return i.nivel==='erro'}))return'erro';if(it.some(function(i){return i.nivel==='aviso'}))return'aviso'}return'ok'}
 function tok(){return LS.get('painel.token','')}
@@ -103,7 +103,7 @@ function marcarRolagem(){var el=document.getElementById('t-terminais');if(!el)re
 if(typeof document!=='undefined')document.addEventListener('scroll',function(ev){if(ev.target&&ev.target.classList&&ev.target.classList.contains('corpo'))marcarRolagem()},true);
 // Organizar: cada quadro pode trocar de lugar com outro (os lugares têm tamanhos fixos: o da esquerda é alto,
 // o de baixo é largo). Fica guardado neste aparelho. Arrastar com o mouse ou tocar num e depois no outro.
-var AREAS={esperando:'esp',maquina:'maq',v3:'v3',inemaccbot:'icc',v2:'v2',producao:'pro',publicacao:'pub',creditos:'cre',sites:'sit',vagas:'vag',radar:'rad',escada:'esc',tendencias:'tnd',pay:'pay',inemapro:'ipr',portal:'ptl',terminais:'ter',vps:'vps',apis:'api'};
+var AREAS={esperando:'esp',maquina:'maq',v3:'v3',ARCKHÉccbot:'icc',v2:'v2',producao:'pro',publicacao:'pub',creditos:'cre',sites:'sit',vagas:'vag',radar:'rad',escada:'esc',tendencias:'tnd',pay:'pay',ARCKHÉpro:'ipr',portal:'ptl',terminais:'ter',vps:'vps',apis:'api'};
 function lerLayout(){var m;try{m=JSON.parse(LS.get('painel.layout','{}'))||{}}catch(e){m={}}
   var usadas=Object.keys(AREAS).map(function(g){return m[g]||AREAS[g]}),ok=Object.keys(AREAS).every(function(g){return usadas.indexOf(AREAS[g])>=0});return ok?m:{}}
 function aplicarLayout(){var m=lerLayout();Object.keys(AREAS).forEach(function(g){var el=document.getElementById('t-'+g);if(el)el.style.gridArea=m[g]||''})}

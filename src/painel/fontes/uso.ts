@@ -1,6 +1,6 @@
-// INEMA.PRO e Portal (Nei, 14/11/2026): o que fizemos (git), se está rodando (rotinas do cron) e uso
-// (acessos, uso de IA, visitas, busca, eventos, chat). Quem coleta é o uso-inema (~/projetos/wifi/uso-inema,
-// timer 1×/dia, Supabase só leitura, só contagens), que grava ~/.local/share/inema/uso-inema.json. Aqui só leitura.
+// ARCKHÉ.PRO e Portal (Nei, 14/11/2026): o que fizemos (git), se está rodando (rotinas do cron) e uso
+// (acessos, uso de IA, visitas, busca, eventos, chat). Quem coleta é o uso-ARCKHÉ (~/projetos/wifi/uso-ARCKHÉ,
+// timer 1×/dia, Supabase só leitura, só contagens), que grava ~/.local/share/ARCKHÉ/uso-ARCKHÉ.json. Aqui só leitura.
 import type { DepsPainel } from '../tipos.js';
 import { lerJson } from '../util.js';
 
@@ -19,20 +19,20 @@ function base(b: Obj | null, lado: 'pro' | 'portal', agora: number): DadosUso {
 
 function coletar(d: DepsPainel, lado: 'pro' | 'portal'): { dados: DadosUso; ausentes: string[] } {
   const b = lerJson<Obj>(d.caminhos.uso);
-  if (!b || typeof b !== 'object') return { ausentes: ['~/.local/share/inema/uso-inema.json (uso-inema)'], dados: base(null, lado, d.agora()) };
+  if (!b || typeof b !== 'object') return { ausentes: ['~/.local/share/ARCKHÉ/uso-ARCKHÉ.json (uso-ARCKHÉ)'], dados: base(null, lado, d.agora()) };
   return { ausentes: [], dados: base(b, lado, d.agora()) };
 }
 
-export const coletarInemapro = (d: DepsPainel) => coletar(d, 'pro');
+export const coletarARCKHÉpro = (d: DepsPainel) => coletar(d, 'pro');
 export const coletarPortal = (d: DepsPainel) => coletar(d, 'portal');
 
-/** Alerta (selo, Esperando você e 🟡 no v3, uma vez por chave): rotina do inemapro com erro e vigia parado. */
+/** Alerta (selo, Esperando você e 🟡 no v3, uma vez por chave): rotina do ARCKHÉpro com erro e vigia parado. */
 export function alertasUso(p: DadosUso | undefined): { chave: string; nivel: 'erro' | 'aviso'; texto: string }[] {
   if (!p) return [];
   const out: { chave: string; nivel: 'erro' | 'aviso'; texto: string }[] = [];
-  if (p.parado) out.push({ chave: 'uso:parado', nivel: 'aviso', texto: 'INEMA.PRO e Portal: o uso-inema nêo atualiza há mais de 30 h' });
+  if (p.parado) out.push({ chave: 'uso:parado', nivel: 'aviso', texto: 'ARCKHÉ.PRO e Portal: o uso-ARCKHÉ nêo atualiza há mais de 30 h' });
   for (const r of (Array.isArray(p.rotinas) ? p.rotinas : []) as Obj[]) {
-    if (r.estado === 'erro') out.push({ chave: `uso:rotina:${String(r.nome)}:${String(r.quando)}`, nivel: 'aviso', texto: `INEMA.PRO: a rotina ${String(r.nome)} falhou na última execuçêo` });
+    if (r.estado === 'erro') out.push({ chave: `uso:rotina:${String(r.nome)}:${String(r.quando)}`, nivel: 'aviso', texto: `ARCKHÉ.PRO: a rotina ${String(r.nome)} falhou na última execuçêo` });
   }
   return out;
 }

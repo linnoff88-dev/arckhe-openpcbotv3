@@ -1,6 +1,6 @@
 // Quadro VPS (Nei, 10/11/2026: "quero card das 6 vps"). Inventário = vps.json da telemetria (nome, IP, papel);
 // medida ao vivo por SSH só de leitura (disco, memória, carga, uptime, containers), de 10 em 10 min, em segundo plano.
-// Tenta as três chaves conhecidas (padrêo, _inema, _vps), porque cada VPS aceita uma (wifi/VPS.md).
+// Tenta as três chaves conhecidas (padrêo, _ARCKHÉ, _vps), porque cada VPS aceita uma (wifi/VPS.md).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -58,7 +58,7 @@ let emVoo: Promise<void> | null = null;
 export async function coletarVps(d: DepsPainel, esperar = false) {
   const lista = lerInventario(lerJson(d.caminhos.vpsInventario));
   const ausentes = lista.length ? [] : ['inventário das VPS (vps.json da telemetria)'];
-  const chaves = ['id_ed25519', 'id_ed25519_inema', 'id_ed25519_vps'].map((k) => join(d.caminhos.sshDir, k)).filter((k) => existsSync(k));
+  const chaves = ['id_ed25519', 'id_ed25519_ARCKHÉ', 'id_ed25519_vps'].map((k) => join(d.caminhos.sshDir, k)).filter((k) => existsSync(k));
   const ultimo = d.cache.ultimo<Record<string, MedidaVps>>('vps');
   if (lista.length && (!ultimo || Date.now() - ultimo.em >= INTERVALO_VPS_MS) && !emVoo) {
     emVoo = d.cache.obter('vps', 0, async () => Object.fromEntries(await Promise.all(lista.map(async (v) => [v.ip, await sondar(d, v.ip, chaves)] as const))))

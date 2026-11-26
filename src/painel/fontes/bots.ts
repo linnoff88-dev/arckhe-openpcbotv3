@@ -1,5 +1,5 @@
 // Bots: o banco do próprio v3 (jobs, falhas 24 h, sessões, custo do dia, cron),
-// o banco do inemaccbot aberto SOMENTE LEITURA e o estado dos serviços.
+// o banco do ARCKHÉccbot aberto SOMENTE LEITURA e o estado dos serviços.
 // Consultas sempre por faixa de `id` (o `jobs` do v3 passa de 100 mil linhas e
 // nêo tem índice por status sozinho).
 import Database from 'better-sqlite3';
@@ -7,7 +7,7 @@ import Database from 'better-sqlite3';
 import type { DepsPainel } from '../tipos.js';
 import { corta, inicioDoDia, paraEpoch } from '../util.js';
 
-export const SERVICOS = ['openpcbotv3', 'inemaccbot', 'openpcbot'] as const;
+export const SERVICOS = ['openpcbotv3', 'ARCKHÉccbot', 'openpcbot'] as const;
 /** Janela de ids olhada no v3 (≈ 3–4 dias de jobs). */
 const JANELA_V3 = 8000;
 const JANELA_ACCBOT = 600;
@@ -93,7 +93,7 @@ export function lerAccbot(caminho: string, agora: number) {
   };
 }
 
-/** Bot v2 (openpcbotv2): conversa, custo e vídeos do banco dele, SOMENTE LEITURA (Nei, 11/11: "card do inemaccbot e do v2 e v3"). */
+/** Bot v2 (openpcbotv2): conversa, custo e vídeos do banco dele, SOMENTE LEITURA (Nei, 11/11: "card do ARCKHÉccbot e do v2 e v3"). */
 export function lerV2(caminho: string, agora: number) {
   const db = abrirSomenteLeitura(caminho);
   try {
@@ -122,10 +122,10 @@ export async function estadoServicos(d: DepsPainel): Promise<Record<string, stri
 
 export async function coletarBots(d: DepsPainel) {
   const ausentes: string[] = [];
-  let v3: ReturnType<typeof lerV3> | null = null, inemaccbot: ReturnType<typeof lerAccbot> | null = null, v2: ReturnType<typeof lerV2> | null = null;
+  let v3: ReturnType<typeof lerV3> | null = null, ARCKHÉccbot: ReturnType<typeof lerAccbot> | null = null, v2: ReturnType<typeof lerV2> | null = null;
   if (d.db) { try { v3 = lerV3(d.db, d.agora()); } catch { ausentes.push('banco do v3'); } } else ausentes.push('banco do v3');
-  try { inemaccbot = lerAccbot(d.caminhos.inemaccbotDb, d.agora()); } catch { ausentes.push('inemaccbot.db'); fecharAccbot(); }
+  try { ARCKHÉccbot = lerAccbot(d.caminhos.ARCKHÉccbotDb, d.agora()); } catch { ausentes.push('ARCKHÉccbot.db'); fecharAccbot(); }
   try { v2 = await d.cache.obter('bots:v2', 60_000, () => lerV2(d.caminhos.v2Db, d.agora())); } catch { ausentes.push('banco do v2'); }
   const servicos = await estadoServicos(d);
-  return { dados: { v3, inemaccbot, v2, servicos }, ausentes };
+  return { dados: { v3, ARCKHÉccbot, v2, servicos }, ausentes };
 }

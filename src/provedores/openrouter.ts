@@ -23,7 +23,7 @@ export class ProvedorOpenRouter implements Provedor {
         headers: {
           Authorization: `Bearer ${this.apiKey}`,
           'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://github.com/inematds/openpcbotv3',
+          'HTTP-Referer': 'https://github.com/linnoff88-dev/openpcbotv3',
           'X-Title': 'openpcbotv3',
         },
         body: JSON.stringify({

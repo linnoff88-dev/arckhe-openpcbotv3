@@ -1,5 +1,5 @@
 // Detalhe das sessões do Claude Code (3.15.7): junta o retrato que a statusline grava
-// (~/.local/share/inema/terminais/estado/<id>.json: modelo, esforço, contexto, custo,
+// (~/.local/share/ARCKHÉ/terminais/estado/<id>.json: modelo, esforço, contexto, custo,
 // linhas, projeto ativo), o processo (ps) e o transcript JSONL (última atividade,
 // último pedido/resposta). Também lê a conversa para a tela "só leitura".
 // Só lê arquivos; segredos óbvios sêo mascarados antes de sair.
@@ -157,7 +157,7 @@ export async function lerProcessos(d: DepsPainel, pids: number[]): Promise<Recor
 export interface Origem {
   /** 'fisica' = você num terminal; 'agente' = aberta por serviço, timer, bot ou outra sessêo. */
   tipo: 'fisica' | 'agente' | 'desconhecida';
-  /** Quem abriu/controla, em português: "você no terminal (pts/3)", "timer finviral-diario", "inemaccbot"… */
+  /** Quem abriu/controla, em português: "você no terminal (pts/3)", "timer finviral-diario", "ARCKHÉccbot"… */
   quem: string;
   unidade: string | null;
   /** Processos pais, do mais perto ao mais longe (comando curto). */
@@ -165,7 +165,7 @@ export interface Origem {
 }
 
 const UNIDADES: Record<string, string> = {
-  'openpcbotv3.service': 'bot v3 (Telegram)', 'inemaccbot.service': 'inemaccbot (fila de execuçêo)',
+  'openpcbotv3.service': 'bot v3 (Telegram)', 'ARCKHÉccbot.service': 'ARCKHÉccbot (fila de execuçêo)',
   'continua.service': 'vigia continua', 'longrun-vigia.service': 'vigia de execuçêo longa',
 };
 

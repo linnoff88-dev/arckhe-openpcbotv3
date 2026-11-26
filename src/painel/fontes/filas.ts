@@ -111,7 +111,7 @@ export function coletarFilas(d: DepsPainel): Fila[] {
     filas.push(montar(chave, nome, cam, quem, it ?? [], it ? null : 'arquivo da fila nêo encontrado ou ilegível'));
   };
   json('r7ex', 'r7ex / reels (vários canais)', c.filaR7ex, 'timer fila-lives7: 9, 11, 13, 15, 17, 19 e 21 h');
-  json('espanhol', 'Inema Espanhol', c.filaEspanhol, 'timer fila-espanhol: de 2 em 2 h, 6–20 h');
+  json('espanhol', 'ARCKHÉ Espanhol', c.filaEspanhol, 'timer fila-espanhol: de 2 em 2 h, 6–20 h');
   json('cidades', 'Cidades (timelapse)', c.filaCidades, 'timer fila-cidades: 9, 15 e 21 h');
   json('lives11', 'lives11 → Metricool', c.filaLives11, 'timer metricool-lives11: seg–sex 11:45 e 16:45');
   let t: string | null = null;

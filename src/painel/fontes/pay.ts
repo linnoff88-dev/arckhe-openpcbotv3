@@ -1,6 +1,6 @@
 // Pay e bancos (Nei, 14/11/2026): robôs de pagamento (hoje: PIX do Nubank na VPS1).
 // Quem coleta é o pay-monitor (~/projetos/wifi/pay-monitor, timer a cada 10 min, SSH só leitura),
-// que grava ~/.local/share/inema/pay.json. Aqui só leitura. Arquivo com mais de 30 min = monitor parado.
+// que grava ~/.local/share/ARCKHÉ/pay.json. Aqui só leitura. Arquivo com mais de 30 min = monitor parado.
 import type { DepsPainel } from '../tipos.js';
 import { corta, lerJson } from '../util.js';
 
@@ -36,7 +36,7 @@ export function normalizarPay(b: { atualizado?: unknown; robos?: unknown } | nul
 
 export function coletarPay(d: DepsPainel): { dados: DadosPay; ausentes: string[] } {
   const b = lerJson<{ atualizado?: unknown; robos?: unknown }>(d.caminhos.pay);
-  if (!b || typeof b !== 'object') return { ausentes: ['~/.local/share/inema/pay.json (pay-monitor)'], dados: normalizarPay(null, d.agora()) };
+  if (!b || typeof b !== 'object') return { ausentes: ['~/.local/share/ARCKHÉ/pay.json (pay-monitor)'], dados: normalizarPay(null, d.agora()) };
   return { ausentes: [], dados: normalizarPay(b, d.agora()) };
 }
 

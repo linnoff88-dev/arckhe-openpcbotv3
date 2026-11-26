@@ -22,14 +22,14 @@ Acesso sem ingestêo = o bot lê seu e-mail quando você manda, e esquece depois
 cd ~/projetos/openpcbotv3 && npm run doctor
 ```
 
-Validaçêo real em 2026-09-17: Gmail e Calendar conectados para `inematds`,
+Validaçêo real em 2026-09-17: Gmail e Calendar conectados para `linnoff88-dev`,
 `nei2014` e `nei2024`. Os seis tokens têm refresh token e permissêo 600, fora do repo.
 Identidade confirmada pelas APIs. Em cada conta foram testados leitura, busca, corpo
 de mensagem, rascunho temporário e marcar-lida; o rascunho foi removido sem envio.
 Calendar: listagem de calendários/eventos, freebusy e criar/ler/alterar/excluir evento
 sem convidados, com exclusêo confirmada. Nenhum e-mail real foi enviado.
 
-Fusos das agendas primárias: `inematds` e `nei2014` = `America/Sao_Paulo`;
+Fusos das agendas primárias: `linnoff88-dev` e `nei2014` = `America/Sao_Paulo`;
 `nei2024` = `UTC`. O conector cria eventos com `TZ_BOT` (default `America/Sao_Paulo`).
 O CLI Gmail implementa envio, mas nêo resposta em thread, anexos, rascunhos ou gestêo
 de labels como comandos; os testes de rascunho usaram diretamente a API autenticada.
@@ -55,11 +55,11 @@ Adicionar a quarta conta depois custa um comando.
 
 ### 1.1 Reaproveitar a credencial existente
 
-O projeto é `inema-tds-459114`. `~/.config/google/credentials.json` já contém o mesmo
+O projeto é `ARCKHÉ-tds-459114`. `~/.config/google/credentials.json` já contém o mesmo
 OAuth Desktop Client de `~/.config/gws/client_secret.json`; nêo criar outro projeto ou
 client. Credenciais e tokens ficam fora do repo (arquivos 600, pasta 700).
 A tela de consentimento observada ainda exibia `openpcbot`; o nome pretendido é
-`INEMA openpcbot`. O app está em teste; se o Google expirar o refresh token, repetir o
+`ARCKHÉ openpcbot`. O app está em teste; se o Google expirar o refresh token, repetir o
 OAuth da conta. A publicaçêo do app nêo foi alterada durante esta configuraçêo.
 
 ### 1.2 Declarar as contas
@@ -69,7 +69,7 @@ Um arquivo, um alias por conta. O alias é como você chama a conta nos comandos
 ```bash
 cat > ~/.config/google/contas.json <<'JSON'
 {
-  "inematds": "inematds@gmail.com",
+  "linnoff88-dev": "linnoff88-dev@gmail.com",
   "nei2014": "nei.maldaner2014@gmail.com",
   "nei2024": "nei.maldaner2024@gmail.com"
 }
@@ -77,7 +77,7 @@ JSON
 chmod 600 ~/.config/google/contas.json
 ```
 
-A primeira do arquivo é a padrêo. Para fixar outra: `GOOGLE_CONTA_PADRAO=inematds` no `.env` do v3.
+A primeira do arquivo é a padrêo. Para fixar outra: `GOOGLE_CONTA_PADRAO=linnoff88-dev` no `.env` do v3.
 
 ### 1.3 Autenticar cada conta
 
@@ -86,7 +86,7 @@ Uma vez por conta. O comando imprime uma URL: abra no navegador **logado naquela
 ```bash
 cd ~/projetos/openpcbotv3/conectores/google
 python3 gmail.py --conta nei2014  auth
-python3 gmail.py --conta inematds    auth
+python3 gmail.py --conta linnoff88-dev    auth
 python3 gmail.py --conta nei2024 auth
 ```
 
@@ -101,8 +101,8 @@ Gera `~/.config/google/token_gmail_<alias>.json`. O token se renova sozinho enqu
 python3 gmail.py --conta todas    list --nao-lidas          # caixa de entrada das 3
 python3 gmail.py --conta todas    recentes --horas 6        # o que chegou (é o que a ingestêo lê)
 python3 gmail.py --conta nei2014  buscar "fatura vencimento"
-python3 gmail.py --conta inematds    ler <id>                  # corpo da mensagem
-python3 gmail.py --conta inematds    enviar --para a@b.com --assunto "Oi" --texto "..."
+python3 gmail.py --conta linnoff88-dev    ler <id>                  # corpo da mensagem
+python3 gmail.py --conta linnoff88-dev    enviar --para a@b.com --assunto "Oi" --texto "..."
 python3 gmail.py contas                                     # o que está configurado
 ```
 
@@ -130,7 +130,7 @@ Mesma credencial, mesmo `contas.json`. Só o consentimento é separado, porque o
 ```bash
 cd ~/projetos/openpcbotv3/conectores/google
 python3 gcal.py --conta nei2014  auth
-python3 gcal.py --conta inematds    auth
+python3 gcal.py --conta linnoff88-dev    auth
 python3 gcal.py --conta nei2024 auth
 ```
 
@@ -138,8 +138,8 @@ Uso:
 
 ```bash
 python3 gcal.py list --all --days 14          # agrega TODAS as agendas, ordenado por hora
-python3 gcal.py --conta inematds list --days 7
-python3 gcal.py --conta inematds create --title "Call com Paulo" --date 2026-09-10 --time 14:00 --duration 45 --meet
+python3 gcal.py --conta linnoff88-dev list --days 7
+python3 gcal.py --conta linnoff88-dev create --title "Call com Paulo" --date 2026-09-10 --time 14:00 --duration 45 --meet
 python3 gcal.py --conta nei2014 freebusy --date 2026-09-10
 ```
 
@@ -174,7 +174,7 @@ Sem mudar isso, observar grupo nêo funciona.
 No **@BotFather**:
 
 ```
-/mybots → @inemav3bot → Bot Settings → Group Privacy → Turn off
+/mybots → @ARCKHÉv3bot → Bot Settings → Group Privacy → Turn off
 ```
 
 Depois **remova e adicione o bot de volta** em cada grupo. A configuraçêo só vale a partir

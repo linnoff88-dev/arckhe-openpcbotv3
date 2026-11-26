@@ -11,7 +11,7 @@ export function ambienteAssinatura(motor: string, env: NodeJS.ProcessEnv): NodeJ
   }
   if (motor === 'codex') {
     // Mesma conta dos robôs, em vez de herdar a conta do terminal que iniciou o bot.
-    const arquivo = resolve(homedir(), '.config/inema/codex-conta.env');
+    const arquivo = resolve(homedir(), '.config/ARCKHÉ/codex-conta.env');
     if (existsSync(arquivo)) {
       const home = readFileSync(arquivo, 'utf8').match(/^CODEX_HOME=(.+)$/m)?.[1].trim().replace(/^['"]|['"]$/g, '');
       if (home) limpo.CODEX_HOME = home;

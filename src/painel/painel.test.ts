@@ -39,9 +39,9 @@ afterAll(() => fecharAccbot());
 describe('agregador', () => {
   it('com TODAS as fontes ausentes nêo quebra e nêo inventa alerta de fonte ausente', async () => {
     const p = await montarPainel(deps());
-    expect(Object.keys(p.grupos).sort()).toEqual(['apis', 'bots', 'creditos', 'escada', 'esperando', 'inemaccbot', 'inemapro', 'maquina', 'pay', 'portal', 'producao', 'publicacao', 'radar', 'sites', 'tendencias', 'terminais', 'v2', 'v3', 'vagas', 'vps']);
+    expect(Object.keys(p.grupos).sort()).toEqual(['apis', 'bots', 'creditos', 'escada', 'esperando', 'ARCKHÉccbot', 'ARCKHÉpro', 'maquina', 'pay', 'portal', 'producao', 'publicacao', 'radar', 'sites', 'tendencias', 'terminais', 'v2', 'v3', 'vagas', 'vps']);
     for (const g of Object.values(p.grupos)) { expect(g.ok).toBe(true); expect(typeof g.gerado_em).toBe('number'); }
-    expect(p.grupos.bots.ausentes).toContain('inemaccbot.db');
+    expect(p.grupos.bots.ausentes).toContain('ARCKHÉccbot.db');
     expect(p.grupos.producao.ausentes).toContain('rodadas.jsonl');
     expect(p.grupos.vagas.ausentes).toContain('vagas.json');
     const deFonteAusente = p.alertas.filter((a) => ['bots', 'producao', 'publicacao', 'sites', 'terminais', 'creditos'].includes(a.grupo));
@@ -117,11 +117,11 @@ function gruposBase(): GruposColetados {
   const g = (dados: unknown) => ({ ok: true, gerado_em: AGORA, dados }) as never;
   return {
     maquina: g({ memoria: { total_gb: 119, disponivel_gb: 50, swap_usado_gb: 0 }, carga: null, disco: { total_gb: 4000, livre_gb: 800, usado_pct: 80 }, boot_em: AGORA - 86400, reinicios: { em: [] }, gpu_oom: { ultimas_24h: 3, ultima_hora: 0, ultima_em: AGORA - 7200 } }),
-    bots: g({ v3: { falhas_24h: [] }, inemaccbot: { falhas_24h: [] }, servicos: { openpcbotv3: 'active', inemaccbot: 'active', openpcbot: 'desconhecido' } }),
+    bots: g({ v3: { falhas_24h: [] }, ARCKHÉccbot: { falhas_24h: [] }, servicos: { openpcbotv3: 'active', ARCKHÉccbot: 'active', openpcbot: 'desconhecido' } }),
     producao: g({ hoje: [], presas: [], falhas: [], esperas: [], timers: [] }),
     publicacao: g({ filas: [] }),
     creditos: g({ claude: { limites: [{ nome: 'Semana (todos)', pct: 50, reset_em: null }] }, codex: null, custo_hoje: [], avisos: [] }),
-    sites: g({ sites: [{ url: 'https://inema.club', ok: true }] }),
+    sites: g({ sites: [{ url: 'https://ARCKHÉ AI', ok: true }] }),
     terminais: g({ vivos: [], interrompidos: [] }),
     vps: g({ vps: [], medindo: false }),
     apis: g({ hoje: [], semana: [], apis: [], avisos: [] }),
@@ -136,20 +136,20 @@ describe('regras de alerta', () => {
   it('cada limite dispara com chave estável', () => {
     const g = gruposBase() as unknown as Record<string, { dados: Record<string, unknown> }>;
     Object.assign(g.maquina.dados, { disco: { usado_pct: 93, livre_gb: 289 }, memoria: { disponivel_gb: 8, total_gb: 119 }, boot_em: AGORA - 3600, gpu_oom: { ultimas_24h: 5, ultima_hora: 2, ultima_em: AGORA - 60 } });
-    g.bots.dados.servicos = { openpcbotv3: 'active', inemaccbot: 'inactive' };
+    g.bots.dados.servicos = { openpcbotv3: 'active', ARCKHÉccbot: 'inactive' };
     g.bots.dados.v3 = { falhas_24h: [{ id: 7, tarefa: 'cli', fila: 'agente', quando: AGORA - 60, erro: 'x' }] };
     g.producao.dados.presas = [{ unidade: 'finviral', inicio: AGORA - 6000, presa: true, aberta_min: 100 }];
     g.producao.dados.falhas = [{ unidade: 'clima', edicao: 'e9', fim: AGORA - 100, resultado: 'falhou' }];
     g.publicacao.dados.filas = [{ nome: 'r7ex', erros_recentes: [{ id: 'z', nome: 'Z', erro: 'e' }] }];
-    g.sites.dados.sites = [{ url: 'https://inema.vip', ok: false, erro: 'HTTP 502' }];
+    g.sites.dados.sites = [{ url: 'https://ARCKHÉ.vip', ok: false, erro: 'HTTP 502' }];
     g.creditos.dados.claude = { limites: [{ nome: 'Semana (todos)', pct: 85 }] };
     g.apis.dados.avisos = lerAvisos([{ titulo: 'OAuth YouTube: conferir', ate: '2026-11-11' }], AGORA);
     g.terminais.dados.interrompidos = [{ session_id: 's1', projeto: 'wifi' }];
     const chaves = avaliarAlertas(g as unknown as GruposColetados, AGORA).map((a) => a.chave).sort();
     expect(chaves).toEqual([
       'disco:raiz', 'fila-erro:r7ex:z', 'gpu:oom', 'job-falhou:v3:7', 'limite-claude:Semana (todos)', 'manual:OAuth YouTube: conferir',
-      'memoria:baixa', `reinicio:${AGORA - 3600}`, 'rodada-falhou:clima:e9', `rodada-presa:finviral:${AGORA - 6000}`, 'servico:inemaccbot',
-      'site-fora:inema.vip', 'terminal-interrompido:s1',
+      'memoria:baixa', `reinicio:${AGORA - 3600}`, 'rodada-falhou:clima:e9', `rodada-presa:finviral:${AGORA - 6000}`, 'servico:ARCKHÉccbot',
+      'site-fora:ARCKHÉ.vip', 'terminal-interrompido:s1',
     ].sort());
     // Chave sem número que varia: a mesma condiçêo com outro valor dá a mesma chave.
     (g.maquina.dados.disco as { usado_pct: number }).usado_pct = 95;
@@ -218,10 +218,10 @@ describe('POST /api/vagas', () => {
   });
 });
 
-describe('inemaccbot.db', () => {
+describe('ARCKHÉccbot.db', () => {
   it('aberto SÓ leitura: escrita falha e arquivo inexistente nêo é criado', () => {
     const dir = mkdtempSync(join(tmpdir(), 'painel-accbot-'));
-    const arq = join(dir, 'inemaccbot.db');
+    const arq = join(dir, 'ARCKHÉccbot.db');
     const w = new Database(arq);
     w.exec("CREATE TABLE jobs (id INTEGER PRIMARY KEY, fila TEXT, tarefa TEXT, status TEXT, erro TEXT, criado_em INTEGER, terminado_em INTEGER); INSERT INTO jobs VALUES (1,'render','reel','failed','boom'," + (AGORA - 60) + ",NULL)");
     w.close();
@@ -249,7 +249,7 @@ describe('pequenos parsers e a tela', () => {
   it('JS do cliente compila e o HTML tem os 9 grupos', () => {
     expect(() => new Function(PAINEL_JS)).not.toThrow();
     expect(PAINEL_JS).not.toMatch(/token=/);
-    for (const g of ['esperando', 'maquina', 'v3', 'inemaccbot', 'v2', 'producao', 'publicacao', 'creditos', 'apis', 'vps', 'sites', 'vagas', 'radar', 'escada', 'tendencias', 'pay', 'inemapro', 'portal', 'terminais']) expect(PAINEL_HTML).toContain(`id="t-${g}"`);
+    for (const g of ['esperando', 'maquina', 'v3', 'ARCKHÉccbot', 'v2', 'producao', 'publicacao', 'creditos', 'apis', 'vps', 'sites', 'vagas', 'radar', 'escada', 'tendencias', 'pay', 'ARCKHÉpro', 'portal', 'terminais']) expect(PAINEL_HTML).toContain(`id="t-${g}"`);
   });
 });
 

@@ -1,4 +1,4 @@
-// Migrations versionadas com checksum (portado do inemaccbot). O boot RECUSA
+// Migrations versionadas com checksum (portado do ARCKHÉccbot). O boot RECUSA
 // subir se o SQL de uma migration já aplicada mudou — divergência silenciosa
 // de schema é a pior classe de bug num sistema que guarda estado.
 import { createHash } from 'node:crypto';

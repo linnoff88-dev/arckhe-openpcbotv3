@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { argumentosCodex } from '../fila/runner-codex.js';
 import { ehNivel, nivel, resolverModelo } from './modelos.js';
 
-const CHAVES = ['INEMA_CLAUDE_SUPER', 'INEMA_CLAUDE_TOPO', 'INEMA_CLAUDE_TOPO_EFFORT',
-  'INEMA_CLAUDE_EXECUTOR', 'INEMA_CLAUDE_EXECUTOR_EFFORT', 'INEMA_CODEX_MENOR', 'INEMA_OLLAMA_MENOR', 'INEMA_OLLAMA_TOPO'];
+const CHAVES = ['ARCKHÉ_CLAUDE_SUPER', 'ARCKHÉ_CLAUDE_TOPO', 'ARCKHÉ_CLAUDE_TOPO_EFFORT',
+  'ARCKHÉ_CLAUDE_EXECUTOR', 'ARCKHÉ_CLAUDE_EXECUTOR_EFFORT', 'ARCKHÉ_CODEX_MENOR', 'ARCKHÉ_OLLAMA_MENOR', 'ARCKHÉ_OLLAMA_TOPO'];
 const antes = Object.fromEntries(CHAVES.map((k) => [k, process.env[k]]));
 
 afterEach(() => {
@@ -21,21 +21,21 @@ describe('níveis centrais', () => {
   });
 
   it('lê modelo e esforço por motor (env vence o arquivo)', () => {
-    process.env.INEMA_CLAUDE_EXECUTOR = 'claude-x';
-    process.env.INEMA_CLAUDE_EXECUTOR_EFFORT = 'low';
+    process.env.ARCKHÉ_CLAUDE_EXECUTOR = 'claude-x';
+    process.env.ARCKHÉ_CLAUDE_EXECUTOR_EFFORT = 'low';
     expect(nivel('claude', 'executor')).toEqual({ modelo: 'claude-x', esforco: 'low' });
     expect(resolverModelo('executor')).toBe('claude-x');
     expect(resolverModelo('claude-opus-5-5')).toBe('claude-opus-5-5');
   });
 
   it('super vazio herda o topo (modelo e esforço)', () => {
-    // INEMA_OLLAMA_SUPER fica vazio no arquivo central de propósito (Ollama nêo tem super próprio)
-    process.env.INEMA_OLLAMA_TOPO = 'q-topo';
+    // ARCKHÉ_OLLAMA_SUPER fica vazio no arquivo central de propósito (Ollama nêo tem super próprio)
+    process.env.ARCKHÉ_OLLAMA_TOPO = 'q-topo';
     expect(nivel('ollama', 'super').modelo).toBe('q-topo');
   });
 
   it('codex: nível vira --model do central quando nêo há mapa', () => {
-    process.env.INEMA_CODEX_MENOR = 'gpt-teste';
+    process.env.ARCKHÉ_CODEX_MENOR = 'gpt-teste';
     const args = argumentosCodex({ prompt: 'p', perfil: { motor: 'codex', modelo: 'menor', esforco: 'low' } } as never, {});
     expect(args.join(' ')).toContain('--model gpt-teste');
   });

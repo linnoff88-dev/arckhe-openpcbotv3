@@ -30,7 +30,7 @@ export interface GruposColetados {
   vps: Grupo<D<typeof coletarVps>>;
   apis: Grupo<D<typeof coletarApis>>;
   pay?: Grupo<DadosPay>;
-  inemapro?: Grupo<DadosUso>;
+  ARCKHÉpro?: Grupo<DadosUso>;
 }
 
 export const LIMITES = { discoPct: 90, memoriaGb: 10, reinicioH: 6, limitePct: 80 };
@@ -69,12 +69,12 @@ export const REGRAS: Regra[] = [
     return b && agora - b < LIMITES.reinicioH * 3600 ? [{ chave: `reinicio:${b}`, nivel: 'aviso', texto: `A máquina reiniciou às ${hora(b)}` }] : [];
   } },
   // Um quadro por bot (11/11): cada regra cai no quadro do seu bot; as chaves nêo mudaram.
-  ...([['openpcbotv3', 'v3'], ['inemaccbot', 'inemaccbot'], ['openpcbot', 'v2']] as const).map(([svc, grupo]): Regra => ({ id: `servico-${grupo}`, grupo, avaliar: (g) => {
+  ...([['openpcbotv3', 'v3'], ['ARCKHÉccbot', 'ARCKHÉccbot'], ['openpcbot', 'v2']] as const).map(([svc, grupo]): Regra => ({ id: `servico-${grupo}`, grupo, avaliar: (g) => {
     const st = g.bots.dados?.servicos?.[svc];
     return st && st !== 'active' && st !== 'desconhecido' ? [{ chave: `servico:${svc}`, nivel: 'erro' as const, texto: `Serviço ${svc} está ${st}` }] : [];
   } })),
-  ...([['v3', 'v3'], ['inemaccbot', 'inemaccbot']] as const).map(([bot, grupo]): Regra => ({ id: `job-falhou-${grupo}`, grupo, avaliar: (g) => {
-    const l: Falha[] = (bot === 'v3' ? g.bots.dados?.v3?.falhas_24h : g.bots.dados?.inemaccbot?.falhas_24h) ?? [];
+  ...([['v3', 'v3'], ['ARCKHÉccbot', 'ARCKHÉccbot']] as const).map(([bot, grupo]): Regra => ({ id: `job-falhou-${grupo}`, grupo, avaliar: (g) => {
+    const l: Falha[] = (bot === 'v3' ? g.bots.dados?.v3?.falhas_24h : g.bots.dados?.ARCKHÉccbot?.falhas_24h) ?? [];
     return l.map((j) => ({ chave: `job-falhou:${bot}:${j.id}`, nivel: 'erro' as const, texto: `${bot}: job #${j.id} (${j.tarefa}) falhou às ${hora(j.quando)}` }));
   } })),
   { id: 'rodada-falhou', grupo: 'producao', avaliar: (g) => (g.producao.dados?.falhas ?? [])
@@ -117,8 +117,8 @@ export const REGRAS: Regra[] = [
   }) },
   // Pay e bancos (Nei, 14/11): robô de pagamento parado é sempre erro.
   { id: 'pay', grupo: 'pay', avaliar: (g) => alertasPay(g.pay?.dados) },
-  // INEMA.PRO (Nei, 14/11): rotina do cron com erro ou uso-inema parado.
-  { id: 'inemapro', grupo: 'inemapro', avaliar: (g) => alertasUso(g.inemapro?.dados) },
+  // ARCKHÉ.PRO (Nei, 14/11): rotina do cron com erro ou uso-ARCKHÉ parado.
+  { id: 'ARCKHÉpro', grupo: 'ARCKHÉpro', avaliar: (g) => alertasUso(g.ARCKHÉpro?.dados) },
   { id: 'terminal-interrompido', grupo: 'terminais', avaliar: (g) => (g.terminais.dados?.interrompidos ?? [])
     .map((t) => ({ chave: `terminal-interrompido:${t.session_id}`, nivel: 'aviso' as const, texto: `Terminal interrompido em ${t.projeto}` })) },
 ];

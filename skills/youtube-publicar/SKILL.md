@@ -13,7 +13,7 @@ Duas rotas. **As duas começam igual**: gerar título, descriçêo, tags e thumb
 | "publica (direto) no YouTube", "sobe agora", "agenda pra <data>" | **Direto** → `yt-pubx publicar` |
 | "coloca na fila do lives1 / livesN / livesx", "deixa na fila" | **Fila** → `enfileira.py` (pasta `imports/` da instância) |
 
-Canal padrêo: **lives1** (INEMA TDS). Outro só se o usuário disser (`livesN`).
+Canal padrêo: **lives1** (ARCKHÉ TDS). Outro só se o usuário disser (`livesN`).
 Lista: `~/projetos/yt-pubx/yt-pubx canais`. "livesx" sem número = lives1.
 
 ## Passo 1 — gerar e conferir (sempre)

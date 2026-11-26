@@ -1,5 +1,5 @@
 // Quadro "Outras APIs" (Nei, 10/11/2026: "outro card com outras apis"): o uso medido pelo v3 (chamadas_llm, hoje e 7 dias)
-// e a lista de APIs com o que está liberado, de ~/.config/inema/painel-apis.json (editável; espelha as regras do CLAUDE.md).
+// e a lista de APIs com o que está liberado, de ~/.config/ARCKHÉ/painel-apis.json (editável; espelha as regras do CLAUDE.md).
 // Nêo chama API nenhuma: saldo de serviço externo só entra se alguém gravar no arquivo.
 import type { DepsPainel } from '../tipos.js';
 import { inicioDoDia, lerJson } from '../util.js';

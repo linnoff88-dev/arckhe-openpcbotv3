@@ -1,4 +1,4 @@
-// Assumir (em teste): só com PAINEL_ASSUMIR=1, só teclas da lista, texto + Enter pelo tmux "inema".
+// Assumir (em teste): só com PAINEL_ASSUMIR=1, só teclas da lista, texto + Enter pelo tmux "ARCKHÉ".
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -29,8 +29,8 @@ describe('assumir', () => {
     const ch: string[][] = [];
     const d = deps(ch);
     expect((await enviarAoPane(d, '%3', JSON.stringify({ texto: 'rm -rf; echo $HOME' }), 't', 'abcdefgh')).status).toBe(200);
-    expect(ch[0]).toEqual(['tmux', '-L', 'inema', 'send-keys', '-t', '%3', '-l', '--', 'rm -rf; echo $HOME']);
-    expect(ch[1]).toEqual(['tmux', '-L', 'inema', 'send-keys', '-t', '%3', 'Enter']);
+    expect(ch[0]).toEqual(['tmux', '-L', 'ARCKHÉ', 'send-keys', '-t', '%3', '-l', '--', 'rm -rf; echo $HOME']);
+    expect(ch[1]).toEqual(['tmux', '-L', 'ARCKHÉ', 'send-keys', '-t', '%3', 'Enter']);
     expect((await enviarAoPane(d, '%3', JSON.stringify({ tecla: 'C-d' }), 't', 'abcdefgh')).status).toBe(400);
     expect((await enviarAoPane(d, '%3', JSON.stringify({ tecla: 'Escape' }), 't', 'abcdefgh')).status).toBe(200);
   });

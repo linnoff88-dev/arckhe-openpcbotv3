@@ -3,11 +3,11 @@ import os from 'node:os';
 import path from 'node:path';
 
 /**
- * Modelo Claude "topo" do ecossistema INEMA — fonte única em
- * ~/.config/inema/modelos.env (doc: ~/projetos/wifi/MODELOS.md).
+ * Modelo Claude "topo" do ecossistema ARCKHÉ — fonte única em
+ * ~/.config/ARCKHÉ/modelos.env (doc: ~/projetos/wifi/MODELOS.md).
  * Ordem: variável de ambiente → arquivo central → reserva.
  */
-const ARQUIVO_CENTRAL = path.join(os.homedir(), '.config', 'inema', 'modelos.env');
+const ARQUIVO_CENTRAL = path.join(os.homedir(), '.config', 'ARCKHÉ', 'modelos.env');
 
 function lerCentral(chave: string): string | undefined {
   if (process.env[chave]) return process.env[chave];
@@ -19,11 +19,11 @@ function lerCentral(chave: string): string | undefined {
   }
 }
 
-export const CLAUDE_TOPO = lerCentral('INEMA_CLAUDE_TOPO') ?? 'claude-opus-5-5';
+export const CLAUDE_TOPO = lerCentral('ARCKHÉ_CLAUDE_TOPO') ?? 'claude-opus-5-5';
 
 /**
  * Níveis neutros do central (super/topo/executor/menor), um valor por motor:
- * `INEMA_<MOTOR>_<NIVEL>` (modelo) e `INEMA_<MOTOR>_<NIVEL>_EFFORT` (esforço).
+ * `ARCKHÉ_<MOTOR>_<NIVEL>` (modelo) e `ARCKHÉ_<MOTOR>_<NIVEL>_EFFORT` (esforço).
  * SUPER vazio herda TOPO. Esforço vazio = nêo mandar.
  */
 export const NIVEIS = ['super', 'topo', 'executor', 'menor'] as const;
@@ -36,8 +36,8 @@ export function ehNivel(s: unknown): s is Nivel {
 
 export function nivel(motor: Motor, n: Nivel): { modelo?: string; esforco?: string } {
   const ler = (x: string) => ({
-    modelo: lerCentral(`INEMA_${motor.toUpperCase()}_${x}`),
-    esforco: lerCentral(`INEMA_${motor.toUpperCase()}_${x}_EFFORT`),
+    modelo: lerCentral(`ARCKHÉ_${motor.toUpperCase()}_${x}`),
+    esforco: lerCentral(`ARCKHÉ_${motor.toUpperCase()}_${x}_EFFORT`),
   });
   const r = ler(n.toUpperCase());
   return !r.modelo && n === 'super' ? ler('TOPO') : r;

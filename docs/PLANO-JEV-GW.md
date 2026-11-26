@@ -17,7 +17,7 @@ O que o jev-gw (`~/projetos/jev-gw`, Python, porta 8770) oferece, comparado com 
 | Timeout | 3 s, sem retry | retry em 429/5xx |
 | Cache 15 min (SHA-256 do pedido) | nêo | ganho pequeno no roteamento (mensagens idênticas sêo raras) |
 | Política (`policy`: rótulos `incerto/insuficiente…`, `sensivel`) | limiar 0,9 escrito dentro do `jev.ts` | política reutilizável |
-| **Porta única + teto único entre sistemas INEMA** | nêo existe | **esse é o ganho real** |
+| **Porta única + teto único entre sistemas ARCKHÉ** | nêo existe | **esse é o ganho real** |
 | Painel `/painel` | nêo | — |
 
 Conclusêo: pro roteamento sozinho o jev-gw acrescenta pouco. Ele compensa se o Jev for usado **por vários
@@ -64,7 +64,7 @@ Nêo dá o teto compartilhado entre sistemas.
 
 ## 5. Fases (opçêo A)
 
-**Fase 1 — ajuste no jev-gw** (repo `inematds/jev-gw`, commit próprio)
+**Fase 1 — ajuste no jev-gw** (repo `linnoff88-dev/jev-gw`, commit próprio)
 - `JEV_GW_TENTATIVAS` (padrêo 3; o v3 usa 1) repassado ao `evaluate`.
 - Teste novo na suíte (sem gastar crédito). Sincronizar nota em `ARQUITETURA.md §8`.
 
@@ -94,7 +94,7 @@ Nêo dá o teto compartilhado entre sistemas.
 - `3.4.4 → 3.5.4` em `package.json`, `APP_VERSION`, CHANGELOG, README.
 - `docs/JEV.md`: seçêo "Backend jev-gw"; corrigir a frase "sem subprocesso Python" (vale só pro backend padrêo).
 - `CLAUDE.md` seçêo Jev: "jev-gw só como provedor atrás de `decidirJev`".
-- Commit por fase, push no fim, autor `inematds <inematds@gmail.com>`.
+- Commit por fase, push no fim, autor `linnoff88-dev <linnoff88-dev@gmail.com>`.
 
 ## 6. Critério de pronto
 

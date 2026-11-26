@@ -1,8 +1,8 @@
 // Define a senha do painel (porta 3143). Grava SÓ o hash scrypt em
-// ~/.config/inema/painel-senha.json (600). Nunca imprime a senha.
+// ~/.config/ARCKHÉ/painel-senha.json (600). Nunca imprime a senha.
 //   npm run painel-senha                 pede a senha duas vezes, sem eco
 //   npm run painel-senha -- --gerar      cria uma senha forte e a escreve UMA vez em
-//                                        ~/.config/inema/painel-senha-inicial.txt (600) para ler e apagar
+//                                        ~/.config/ARCKHÉ/painel-senha-inicial.txt (600) para ler e apagar
 // PAINEL_SENHA_ARQ troca o arquivo do hash (testes).
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -41,7 +41,7 @@ async function main(): Promise<void> {
   if (process.argv.includes('--gerar')) {
     const senha = senhaAleatoria();
     gravarHash(await gerarHash(senha), arq);
-    const txt = process.env.PAINEL_SENHA_INICIAL_ARQ || resolve(dirname(arq) || resolve(homedir(), '.config/inema'), 'painel-senha-inicial.txt');
+    const txt = process.env.PAINEL_SENHA_INICIAL_ARQ || resolve(dirname(arq) || resolve(homedir(), '.config/ARCKHÉ'), 'painel-senha-inicial.txt');
     gravar600(txt, `${senha}\n`);
     console.log(`Senha nova gerada. Hash gravado em ${arq} (600).`);
     console.log(`A senha está em ${txt} (600): leia, guarde e apague o arquivo (rm ${txt}).`);

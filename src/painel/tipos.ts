@@ -27,8 +27,8 @@ export interface Caminhos {
   claudeProjetos: string;
   terminaisEstado: string;
   pendencias: string;
-  inemaccbotDb: string;
-  inemaccbotFilas: string;
+  ARCKHÉccbotDb: string;
+  ARCKHÉccbotFilas: string;
   estadoTelegram: string;
   vpsInventario: string;
   sshDir: string;
@@ -44,39 +44,39 @@ export interface Caminhos {
 export function caminhosPadrao(home = homedir(), raizBot = process.cwd()): Caminhos {
   const h = (p: string) => resolve(home, p);
   return {
-    rodadas: h('.local/share/inema/rodadas.jsonl'),
+    rodadas: h('.local/share/ARCKHÉ/rodadas.jsonl'),
     continua: h('projetos/wifi/continua/estado.json'),
     ytHistorico: h('.local/share/yt-pubx/historico.jsonl'),
     filaEspanhol: h('projetos/wifi/fila-espanhol/fila.json'),
     filaCidades: h('projetos/wifi/fila-cidades/fila.json'),
     filaR7ex: h('projetos/r7ex/fila/fila.json'),
     filaLives11: h('projetos/metricool-pub2/lives11/fila.json'),
-    filaAventuras: h('projetos/aventurasinemavideo/privado/fila_publicar.txt'),
+    filaAventuras: h('projetos/aventurasARCKHÉvideo/privado/fila_publicar.txt'),
     raizProjetos: h('projetos'),
     ccLimites: `/tmp/cc_limits_${process.getuid?.() ?? 1000}.json`,
     codexSessoes: h('.codex-2/sessions'),
-    avisos: h('.config/inema/painel-avisos.json'),
-    sites: h('.config/inema/painel-sites.json'),
+    avisos: h('.config/ARCKHÉ/painel-avisos.json'),
+    sites: h('.config/ARCKHÉ/painel-sites.json'),
     // Mesmo override do comando `vagas` (VAGAS_ARQ troca o arquivo).
-    vagasJson: process.env.VAGAS_ARQ || h('.config/inema/vagas.json'),
+    vagasJson: process.env.VAGAS_ARQ || h('.config/ARCKHÉ/vagas.json'),
     scriptFilaVaga: h('projetos/wifi/scripts/fila-vaga'),
     scriptVagas: h('projetos/wifi/scripts/vagas'),
     scriptTerminais: h('projetos/wifi/scripts/terminais'),
     claudeProjetos: h('.claude/projects'),
-    terminaisEstado: resolve(process.env.TERMINAIS_DIR || h('.local/share/inema/terminais'), 'estado'),
+    terminaisEstado: resolve(process.env.TERMINAIS_DIR || h('.local/share/ARCKHÉ/terminais'), 'estado'),
     pendencias: h('projetos/wifi/pendencias.md'),
-    inemaccbotDb: h('projetos/inemaccbot/inemaccbot.db'),
-    inemaccbotFilas: h('projetos/inemaccbot/src/fila/filas.ts'),
+    ARCKHÉccbotDb: h('projetos/ARCKHÉccbot/ARCKHÉccbot.db'),
+    ARCKHÉccbotFilas: h('projetos/ARCKHÉccbot/src/fila/filas.ts'),
     estadoTelegram: resolve(raizBot, 'store/painel-avisados.json'),
     vpsInventario: h('projetos/ccdashboard/telemetria/painel/vps.json'),
     sshDir: h('.ssh'),
-    apisLista: h('.config/inema/painel-apis.json'),
+    apisLista: h('.config/ARCKHÉ/painel-apis.json'),
     v2Db: h('projetos/openpcbotv2/store/openpcbot.db'),
     escada: h('.local/share/minha-escada/escada.json'),
     bombando: process.env.BOMBANDO_DIR || h('projetos/youtube-bombando/painel'),
     oportunidades: process.env.OPORTUNIDADES_JSON || h('projetos/wifi/radar-oportunidades/painel.json'),
-    pay: process.env.PAY_JSON || h('.local/share/inema/pay.json'),
-    uso: process.env.USO_INEMA_JSON || h('.local/share/inema/uso-inema.json'),
+    pay: process.env.PAY_JSON || h('.local/share/ARCKHÉ/pay.json'),
+    uso: process.env.USO_ARCKHÉ_JSON || h('.local/share/ARCKHÉ/uso-ARCKHÉ.json'),
   };
 }
 
@@ -118,7 +118,7 @@ export function depsPadrao(p: Partial<DepsPainel> & { versao: string; concorrenc
   };
 }
 
-export type NomeGrupo = 'maquina' | 'bots' | 'producao' | 'publicacao' | 'creditos' | 'sites' | 'vagas' | 'radar' | 'escada' | 'tendencias' | 'pay' | 'inemapro' | 'portal' | 'terminais' | 'esperando' | 'vps' | 'apis' | 'v3' | 'inemaccbot' | 'v2';
+export type NomeGrupo = 'maquina' | 'bots' | 'producao' | 'publicacao' | 'creditos' | 'sites' | 'vagas' | 'radar' | 'escada' | 'tendencias' | 'pay' | 'ARCKHÉpro' | 'portal' | 'terminais' | 'esperando' | 'vps' | 'apis' | 'v3' | 'ARCKHÉccbot' | 'v2';
 
 export interface Grupo<T = Record<string, unknown>> {
   ok: boolean;

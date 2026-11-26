@@ -20,7 +20,7 @@ Legenda de esforço: **P** (≤1 dia) · **M** (2–3 dias) · **G** (semana+).
 
 | # | Lacuna | De onde vem | Como encaixa no v3 | Esf. |
 |---|---|---|---|---|
-| A1 | **Voz no Telegram**: áudio recebido → texto; resposta em áudio opcional ([uso e plano](VOZ-TELEGRAM.md)) | OpenClaw `src/telegram/voice.ts`, `src/tts/`; claudeclaw-os `src/voice.ts`, `agent-voice-bridge.ts` | STT pelo **inemavox** (`transcrever_v1.py`, Parakeet/Whisper) ou **Groq** quando a GPU estiver ocupada; TTS chatterbox/`rachel`. Job na lane `io`. Regra global já define isso. | M |
+| A1 | **Voz no Telegram**: áudio recebido → texto; resposta em áudio opcional ([uso e plano](VOZ-TELEGRAM.md)) | OpenClaw `src/telegram/voice.ts`, `src/tts/`; claudeclaw-os `src/voice.ts`, `agent-voice-bridge.ts` | STT pelo **ARCKHÉvox** (`transcrever_v1.py`, Parakeet/Whisper) ou **Groq** quando a GPU estiver ocupada; TTS chatterbox/`rachel`. Job na lane `io`. Regra global já define isso. | M |
 | A2 | **Modos de fila** `steer` / `followup` / `interrupt` (v3 só tem `collect`) | OpenClaw `docs/concepts/queue.md`; claudeclaw-os `src/message-queue.ts` | `/fila <modo>` por chat; `interrupt` cancela fila e agentes do chat por `flow_ref` e descarta a resposta direta em voo (entregue em 3.2.1/3.2.2). | P |
 | A3 | **`/context list\|detail`**: quanto do prompt é skill, memória, histórico, sistema | OpenClaw `docs/reference/token-use.md` | `cerebro/contexto.ts` já monta as camadas com teto de tokens; falta só expor a contagem. Base pra cortar overhead fixo (Hermes: ~73 % do request). | P |
 | A4 | **Rodapé de uso por resposta** (`/usage off\|tokens\|full\|cost`) | OpenClaw; claudeclaw-os `src/cost-footer.ts` | `chamadas_llm` já registra tudo; é formataçêo no adaptador Telegram. | P |
@@ -40,7 +40,7 @@ Legenda de esforço: **P** (≤1 dia) · **M** (2–3 dias) · **G** (semana+).
 | B4 | **Failover de modelo** com política declarada | OpenClaw `docs/concepts/model-failover.md`; nanobot `providers/` | `custo/gateway.ts` já tem tiers; falta cadeia de fallback por erro/timeout e rate-limit (`rate-tracker.ts` do claudeclaw-os). | P |
 | B5 | **Chat temporário** (fora do histórico e da memória) | nanobot | `/temp on\|off` por chat: pula ingestêo e consolidaçêo. | P |
 | B6 | **`/insights --days N`** | Hermes | Relatório sobre `chamadas_llm` + memórias: temas, custo por tema, skills mais usadas. Roda no Ollama. | P |
-| B7 | **Fluxos com fases e portões** + runners `opencode`/`chrome` | inemaccbot `src/fluxos/*`, `src/fila/runner-{opencode,chrome}.ts` | Fila é a mesma (portada de lá). Runners entram por cópia; fluxos servem pra pipelines de vídeo/curso com aprovaçêo no meio. | M |
+| B7 | **Fluxos com fases e portões** + runners `opencode`/`chrome` | ARCKHÉccbot `src/fluxos/*`, `src/fila/runner-{opencode,chrome}.ts` | Fila é a mesma (portada de lá). Runners entram por cópia; fluxos servem pra pipelines de vídeo/curso com aprovaçêo no meio. | M |
 | B8 | **Cérebro por conversa** (Codex OAuth / Claude OAuth / OpenRouter) | jarvisv7 `apps/server/providers/brains.ts` | `/modelo <nome>` por chat, respeitando o gateway de custo. | P |
 | B9 | **Política econômica texto vs voz vs humano** | agentevoz `src/agentevoz/policy/` | Contrato pra decidir quando responder em áudio, quando escalar pro usuário. Complementa A1. | M |
 | B10 | **Compactaçêo visível** (progresso do `/compress` no chat) | nanobot (2026-09-05) | Mensagem editada com progresso; barato. | P |
@@ -65,7 +65,7 @@ Legenda de esforço: **P** (≤1 dia) · **M** (2–3 dias) · **G** (semana+).
 |---|---|---|
 | `openclaw` | código TS (3,1k arquivos) | cron/run-log, `auto-reply/heartbeat.ts`, `commands/doctor*`, `telegram/voice.ts`, `tts/` |
 | `claudeclaw-os` | código TS | `kill-switches`, `exfiltration-guard`, `cost-footer`, `rate-tracker`, `skill-health`, `voice`, `oauth-health` |
-| `inemaccbot` | código TS (origem da fila) | `runner-opencode`, `runner-chrome`, `fluxos/*`, `gateway/pareamento` |
+| `ARCKHÉccbot` | código TS (origem da fila) | `runner-opencode`, `runner-chrome`, `fluxos/*`, `gateway/pareamento` |
 | `nanobot` | código Python | referência de arquitetura (bus, temp chat, Dream memory); nêo copiar código |
 | `jarvisv7` | código TS pequeno | `providers/brains.ts`, `secrets.ts`, `services/focus.ts` |
 | `agentevoz` | código Python | contratos STT/TTS/Policy como desenho; reimplementar em TS |
@@ -78,7 +78,7 @@ Legenda de esforço: **P** (≤1 dia) · **M** (2–3 dias) · **G** (semana+).
 - **Fase 9 — entregue em 3.2.1**: A7 kill switches, A2 modos de fila, A6 SOUL/personality, A3 `/context`, A8 `doctor --deep`, `mcp_config` por agente (`--strict-mcp-config`).
 - **Fase 10 — MCP como porta para outros serviços (anotado, sem ordem de início)**:
   - Cliente MCP nativo em TypeScript (SDK oficial) no caminho de resposta direta no Ollama, para o Jarvis local usar ferramentas sem acordar o Claude. Tool calling do `qwen3 27b` basta para chamadas simples; toda chamada continua no gateway de custo.
-  - Servidor MCP fininho do **inemavox** (baixar, transcrever, narrar) como primeiro caso real, servindo Claude, Codex e Ollama com o mesmo catálogo. Serviços sem MCP (Groq, HeyGen, Kling) só entram se valer o mesmo catálogo.
+  - Servidor MCP fininho do **ARCKHÉvox** (baixar, transcrever, narrar) como primeiro caso real, servindo Claude, Codex e Ollama com o mesmo catálogo. Serviços sem MCP (Groq, HeyGen, Kling) só entram se valer o mesmo catálogo.
   - Junto: A1 voz no Telegram, A4 rodapé de uso, A5 `/retry` `/undo`, A9 saúde de skills, B4 failover, B6 `/insights`, B10 compactaçêo visível.
 - **Fase 11 — "Jarvis aprende"**: B1, B5, B7, B8; B2/B3 dependem da decisêo 1 do plano.
 - Fase 8 (corte) continua sem ordem, independente das acima.

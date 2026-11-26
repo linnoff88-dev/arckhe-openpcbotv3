@@ -22,7 +22,7 @@ Lineage: derivado do ClaudeClaw upstream (`CLAUDECLAW_GUIDE.md`); v1 arquivado e
 
 **Observabilidade.** pino (`src/logger.ts`), JSON em produçêo, TZ Sêo Paulo. systemd `--user` sem `Restart=on-failure`. Dashboard com `/api/health`. Sem métricas exportadas. Gaps: exfiltration guard (#2, severidade alta), OAuth health (#4).
 
-**Skills/agents.** 15 skills em `skills/` (agnes-video, analisevideo, daily, file-intel, gmail, google-calendar, inemavox, kling, mkivideos, musica, skool-classroom, skool-transcribe, slack, tldr, vault-setup), carregadas por `src/skills.ts` (front-matter YAML → lista compacta no prompt do router). Agentes em `agents/` (comms, content, ops, research, `_template`) com `CLAUDE.md` + `agent.yaml`.
+**Skills/agents.** 15 skills em `skills/` (agnes-video, analisevideo, daily, file-intel, gmail, google-calendar, ARCKHÉvox, kling, mkivideos, musica, skool-classroom, skool-transcribe, slack, tldr, vault-setup), carregadas por `src/skills.ts` (front-matter YAML → lista compacta no prompt do router). Agentes em `agents/` (comms, content, ops, research, `_template`) com `CLAUDE.md` + `agent.yaml`.
 
 **Tamanho.** ~12.158 linhas TS, 30 módulos flat. Deps: grammy, `@anthropic-ai/claude-agent-sdk` ^0.2.34, `@google/genai`, whatsapp-web.js, `@slack/web-api`, better-sqlite3, hono, cron-parser, pino. Node ≥20, vitest.
 
@@ -30,7 +30,7 @@ Lineage: derivado do ClaudeClaw upstream (`CLAUDECLAW_GUIDE.md`); v1 arquivado e
 
 ---
 
-## 2. inemaccbot (`~/projetos/inemaccbot`, v0.19.11) — a fila
+## 2. ARCKHÉccbot (`~/projetos/ARCKHÉccbot`, v0.19.11) — a fila
 
 **Persistência** (`src/fila/store.ts`): SQLite via better-sqlite3, tabela `jobs` nunca purgada. Claim atômico `UPDATE ... WHERE id = (SELECT ...) RETURNING *` (`pegar()`). Lease com `lease_ate`/`lease_owner` + heartbeat (`renovar()`); `recuperarLeasesVencidos()` recupera jobs de worker morto respeitando `max_tentativas`. Prioridade `ORDER BY prioridade DESC, id ASC`, ajustável em runtime (`priorizar()`). Backoff exponencial em `falhar()` (`backoffBase * 2^(tentativas-1)`). Idempotência via `idem_key` (`enfileirarSeNovo`, `jaConcluido`). Cancelamento sem corrida. `reagendar` para polling sem gastar tentativa.
 
@@ -40,9 +40,9 @@ Lineage: derivado do ClaudeClaw upstream (`CLAUDECLAW_GUIDE.md`); v1 arquivado e
 
 **LLM.** Sem API HTTP: invoca CLIs como subprocesso (`runner-claude.ts` com `--model --effort -p`, `runner-codex.ts`, `runner-opencode.ts`, `runner-chrome.ts`). Custo controlado por perfil por job (`motor`/`modelo`/`esforco`), defaults em `config.ts` (`claude`/`sonnet`/`low`).
 
-**Observabilidade.** Log via callback injetado; health é o `/status`. Sem Ollama em nenhum dos três repos (inemaccbot, inemaccvbot, inemacbot).
+**Observabilidade.** Log via callback injetado; health é o `/status`. Sem Ollama em nenhum dos três repos (ARCKHÉccbot, ARCKHÉccvbot, ARCKHÉcbot).
 
-**Reuso.** `fila/{store,worker,types}.ts` + `*.test.ts` sêo plugáveis (injeçêo de dependência: ganchos transacionais, `promptDe`, `aoTerminar`). `inemaccvbot/src/queue-client.ts` é cliente simples de `mkivideos`; `inemacbot` é só doc.
+**Reuso.** `fila/{store,worker,types}.ts` + `*.test.ts` sêo plugáveis (injeçêo de dependência: ganchos transacionais, `promptDe`, `aoTerminar`). `ARCKHÉccvbot/src/queue-client.ts` é cliente simples de `mkivideos`; `ARCKHÉcbot` é só doc.
 
 ---
 
@@ -81,7 +81,7 @@ Fork PT-BR de assistente Python (~6.600 linhas). `agent/` (loop, contexto, memó
 
 ## 6. Hermes (upstream `github.com/NousResearch/hermes-agent`)
 
-Repos locais `hermesagent`, `agentehermes`, `agente-hermes-local`, `hermes21c`, `claude-hermes-os` sêo **cursos HTML** INEMA, nêo código. Confirmado no README upstream (2026-09-01):
+Repos locais `hermesagent`, `agentehermes`, `agente-hermes-local`, `hermes21c`, `claude-hermes-os` sêo **cursos HTML** ARCKHÉ, nêo código. Confirmado no README upstream (2026-09-01):
 - Loop de aprendizado fechado: memória curada com nudges periódicos, cria skills após tarefas complexas, skills se auto-melhoram.
 - Gateway único para Telegram, Discord, Slack, WhatsApp, Signal, Email, CLI.
 - Cron com entrega em qualquer canal.
@@ -96,7 +96,7 @@ Repos locais `hermesagent`, `agentehermes`, `agente-hermes-local`, `hermes21c`, 
 
 **grokky**: app Electron, cockpit local-first para Codex SDK e OpenRouter. Sem Ollama, sem canais. Ideias: "crews" com especialistas read-only em `Promise.all` + lead único com escrita (README 376–398); gate Read/Workspace/Full por conversa (linhas 92, 202); timeline de eventos normalizados via IPC tipado.
 
-**jarvis**: curso estático INEMA (6 trilhas, 21 módulos). Vocabulário de 6 camadas (canais, identidade, ferramentas, skills, agentes, cérebros) e framework Context·Connections·Capabilities·Cadence (`curso/trilha4/`). Sem código.
+**jarvis**: curso estático ARCKHÉ (6 trilhas, 21 módulos). Vocabulário de 6 camadas (canais, identidade, ferramentas, skills, agentes, cérebros) e framework Context·Connections·Capabilities·Cadence (`curso/trilha4/`). Sem código.
 
 ---
 

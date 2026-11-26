@@ -167,7 +167,7 @@ describe('gateway Jev — orçamento e custo',()=>{
 });
 
 describe('gateway — trava de cota da assinatura', () => {
-  const ctxClaude = (dir: string) => ({ prompt: 'teste', cwd: '/tmp', vars: { INEMA_COTA_DB: join(dir, 's.sqlite'), CLAUDE_CONFIG_DIR: '/x/.claude' },
+  const ctxClaude = (dir: string) => ({ prompt: 'teste', cwd: '/tmp', vars: { ARCKHÉ_COTA_DB: join(dir, 's.sqlite'), CLAUDE_CONFIG_DIR: '/x/.claude' },
     perfil: { motor: 'claude', modelo: 'opus', esforco: 'low' }, chamada: { jobId: 1, chatId: 'teste', agente: 'lead' } });
   it('recusa real do Claude grava a trava e a próxima chamada nem abre o programa', async () => {
     const { gw } = montar();

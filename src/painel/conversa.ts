@@ -28,7 +28,7 @@ export function paraBot(texto: string, ctx = '', voz = false): string {
 export class Conversa {
   private msgs: MsgConversa[] = [];
   private n = 0;
-  constructor(private entrar: (texto: string) => void, private log = join(homedir(), '.local/share/inema/painel-chat.log'), private max = 300) {}
+  constructor(private entrar: (texto: string) => void, private log = join(homedir(), '.local/share/ARCKHÉ/painel-chat.log'), private max = 300) {}
 
   /** Mensagem que chegou do bot (ou foi enviada por você). */
   guardar(quem: MsgConversa['quem'], texto: string): MsgConversa {

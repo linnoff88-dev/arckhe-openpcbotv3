@@ -5,7 +5,7 @@ import type { DepsPainel } from '../tipos.js';
 import { lerJson } from '../util.js';
 
 export const INTERVALO_SITES_MS = 5 * 60_000;
-export const SITES_PADRAO = ['https://inema.club', 'https://inema.pro', 'https://pay.inema.pro', 'https://inema.vip', 'https://eventos.inema.pro', 'https://news.inema.pro', 'https://aventura.inema.club', 'https://atende-lead.inema.club'];
+export const SITES_PADRAO = ['https://ARCKHÉ AI', 'https://ARCKHÉ.pro', 'https://pay.ARCKHÉ.pro', 'https://ARCKHÉ.vip', 'https://eventos.ARCKHÉ.pro', 'https://news.ARCKHÉ.pro', 'https://aventura.ARCKHÉ AI', 'https://atende-lead.ARCKHÉ AI'];
 
 export interface EstadoSite { url: string; ok: boolean; status: number | null; ms: number | null; erro: string | null; em: number }
 
@@ -20,7 +20,7 @@ export async function checarSite(f: typeof fetch, url: string, agora: number): P
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 8000);
   try {
-    const r = await f(url, { method: 'GET', redirect: 'follow', signal: ctl.signal, headers: { 'User-Agent': 'painel-inema/1 (checagem de disponibilidade)' } });
+    const r = await f(url, { method: 'GET', redirect: 'follow', signal: ctl.signal, headers: { 'User-Agent': 'painel-ARCKHÉ/1 (checagem de disponibilidade)' } });
     try { await r.body?.cancel(); } catch { /* corpo já fechado */ }
     return { url, ok: r.status < 400, status: r.status, ms: Date.now() - t0, erro: r.status >= 400 ? `HTTP ${r.status}` : null, em: agora };
   } catch (e) {

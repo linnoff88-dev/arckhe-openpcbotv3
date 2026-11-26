@@ -23,14 +23,14 @@ const T = Math.floor(Date.now() / 1000);
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256', use: 'sig' };
 const certsFetch = (async () => new Response(JSON.stringify({ keys: [jwk] }))) as unknown as typeof fetch;
-const ACCESS = { aud: 'aud-painel', time: 'inema', emails: ['nei@exemplo.com'] };
+const ACCESS = { aud: 'aud-painel', time: 'ARCKHÉ', emails: ['nei@exemplo.com'] };
 function jwt(corpo: Record<string, unknown>, kid = 'k1', chave = privateKey): string {
   const b = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
   const dados = `${b({ alg: 'RS256', kid, typ: 'JWT' })}.${b(corpo)}`;
   const s = createSign('RSA-SHA256'); s.update(dados);
   return `${dados}.${s.sign(chave).toString('base64url')}`;
 }
-const corpoOk = { aud: ['aud-painel'], email: 'Nei@exemplo.com', exp: T + 600, iat: T, iss: hostTime('inema') };
+const corpoOk = { aud: ['aud-painel'], email: 'Nei@exemplo.com', exp: T + 600, iat: T, iss: hostTime('ARCKHÉ') };
 
 describe('senha', () => {
   it('scrypt confere a certa, recusa a errada e grava 600 sem a senha em claro', async () => {

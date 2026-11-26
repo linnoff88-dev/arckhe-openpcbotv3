@@ -1,6 +1,6 @@
 // Vagas: quantos processos pesados podem rodar juntos por classe (gpu, render,
 // estudio, claude, codex). Leitura de `fila-vaga --status --json` + vagas.json,
-// e a concorrência interna (só leitura) do v3 e do inemaccbot. A ÚNICA escrita
+// e a concorrência interna (só leitura) do v3 e do ARCKHÉccbot. A ÚNICA escrita
 // do painel é mudar vagas, e ela passa pelo comando `vagas <classe> <n>`.
 import { existsSync } from 'node:fs';
 
@@ -9,7 +9,7 @@ import { lerJson, lerTexto } from '../util.js';
 
 export interface Classe { classe: string; vagas: number | null; teto: number | null; ocupadas: number | null; dono: string | null; desde: unknown; esperando: number | null }
 
-/** `CONCORRENCIAS = { render: 1, ... }` do filas.ts do inemaccbot → objeto. */
+/** `CONCORRENCIAS = { render: 1, ... }` do filas.ts do ARCKHÉccbot → objeto. */
 export function lerConcorrenciaTs(fonte: string | null): Record<string, number> | null {
   if (!fonte) return null;
   const m = /CONCORRENCIAS[^=]*=\s*\{([^}]*)\}/.exec(fonte);
@@ -67,7 +67,7 @@ export async function coletarVagas(d: DepsPainel) {
     try { return JSON.parse(r.stdout) as unknown; } catch { return null; }
   });
   if (status === null) ausentes.push('fila-vaga');
-  const accbot = await d.cache.obter('vagas:accbot', 10 * 60_000, () => lerConcorrenciaTs(lerTexto(d.caminhos.inemaccbotFilas)));
+  const accbot = await d.cache.obter('vagas:accbot', 10 * 60_000, () => lerConcorrenciaTs(lerTexto(d.caminhos.ARCKHÉccbotFilas)));
   return {
     dados: {
       classes: montarClasses(status, vj),
@@ -75,7 +75,7 @@ export async function coletarVagas(d: DepsPainel) {
       por_sessao: !!d.porSessao,
       motivo_so_leitura: !d.token && !d.porSessao ? 'defina o token para mudar vagas' : !existsSync(d.caminhos.scriptVagas) ? 'comando vagas ainda nêo instalado' : null,
       dica: 'no terminal: vagas <classe> <n>',
-      internas: { openpcbotv3: d.concorrenciaV3, inemaccbot: accbot },
+      internas: { openpcbotv3: d.concorrenciaV3, ARCKHÉccbot: accbot },
     },
     ausentes,
   };

@@ -32,7 +32,7 @@ export const AGENTS_DIR = path.join(RAIZ, 'agents');
 
 function aliasModelo(m: unknown): string {
   const s = String(m ?? 'sonnet');
-  // Nível (`super|topo|executor|menor`) = modelo central (~/.config/inema/modelos.env), ID completo.
+  // Nível (`super|topo|executor|menor`) = modelo central (~/.config/ARCKHÉ/modelos.env), ID completo.
   if (ehNivel(s)) return resolverModelo(s) as string;
   if (/opus/i.test(s)) return 'opus';
   if (/haiku/i.test(s)) return 'haiku';

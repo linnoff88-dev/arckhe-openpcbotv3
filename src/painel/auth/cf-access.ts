@@ -14,7 +14,7 @@ export function configAccess(env = process.env): ConfigAccess | null {
   return { aud, time, emails };
 }
 
-/** "inema" → https://inema.cloudflareaccess.com ; "x.cloudflareaccess.com" fica como está. */
+/** "ARCKHÉ" → https://ARCKHÉ.cloudflareaccess.com ; "x.cloudflareaccess.com" fica como está. */
 export function hostTime(time: string): string {
   const h = time.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
   return `https://${h.includes('.') ? h : `${h}.cloudflareaccess.com`}`;

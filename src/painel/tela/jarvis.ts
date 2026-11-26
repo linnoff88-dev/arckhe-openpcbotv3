@@ -164,7 +164,7 @@ function oculto(id){var m=marcas[id];if(!m)return false;if(m.m==='visto')return 
 // Alerta marcado Visto/Depois nêo pinta quadro, contagem nem o círculo de vermelho (Nei, 14/11): o painel só cobra o que ainda está aberto.
 function alertasAbertos(){return(D&&D.alertas||[]).filter(function(a){return!oculto(idDe(a.texto))})}
 function rotMarca(m){return!m?'nêo':m.m==='visto'?'Visto':'Depois — volta às '+new Date(m.ate).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
-// Aviso do sistema (notificaçêo do navegador) para o que precisa de você: pergunta de sessêo, OK do inemaccbot, erro.
+// Aviso do sistema (notificaçêo do navegador) para o que precisa de você: pergunta de sessêo, OK do ARCKHÉccbot, erro.
 var AV={ligado:LS.get('jarvis.avisos','0')==='1',avisados:{}};
 function avisoPode(){return'Notification'in window&&Notification.permission==='granted'&&AV.ligado}
 function urgente(x){return x.tipo==='pergunta'||x.tipo==='ok'||x.nivel==='erro'}
@@ -176,12 +176,12 @@ function hm(t){return t?new Date(t*1000).toLocaleTimeString('pt-BR',{hour:'2-dig
 function ha(t){if(!t)return'ainda nêo rodou';var s=Date.now()/1000-t;if(s<0)return'agora';if(s<90)return'há 1 min';if(s<3600)return'há '+Math.round(s/60)+' min';if(s<86400)return'há '+Math.round(s/3600)+' h';return'há '+Math.round(s/86400)+' d'}
 function plural(q,um,varios){return q+' '+(q===1?um:varios)}
 function idDe(s){s=String(s);var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return'i'+h.toString(36)}
-var NOMES={maquina:'Máquina',v3:'Bot v3',inemaccbot:'inemaccbot',v2:'Bot v2',producao:'Produçêo',publicacao:'Publicaçêo',creditos:'Claude e Codex',sites:'Sites',vagas:'Vagas',radar:'Radar Viral',escada:'Minha escada',tendencias:'Tendências de rede',pay:'Pay e bancos',inemapro:'INEMA.PRO',portal:'Portal',terminais:'Terminais',vps:'VPS',apis:'Outras APIs'};
+var NOMES={maquina:'Máquina',v3:'Bot v3',ARCKHÉccbot:'ARCKHÉccbot',v2:'Bot v2',producao:'Produçêo',publicacao:'Publicaçêo',creditos:'Claude e Codex',sites:'Sites',vagas:'Vagas',radar:'Radar Viral',escada:'Minha escada',tendencias:'Tendências de rede',pay:'Pay e bancos',ARCKHÉpro:'ARCKHÉ.PRO',portal:'Portal',terminais:'Terminais',vps:'VPS',apis:'Outras APIs'};
 var ROT={ok:'ok',erro:'erro',aviso:'atençêo',semdados:'sem dados',rodando:'rodando'};
 function estadoGrupo(nome,g,al){if(!g||!g.ok)return'semdados';var e=al.filter(function(a){return a.grupo===nome});if(e.some(function(a){return a.nivel==='erro'}))return'erro';if(e.length)return'aviso';return'ok'}
 // Uma frase curta por sistema, a partir dos dados de cada grupo.
 var FRASE={
-  inemapro:function(d){var a=(d.acessos_7d||{}).pessoas,e=(d.rotinas||[]).filter(function(r){return r.estado==='erro'});return e.length?e[0].nome+' falhou':(a==null?'sem leitura':a+' pessoas logadas em 7 dias')},
+  ARCKHÉpro:function(d){var a=(d.acessos_7d||{}).pessoas,e=(d.rotinas||[]).filter(function(r){return r.estado==='erro'});return e.length?e[0].nome+' falhou':(a==null?'sem leitura':a+' pessoas logadas em 7 dias')},
   portal:function(d){var v=(d.visitas_24h||{}).visitas;return v==null?'sem leitura':v+' visitas em 24 h'},
   pay:function(d){var rs=d.robos||[],e=rs.filter(function(r){return r.estado!=='ok'});return d.parado?'monitor parado':e.length?e[0].nome+': '+(e[0].motivo||e[0].estado):rs.length+' robô(s) funcionando'},
   tendencias:function(d){return !d.videos?'sem coleta ainda':d.videos+' vídeos · em alta: '+(d.assuntos||[]).slice(0,3).map(function(t){return t.termo}).join(', ')},
@@ -189,7 +189,7 @@ var FRASE={
   vps:function(d){var vs=d.vps||[],ok=vs.filter(function(x){return x.medida&&x.medida.ok}),fora=vs.filter(function(x){return x.medida&&!x.medida.ok}),mx=0;ok.forEach(function(x){mx=Math.max(mx,x.medida.disco_pct||0)});if(!vs.some(function(x){return x.medida}))return'medindo as '+vs.length+' VPS…';return ok.length+' de '+vs.length+' VPS respondendo'+(fora.length?' · sem resposta: '+fora.map(function(x){return x.id.toUpperCase()}).join(', '):'')+' · disco mais cheio '+n(mx,0)+'%'},
   apis:function(d){var hh=d.hoje||[],c=hh.reduce(function(s,x){return s+x.chamadas},0),u=hh.reduce(function(s,x){return s+x.usd},0);return plural(c,'chamada','chamadas')+' de API hoje, US$ '+u.toFixed(2)+(d.avisos&&d.avisos.length?' · '+plural(d.avisos.length,'aviso de login','avisos de login'):'')},
   v3:function(d){var b=d.bot;if(!b)return'serviço '+d.servico+' · sem leitura do banco';return(d.servico==='active'?'ativo':'serviço '+d.servico)+' · '+b.jobs.rodando+' rodando, '+b.jobs.na_fila+' na fila · '+b.jobs.criados_hoje+' jobs hoje · '+plural((b.falhas_24h||[]).length,'falha','falhas')+' em 24 h'},
-  inemaccbot:function(d){var b=d.bot;if(!b)return'serviço '+d.servico+' · sem leitura do banco';return(d.servico==='active'?'ativo':'serviço '+d.servico)+' · '+plural(b.fluxos_abertos.length,'fluxo aberto','fluxos abertos')+(b.aguardando_ok.length?' · '+b.aguardando_ok.length+' esperando seu OK':'')+' · '+plural((b.falhas_24h||[]).length,'falha','falhas')+' em 24 h'},
+  ARCKHÉccbot:function(d){var b=d.bot;if(!b)return'serviço '+d.servico+' · sem leitura do banco';return(d.servico==='active'?'ativo':'serviço '+d.servico)+' · '+plural(b.fluxos_abertos.length,'fluxo aberto','fluxos abertos')+(b.aguardando_ok.length?' · '+b.aguardando_ok.length+' esperando seu OK':'')+' · '+plural((b.falhas_24h||[]).length,'falha','falhas')+' em 24 h'},
   v2:function(d){var b=d.bot;if(!b)return'serviço '+d.servico+' · sem leitura do banco';return(d.servico==='active'?'ativo':'serviço '+d.servico)+' · '+(b.msgs_24h?plural(b.msgs_24h,'mensagem','mensagens')+' em 24 h':'sem conversa'+(b.ultima_msg?' há '+Math.round((Date.now()/1000-b.ultima_msg)/86400)+' dias':''))},
   radar:function(d){var l=(d.fila||[]).filter(function(i){return i.estado==='liberado'});return plural(d.hoje||0,'publicado','publicados')+' hoje no '+(d.canal||'lives24')+' · '+(d.fila||[]).length+' na fila'+(l.length?' · próximo: '+l[0].nome+' às '+hm(d.proxima):'')},
   maquina:function(d){var m=d.memoria||{},k=d.disco||{},o=d.gpu_oom||{};return n(m.disponivel_gb,0)+' GB livres · disco '+n(k.usado_pct,0)+'% · falhas de memória da GPU 24 h: '+n(o.ultimas_24h,0)},
@@ -215,12 +215,12 @@ function contagem(){var al=alertasAbertos(),er=al.filter(function(a){return a.ni
   var sis=sistemas();return{erros:er,avisos:al.length-er,publicados:pub,ocupadas:oc,ok:sis.filter(function(s){return s.estado==='ok'||s.estado==='rodando'}).length,total:sis.length,abertos:esperando().filter(function(x){return!oculto(x.id)}).length}}
 // ---------- modos visuais (lista / ícones / gráficos) ----------
 var MODO=LS.get('jarvis.modo','lista');if(['lista','icones','graficos'].indexOf(MODO)<0)MODO='lista';
-var GLIFO={maquina:'⚙',bots:'◉',v3:'◉',inemaccbot:'◎',v2:'○',producao:'▶',publicacao:'▲',creditos:'◔',sites:'◎',vagas:'▦',radar:'◈',escada:'⟰',tendencias:'↗',pay:'$',inemapro:'◆',portal:'◇',terminais:'▭',vps:'▣',apis:'⌁'};
+var GLIFO={maquina:'⚙',bots:'◉',v3:'◉',ARCKHÉccbot:'◎',v2:'○',producao:'▶',publicacao:'▲',creditos:'◔',sites:'◎',vagas:'▦',radar:'◈',escada:'⟰',tendencias:'↗',pay:'$',ARCKHÉpro:'◆',portal:'◇',terminais:'▭',vps:'▣',apis:'⌁'};
 function dg(nome){var g=D.grupos[nome];return g&&g.ok&&g.dados?g.dados:null}
 function numero(nome){var d=dg(nome);if(!d)return['–','sem dados'];
   if(nome==='maquina')return[n(d.memoria&&d.memoria.disponivel_gb,0)+' GB','memória livre'];
   if(nome==='v3'){var b3=d.bot||{jobs:{}};return[n(b3.jobs.rodando,0)+' · '+n(b3.jobs.na_fila,0),'rodando · fila']}
-  if(nome==='inemaccbot'){var ba=d.bot||{fluxos_abertos:[]};return[String(ba.fluxos_abertos.length),'fluxos abertos']}
+  if(nome==='ARCKHÉccbot'){var ba=d.bot||{fluxos_abertos:[]};return[String(ba.fluxos_abertos.length),'fluxos abertos']}
   if(nome==='v2'){var b2=d.bot||{};return[String(b2.msgs_24h||0),'mensagens 24 h']}
   if(nome==='bots'){var j=(d.v3&&d.v3.jobs)||{};return[n(j.rodando,0)+' · '+n(j.na_fila,0),'rodando · fila']}
   if(nome==='producao')return[String((d.hoje||[]).length),'rodadas hoje'];
@@ -259,7 +259,7 @@ function graficos(){var h='',m=dg('maquina'),cr=dg('creditos'),pb=dg('publicacao
   var vp=dg('vps');if(vp&&(vp.vps||[]).length){var barV=function(rot,campo){return'<div class="gbox barras" data-det="sis:vps" tabindex="0"><small>'+rot+'</small>'+vp.vps.map(function(x){var m=x.medida,v=!m||!m.ok?null:campo==='disco'?m.disco_pct:(m.ram_total_mb?Math.round(100*m.ram_mb/m.ram_total_mb):null);
       return'<div class="bl" title="'+esc(x.id.toUpperCase()+' · '+x.nome+(m&&!m.ok?' · sem resposta':''))+'"><span>'+esc(x.id.toUpperCase()+' '+x.nome)+'</span><span class="tr"><i style="width:'+Math.max(2,v||0)+'%;'+(v==null?'background:#ff5d6c':v>=90?'background:#ff5d6c':v>=75?'background:#ffb020':'')+'"></i></span><b>'+(v!=null?v+'%':(m?'fora':'…'))+'</b></div>'}).join('')+'</div>'};
     h+='<h3>VPS · disco e memória</h3>'+barV('disco usado','disco')+barV('memória usada','ram')}
-  var bl=['v3','inemaccbot','v2'].filter(function(b){return dg(b)});if(bl.length){var al=alertasAbertos();
+  var bl=['v3','ARCKHÉccbot','v2'].filter(function(b){return dg(b)});if(bl.length){var al=alertasAbertos();
     h+='<h3>Bots</h3><div class="gbox"><div class="tlleg">'+bl.map(function(b){var g=D.grupos[b],st=estadoGrupo(b,g,al),fr='';try{fr=FRASE[b](g.dados||{})}catch(e){fr='–'}
       return'<span data-det="sis:'+b+'" tabindex="0" style="cursor:pointer"><b class="'+(st==='erro'?'er':st==='aviso'?'al':'')+'">'+esc(NOMES[b])+'</b> '+esc(fr)+'</span>'}).join('')+'</div></div>'}
   var ap=dg('apis');if(ap){var hh=ap.hoje||[],mxa=hh.reduce(function(m,x){return Math.max(m,x.chamadas)},1),lib=(ap.apis||[]).filter(function(a){return a.situacao==='liberada'}).length;
@@ -274,18 +274,18 @@ document.querySelectorAll('[data-modo]').forEach(function(b){b.addEventListener(
 marcarModo();
 // ---------- detalhe (clique em qualquer item) ----------
 var EXPLICA={
-  inemapro:'INEMA.PRO: o que fizemos (git), rotinas do cron, quem entra logado e uso de IA da curadoria, lidos 1 vez por dia.',
-  portal:'Portal inema.club: visitas, busca, eventos e chat, lidos 1 vez por dia.',
+  ARCKHÉpro:'ARCKHÉ.PRO: o que fizemos (git), rotinas do cron, quem entra logado e uso de IA da curadoria, lidos 1 vez por dia.',
+  portal:'Portal ARCKHÉ AI: visitas, busca, eventos e chat, lidos 1 vez por dia.',
   pay:'Robôs de pagamento (PIX do Nubank na VPS1) vigiados a cada 10 min: falha vira alerta aqui e aviso no v3.',
   tendencias:'Monitor diário (07:15) dos vídeos e assuntos que mais crescem no YouTube nos seus nichos; o painel completo abre em /bombando/.',
   escada:'Mede pelos seus logs do Claude Code e do Codex quanto do seu trabalho a IA já conduz (AL4+AL5), comparado com a Anthropic; o relatório roda 1x por dia.',
   radar:'O Radar Viral: finanças, saúde, direito, contábil e futebol publicam no lives24 por uma fila única, 1 vídeo por hora. Contábil só sai a partir das 12 h e futebol a partir das 14 h; o que fica mais de 24 h na fila é esquecido. Segurar um vídeo: criar SEGURAR na pasta da ediçêo.',
   maquina:'A saúde do computador (spark-922b): quanta memória sobra, quanto do disco está cheio, a carga dos processadores e quantas vezes a placa de vídeo falhou ao pedir memória (a GPU usa a mesma RAM do sistema). Se a GPU fica sem memória, render e voz local falham.',
-  bots:'Os robôs de atendimento: o v3 (este bot, que recebe seus pedidos no Telegram) e o inemaccbot (que executa vídeos e fluxos). Mostra o que está rodando, o que está na fila e o que falhou nas últimas 24 h.',
+  bots:'Os robôs de atendimento: o v3 (este bot, que recebe seus pedidos no Telegram) e o ARCKHÉccbot (que executa vídeos e fluxos). Mostra o que está rodando, o que está na fila e o que falhou nas últimas 24 h.',
   producao:'As rodadas automáticas de vídeo (finviral, saudeviral, clima…): quantas rodaram hoje, se alguma travou ("presa") ou falhou, as esperas longas (HeyGen) e a agenda dos próximos timers.',
   publicacao:'O que foi publicado no YouTube: quantos vídeos hoje, quantos por canal na semana e os últimos, com link.',
   creditos:'Quanto já foi usado do limite da semana da assinatura: Claude (e o do Fable) e Codex, e quando zera. Os avisos de login estêo em Outras APIs.',
-  sites:'Os sites do ecossistema (inema.club, inema.pro…): se responderam e em quanto tempo. É checado a cada 5 min enquanto o painel está aberto.',
+  sites:'Os sites do ecossistema (ARCKHÉ AI, ARCKHÉ.pro…): se responderam e em quanto tempo. É checado a cada 5 min enquanto o painel está aberto.',
   vagas:'As vagas da máquina: quantos trabalhos pesados podem rodar ao mesmo tempo em cada classe (GPU, render, estúdio, Claude, Codex), quem está ocupando e quem espera. Mudar: "vagas <classe> <n>" no terminal.',
   terminais:'As sessões do Claude abertas agora (terminais) e as que foram interrompidas no meio — essas podem ter deixado trabalho pela metade.'
 };
@@ -295,7 +295,7 @@ function bloco(t,linhas){return linhas?'<h4>'+esc(t)+'</h4>'+linhas:''}
 function quando(t){return t?new Date(t*1000).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' ('+ha(t)+')':'–'}
 function emQuanto(t){if(!t)return'–';var s=t-Date.now()/1000;return hm(t)+(s>0?' (daqui a '+(s<3600?Math.round(s/60)+' min':Math.round(s/3600)+' h')+')':'')}
 var DET={
-  inemapro:function(d){var a=d.acessos_7d||{},i=d.ia_7d||{};return bloco('INEMA.PRO',lnt('logados 7 dias',(a.pessoas==null?'–':a.pessoas)+'')+lnt('IA 7 dias',(i.consultas||0)+' consultas')+lnt('rotinas',(d.rotinas||[]).map(function(r){return r.nome+' '+r.estado}).join(', ')))},
+  ARCKHÉpro:function(d){var a=d.acessos_7d||{},i=d.ia_7d||{};return bloco('ARCKHÉ.PRO',lnt('logados 7 dias',(a.pessoas==null?'–':a.pessoas)+'')+lnt('IA 7 dias',(i.consultas||0)+' consultas')+lnt('rotinas',(d.rotinas||[]).map(function(r){return r.nome+' '+r.estado}).join(', ')))},
   portal:function(d){var v=d.visitas_24h||{},c=d.cliques_7d||{},h=d.chat_7d||{};return bloco('Portal',lnt('visitas 24 h',(v.visitas==null?'–':v.visitas)+'')+lnt('busca 7 dias',(c.busca||0)+' resultados · '+(c.busca_menu||0)+' no menu')+lnt('chat 7 dias',(h.conversas||0)+' conversas'))},
   pay:function(d){return (d.robos||[]).map(function(r){return bloco(r.nome+' · '+r.onde,lnt('estado',r.estado+(r.motivo?' — '+r.motivo:''))+lnt('último sucesso',quando(r.ultimo_ok))+lnt('PIX 7 dias',(r.pix_7d==null?'–':r.pix_7d)+'')+lnt('token vence',r.token_vence?quando(r.token_vence):'sem prazo'))}).join('')||bloco('Pay e bancos',lnt('robôs','sem leitura'))},
   tendencias:function(d){var a='<a href="'+esc(d.link||'/bombando/')+'" target="_blank" rel="noopener">abrir o painel de tendências</a>';if(!d.videos)return bloco('Tendências de rede',lnt('coleta','sem coleta ainda')+ln('painel',a));return bloco('Tendências de rede',ln('painel',a)+lnt('vídeos',String(d.videos))+lnt('coleta',quando(d.gerado_em))+(d.conclusao?'<p class="sub">'+esc(d.conclusao)+'</p>':''))+bloco('Em alta',(d.assuntos||[]).map(function(t){return lnt(t.termo,n(t.peso,0)+' views/h')}).join(''))+bloco('Mais quente por nicho',(d.quentes||[]).map(function(q){return lnt(q.nicho,q.titulo)}).join(''))},
@@ -311,17 +311,17 @@ var DET={
       +bloco('Falhas de memória da GPU (24 h)',lnt('últimas 24 h',n(o.ultimas_24h,0),o.ultima_hora?'erro':o.ultimas_24h?'aviso':'')+lnt('última hora',n(o.ultima_hora,0))+lnt('última vez',quando(o.ultima_em)))
       +bloco('Reinícios',lnt('ligada desde',quando(d.boot_em))+r.slice(-5).reverse().map(function(t){return lnt('reinício',quando(t))}).join(''))},
   v3:function(d){return DET.bots({v3:d.bot,servicos:{openpcbotv3:d.servico}})},
-  inemaccbot:function(d){return DET.bots({inemaccbot:d.bot,servicos:{inemaccbot:d.servico}})},
+  ARCKHÉccbot:function(d){return DET.bots({ARCKHÉccbot:d.bot,servicos:{ARCKHÉccbot:d.servico}})},
   v2:function(d){var b=d.bot||{},u=b.ultimo_video;return bloco('Bot v2',lnt('serviço',d.servico==='active'?'no ar':d.servico,d.servico==='active'?'':'erro')+lnt('última conversa',b.ultima_msg?quando(b.ultima_msg):'–')+lnt('mensagens 24 h / 7 dias',n(b.msgs_24h,0)+' / '+n(b.msgs_7d,0))+lnt('custo 7 dias','US$ '+Number(b.custo_7d_usd||0).toFixed(2))+(u?lnt('último vídeo','#'+u.id+' '+u.skill+' · '+u.status,u.status==='failed'?'erro':''):''))},
   vps:function(d){return bloco('VPS',(d.vps||[]).map(function(x){var m=x.medida;return lnt(x.id.toUpperCase()+' · '+x.nome,!m?'medindo…':m.ok?'disco '+m.disco_pct+'% · '+(m.ram_mb/1024).toFixed(1)+' de '+(m.ram_total_mb/1024).toFixed(1)+' GB · no ar há '+(m.uptime||'–'):'sem resposta: '+(m.erro||''),!m?'':!m.ok?'erro':m.disco_pct>=90?'aviso':'')}).join(''))},
   apis:function(d){return bloco('Uso hoje (bot v3)',(d.hoje||[]).map(function(x){return lnt(x.provedor,x.chamadas+' chamadas · US$ '+Number(x.usd).toFixed(2))}).join('')||lnt('uso','nada hoje'))
     +bloco('O que está liberado',(d.apis||[]).map(function(a){return lnt(a.nome,a.situacao+(a.nota?' · '+a.nota:''),a.situacao==='pedir antes'?'aviso':a.situacao==='desligada'?'erro':'')}).join(''))
     +bloco('Avisos de login',(d.avisos||[]).map(function(a){return lnt(a.titulo,a.ate||'–',a.vencido?'erro':'aviso')}).join('')||lnt('avisos','nenhum'))},
-  bots:function(d){var v=d.v3||{},j=v.jobs||{},a=d.inemaccbot||{},s=d.servicos||{};
+  bots:function(d){var v=d.v3||{},j=v.jobs||{},a=d.ARCKHÉccbot||{},s=d.servicos||{};
     return bloco('Serviços',Object.keys(s).map(function(k){return lnt(k,s[k]==='active'?'no ar':s[k],s[k]==='active'?'':'erro')}).join(''))
       +bloco('v3',lnt('rodando agora',n(j.rodando,0))+lnt('na fila',n(j.na_fila,0))+lnt('pedidos hoje',n(j.criados_hoje,0))+lnt('sessões na última hora',n(v.sessoes_1h,0))+(v.custo_hoje?lnt('custo hoje','US$ '+Number(v.custo_hoje.usd||0).toFixed(2)+' em '+n(v.custo_hoje.chamadas,0)+' chamadas'):''))
       +bloco('Falhas do v3 (24 h)',(v.falhas_24h||[]).map(function(f){return lnt('#'+f.id+' '+(f.tarefa||''),(f.erro||'falhou')+' · '+ha(f.quando),'erro')}).join('')||lnt('falhas','nenhuma'))
-      +bloco('inemaccbot',(a.jobs?lnt('rodando / fila',n(a.jobs.rodando,0)+' / '+n(a.jobs.na_fila,0)):'')+(a.fluxos_abertos||[]).map(function(f){return lnt('fluxo '+f.tipo,f.slug+' · '+f.status)}).join('')+(a.aguardando_ok||[]).map(function(f){return lnt('esperando seu OK',f.slug+' · fase '+f.fase,'aviso')}).join('')+(a.falhas_24h||[]).map(function(f){return lnt('falhou #'+f.id,f.erro||'',' erro')}).join(''))},
+      +bloco('ARCKHÉccbot',(a.jobs?lnt('rodando / fila',n(a.jobs.rodando,0)+' / '+n(a.jobs.na_fila,0)):'')+(a.fluxos_abertos||[]).map(function(f){return lnt('fluxo '+f.tipo,f.slug+' · '+f.status)}).join('')+(a.aguardando_ok||[]).map(function(f){return lnt('esperando seu OK',f.slug+' · fase '+f.fase,'aviso')}).join('')+(a.falhas_24h||[]).map(function(f){return lnt('falhou #'+f.id,f.erro||'',' erro')}).join(''))},
   producao:function(d){var lr=function(x){return lnt(x.unidade+(x.edicao?' · '+x.edicao:''),(x.resultado||'rodando')+(x.dur_s?' em '+Math.round(x.dur_s/60)+' min':'')+(x.motivo?' — '+x.motivo:'')+(x.presa?' · presa há '+x.aberta_min+' min':'')+(x.interrompida?' pelo reinício da máquina (nêo terminou)':''),x.presa||x.resultado==='falhou'?'erro':x.interrompida?'aviso':'')};
     return bloco('Rodadas de hoje',(d.hoje||[]).map(lr).join('')||lnt('hoje','nenhuma rodada ainda'))+bloco('Presas',(d.presas||[]).map(lr).join(''))+bloco('Interrompidas pelo reinício',(d.interrompidas||[]).map(lr).join(''))+bloco('Falhas',(d.falhas||[]).map(lr).join(''))
       +bloco('Esperas longas (HeyGen etc.)',(d.esperas||[]).map(function(e){return lnt(e.chave,e.estado+' desde '+quando(e.desde)+(e.passou_teto?' · passou do teto':''),e.passou_teto?'aviso':'')}).join(''))
@@ -349,7 +349,7 @@ function abrirDet(chave){if(!D)return;var p=chave.split(':'),tit='',h='',fala=''
     try{h+=g&&g.ok?DET[nome](g.dados||{}):lnt('fonte',(g&&g.erro)||'sem dados','aviso')}catch(e){h+=lnt('erro ao ler',e.message,'erro')}
     if(g&&g.ausentes&&g.ausentes.length)h+=bloco('Fontes sem dados',lnt('arquivos',g.ausentes.join(', '),'aviso'))}
   else if(p[0]==='esp'){var x=esperando().filter(function(i){return i.id===p[1]})[0];if(!x)return;tit='Esperando você';fala=x.texto;
-    var o={alerta:'Alerta automático do painel: uma regra viu algo fora do normal agora.',manual:'Aviso manual com prazo, guardado em ~/.config/inema/painel-avisos.json.',pendencia:'Pendência anotada no hub ~/projetos/wifi/pendencias.md (o que você pediu para olhar depois).',falha:'Falha de um trabalho dos bots nas últimas 24 h.'};
+    var o={alerta:'Alerta automático do painel: uma regra viu algo fora do normal agora.',manual:'Aviso manual com prazo, guardado em ~/.config/ARCKHÉ/painel-avisos.json.',pendencia:'Pendência anotada no hub ~/projetos/wifi/pendencias.md (o que você pediu para olhar depois).',falha:'Falha de um trabalho dos bots nas últimas 24 h.'};
     h='<p class="exp">'+esc(x.texto)+'</p>'+lnt('tipo',o[x.tipo]||x.tipo)+lnt('nível',x.nivel==='erro'?'erro':x.nivel==='aviso'?'atençêo':'informaçêo',x.nivel)+lnt('marcado na tela',oculto(x.id)?rotMarca(marcas[x.id]):'nêo');
     var it=(D.grupos.esperando&&D.grupos.esperando.dados&&D.grupos.esperando.dados.itens)||[],orig=it.concat(D.alertas||[]).filter(function(i){return i.texto===x.texto})[0];
     if(orig&&orig.grupo&&NOMES[orig.grupo])h+='<p class="dica">Vem de <a href="#" data-det="sis:'+orig.grupo+'">'+esc(NOMES[orig.grupo])+'</a> — clique para ver o sistema.</p>'}
@@ -423,7 +423,7 @@ $('listaEsp').addEventListener('click',function(ev){var v=ev.target.closest('but
   if(m==='visto')marcas[b.dataset.id]={m:'visto',em:Date.now()};else if(m==='depois')marcas[b.dataset.id]={m:'depois',ate:Date.now()+DEPOIS_H*3600e3};else delete marcas[b.dataset.id];
   salvarMarcas();desenhar()});
 // Botêo "Avisos no PC": pede a permissêo do navegador uma vez. Só funciona em https ou 127.0.0.1 (a 3143 por IP da rede nêo deixa).
-function pintarAvisos(){var b=$('bAvisos');if(!b)return;var ok='Notification'in window&&window.isSecureContext;b.disabled=!ok;b.title=ok?'Aviso do sistema quando uma sessêo perguntar algo, o inemaccbot pedir OK ou der erro':'Este endereço nêo permite aviso (use 127.0.0.1:3142 ou ccc.inema.pro)';
+function pintarAvisos(){var b=$('bAvisos');if(!b)return;var ok='Notification'in window&&window.isSecureContext;b.disabled=!ok;b.title=ok?'Aviso do sistema quando uma sessêo perguntar algo, o ARCKHÉccbot pedir OK ou der erro':'Este endereço nêo permite aviso (use 127.0.0.1:3142 ou ccc.ARCKHÉ.pro)';
   var on=ok&&AV.ligado&&Notification.permission==='granted';b.firstChild.textContent='Avisos: '+(on?'ligados':'desligados');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
 // ---------- fala ----------
 // Voz: prefere mulher em pt-BR (Nei, 10/11: "pode ser uma mulher, q saiba falar português correto e termos em inglês").
@@ -475,7 +475,7 @@ var CMDS={
   espera:function(){var ab=esperando().filter(function(x){return!oculto(x.id)});if(!ab.length)return falar('Nada esperando você. Tudo marcado.','livre');
     falar(plural(ab.length,'coisa esperando','coisas esperando')+' você. '+ab.slice(0,3).map(function(x,i){return(i+1)+': '+x.texto}).join('. ')+'.','esperando você')},
   modo:function(){var ms=['lista','icones','graficos'],m=ms[(ms.indexOf(MODO)+1)%3];trocarModo(m);falar('Visêo: '+{lista:'lista',icones:'ícones',graficos:'gráficos'}[m]+'.','visêo')},
-  avisos:function(){if(!('Notification'in window)||!window.isSecureContext)return falar('Este endereço nêo permite aviso do sistema. Abra pelo 127.0.0.1 ou pelo ccc.inema.pro.','avisos');
+  avisos:function(){if(!('Notification'in window)||!window.isSecureContext)return falar('Este endereço nêo permite aviso do sistema. Abra pelo 127.0.0.1 ou pelo ccc.ARCKHÉ.pro.','avisos');
     if(AV.ligado&&Notification.permission==='granted'){AV.ligado=false;LS.set('jarvis.avisos','0');pintarAvisos();return falar('Avisos desligados.','avisos')}
     Notification.requestPermission().then(function(p){AV.ligado=p==='granted';LS.set('jarvis.avisos',AV.ligado?'1':'0');pintarAvisos();falar(AV.ligado?'Avisos ligados. Quando uma sessêo perguntar algo, eu aviso mesmo com a aba escondida.':'O navegador bloqueou os avisos. Libere nas permissões do site.','avisos')})},
   foco:function(){var on=document.body.classList.toggle('foco');$('bFoco').classList.toggle('on',on);$('bFoco').setAttribute('aria-pressed',String(on));falar(on?'Modo foco ligado. Escondi os painéis.':'Modo foco desligado.',on?'modo foco':'')}
@@ -554,7 +554,7 @@ partida();
 
 export const JARVIS_HTML = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>JARVIS — Painel INEMA</title>${PWA_HEAD}
+<title>JARVIS — Painel ARCKHÉ</title>${PWA_HEAD}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <style>${JARVIS_CSS}</style></head>
@@ -562,7 +562,7 @@ export const JARVIS_HTML = `<!doctype html>
 <div id="partida" aria-hidden="true"><pre id="partidaTxt"></pre></div>
 <div class="app">
   <header>
-    <span class="marca">JARVIS · INEMA</span>
+    <span class="marca">JARVIS · ARCKHÉ</span>
     <span class="ver" id="ver">carregando…</span>
     <span class="data" id="data"></span>
     <span class="relogio" id="relogio">--:--</span>

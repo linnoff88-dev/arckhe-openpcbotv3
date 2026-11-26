@@ -37,8 +37,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -103,15 +103,15 @@
   #motores a:focus-visible,#motores summary:focus-visible{outline:2px solid var(--amb);outline-offset:4px}
   @media(max-width:600px){nav .wrap{height:auto;min-height:60px;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}nav .links{gap:8px}nav .links>.btn{display:none}nav .brand{font-size:.9rem}}
 </style>
-<link href="https://inematds.github.io/openpcbotv3/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/openpcbotv3/guia/en/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/openpcbotv3/guia/es/" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/es/" hreflang="es" rel="alternate"/></head>
+<body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <nav><div class="wrap">
 <a class="brand" href="#top"><span class="emoji">🤖</span> openpcbot v3</a>
 <span class="sep">|</span>
 <span class="clubpro">
-<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="ARCKHÉ" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 <span class="sep">-</span>
-<a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
+<a class="pro" href="https://ARCKHÉ.pro" rel="noopener" target="_blank">PRO</a>
 </span>
 <div class="links">
 <a class="sec" href="#oque">What it is</a>
@@ -120,7 +120,7 @@
 <a class="sec" href="#exemplos">Examples</a>
 <a class="sec" href="#motores">Engines</a>
 <button aria-label="Toggle theme" class="tgl" id="themeToggle" title="Toggle theme">🌙</button>
-<a class="btn" href="https://github.com/inematds/openpcbotv3" rel="noopener" target="_blank">GitHub</a>
+<a class="btn" href="https://github.com/linnoff88-dev/openpcbotv3" rel="noopener" target="_blank">GitHub</a>
 </div>
 </div></nav>
 <header class="hero" id="top">
@@ -132,7 +132,7 @@
 <p class="lead">Durable SQLite queue, Ollama manager with RAM preflight, per-call cost with budget, and a brain that remembers in PT-BR. Runs alongside v2 until parity.</p>
 <div class="cta">
 <a class="btn" href="#guia">Start the guide</a>
-<a class="btn ghost" href="https://github.com/inematds/openpcbotv3" rel="noopener" target="_blank">View on GitHub</a>
+<a class="btn ghost" href="https://github.com/linnoff88-dev/openpcbotv3" rel="noopener" target="_blank">View on GitHub</a>
 </div>
 </div>
 <figure><img alt="Illustration of openpcbot v3: personal assistant running locally" src="../assets/hero.jpg"/></figure>
@@ -145,7 +145,7 @@
 <h2>Successor to openpcbot v2, designed from real pain points</h2>
 <p class="sub">v2 works, but it's a monolith with no queue, no per-call cost tracking, and no Ollama management, and it experienced two out-of-memory crashes in August. v3 builds on what's already been completed and tested in other local repos, and organizes it in layers.</p>
 <div class="grid g3">
-<div class="card"><h3>🧱 A real queue</h3><p>Atomic claim, heartbeat lease, backoff, idempotency, and graceful drain, ported from inemaccbot with the original 107 tests. Lanes by type of work, one <code>Claude / Codex</code> at a time.</p></div>
+<div class="card"><h3>🧱 A real queue</h3><p>Atomic claim, heartbeat lease, backoff, idempotency, and graceful drain, ported from ARCKHÉccbot with the original 107 tests. Lanes by type of work, one <code>Claude / Codex</code> at a time.</p></div>
 <div class="card"><h3>🧠 Brain in PT-BR</h3><p>Memories with salience and decay, FTS5 + bge-m3 vector search, nightly consolidation that detects contradictions, and a curated vault that only saves with your approval.</p></div>
 <div class="card"><h3>💸 Cost and RAM under control</h3><p>Every LLM call goes through a single gateway: local tier → low-cost → premium, monthly budget with a hard limit, and a preflight that refuses to load a large model without 40 GB free.</p></div>
 </div>
@@ -215,7 +215,7 @@ npm run ia -- validar</code></pre>
 </ol>
 <p><strong>No tokens used for the decision does not mean execution uses none.</strong> The refused call may already have done part of the work; checking availability with a new call may also consume quota. Claude will use its own subscription to continue and receive the saved context. If both engines are limited, or the state of an external action is uncertain, the process should wait or request intervention.</p>
 <p>Automatic resumption requires progress tracking independent of the model. There is currently no automatic switch when quota runs out. The API agent executor, with shell and connectors, is also NOT READY; the old message adapters are not equivalent to this complete agent.</p>
-<p><a href="https://github.com/inematds/openpcbotv3/blob/main/docs/MOTORES-ASSINATURA.md" target="_blank" rel="noopener">Operations and limitations (in Portuguese)</a> · <a href="https://github.com/inematds/openpcbotv3/blob/main/docs/PLANO-MULTIPROVEDORES.md" target="_blank" rel="noopener">Complete plan, subject to approval (in Portuguese)</a></p>
+<p><a href="https://github.com/linnoff88-dev/openpcbotv3/blob/main/docs/MOTORES-ASSINATURA.md" target="_blank" rel="noopener">Operations and limitations (in Portuguese)</a> · <a href="https://github.com/linnoff88-dev/openpcbotv3/blob/main/docs/PLANO-MULTIPROVEDORES.md" target="_blank" rel="noopener">Complete plan, subject to approval (in Portuguese)</a></p>
 </div></section>
 
 <section id="pre"><div class="wrap">
@@ -243,7 +243,7 @@ PISO_RAM_GB=40</pre></div>
 <div class="step"><div class="b">1</div><div>
 <h3>Install and configure</h3>
 <p>Copy the example from <code>.env</code> and fill in only what belongs to v3.</p>
-<pre><span class="k">git clone</span> <span class="s">git@github.com:inematds/openpcbotv3.git</span> &amp;&amp; <span class="k">cd</span> openpcbotv3
+<pre><span class="k">git clone</span> <span class="s">git@github.com:linnoff88-dev/openpcbotv3.git</span> &amp;&amp; <span class="k">cd</span> openpcbotv3
 <span class="k">npm install</span>
 <span class="k">cp</span> .env.exemplo .env   <span class="c"># TELEGRAM_BOT_TOKEN_V3, PORT_V3, PISO_RAM_GB, ORCAMENTO_MENSAL_USD</span></pre>
 </div></div>
@@ -325,9 +325,9 @@ PISO_RAM_GB=40</pre></div>
 <footer>
 <div class="wrap">
 <div class="pill">TypeScript · Node 20</div><div class="pill">SQLite · FTS5</div><div class="pill">Ollama · qwen3.8 · bge-m3</div><div class="pill">grammy</div><div class="pill">Claude Code · Codex CLI</div><div class="pill">systemd --user</div>
-<p style="margin-top:18px">openpcbot v3 · INEMA research and education project ·
-      <a href="https://github.com/inematds/openpcbotv3">inematds/openpcbotv3</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+<p style="margin-top:18px">openpcbot v3 · ARCKHÉ research and education project ·
+      <a href="https://github.com/linnoff88-dev/openpcbotv3">linnoff88-dev/openpcbotv3</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <script>

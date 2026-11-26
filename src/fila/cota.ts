@@ -26,7 +26,7 @@ function formatar(ate: number): string {
 }
 
 export function cotaDb(env: NodeJS.ProcessEnv = process.env): string {
-  return env.INEMA_COTA_DB || resolve(homedir(), '.local/state/enginebridge/state.sqlite');
+  return env.ARCKHÉ_COTA_DB || resolve(homedir(), '.local/state/enginebridge/state.sqlite');
 }
 
 /** Identidade da cota: motor + perfil de login. Mesmas chaves do `ia_motor.py`. */

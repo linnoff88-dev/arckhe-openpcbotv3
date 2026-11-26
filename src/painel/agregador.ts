@@ -11,7 +11,7 @@ import { coletarPublicacao } from './fontes/publicacao.js';
 import { coletarEscada } from './fontes/escada.js';
 import { coletarTendencias, type Oportunidades } from './fontes/tendencias.js';
 import { alertasPay, coletarPay } from './fontes/pay.js';
-import { alertasUso, coletarInemapro, coletarPortal } from './fontes/uso.js';
+import { alertasUso, coletarARCKHÉpro, coletarPortal } from './fontes/uso.js';
 import { coletarRadar } from './fontes/radar.js';
 import { coletarVps } from './fontes/vps.js';
 import { coletarApis } from './fontes/apis.js';
@@ -36,8 +36,8 @@ export function montarEsperando(g: GruposColetados, pendencias: { titulo: string
   const out: ItemEsperando[] = [];
   // Pay e bancos (Nei, 14/11): robô de pagamento com problema vai para o topo.
   for (const a of alertasPay(g.pay?.dados)) out.push({ tipo: 'falha', nivel: a.nivel, grupo: 'pay', texto: a.texto });
-  // INEMA.PRO (Nei, 14/11): rotina do cron que falhou ou vigia de uso parado.
-  for (const a of alertasUso(g.inemapro?.dados)) out.push({ tipo: 'falha', nivel: a.nivel, grupo: 'inemapro', texto: a.texto });
+  // ARCKHÉ.PRO (Nei, 14/11): rotina do cron que falhou ou vigia de uso parado.
+  for (const a of alertasUso(g.ARCKHÉpro?.dados)) out.push({ tipo: 'falha', nivel: a.nivel, grupo: 'ARCKHÉpro', texto: a.texto });
   // Radar de oportunidades (Nei, 13/11): pauta esperando "faz N" no v3, ou erro se nêo rodou.
   if (oport) {
     const esp = oport.pautas.filter((p) => p.estado === 'esperando');
@@ -46,11 +46,11 @@ export function montarEsperando(g: GruposColetados, pendencias: { titulo: string
     for (const p of oport.pautas.filter((x) => x.estado === 'falhou')) out.push({ tipo: 'falha', nivel: 'erro', grupo: 'tendencias', texto: `Radar: pauta ${p.slug} falhou — ${p.ultima.replace(/^FALHOU:\s*/, '')}` });
   }
   for (const f of g.bots.dados?.v3?.falhas_24h ?? []) out.push({ tipo: 'falha', nivel: 'erro', grupo: 'bots', texto: `v3 #${f.id} ${f.tarefa} falhou` });
-  for (const f of g.bots.dados?.inemaccbot?.falhas_24h ?? []) out.push({ tipo: 'falha', nivel: 'erro', grupo: 'bots', texto: `inemaccbot #${f.id} ${f.tarefa} falhou` });
+  for (const f of g.bots.dados?.ARCKHÉccbot?.falhas_24h ?? []) out.push({ tipo: 'falha', nivel: 'erro', grupo: 'bots', texto: `ARCKHÉccbot #${f.id} ${f.tarefa} falhou` });
   for (const r of g.producao.dados?.falhas ?? []) out.push({ tipo: 'falha', nivel: 'erro', grupo: 'producao', texto: `${r.unidade} falhou${r.motivo ? ': ' + r.motivo : ''}` });
   for (const r of g.producao.dados?.presas ?? []) out.push({ tipo: 'presa', nivel: 'erro', grupo: 'producao', texto: `${r.unidade} parada há ${r.aberta_min} min` });
   for (const e of g.producao.dados?.esperas ?? []) if (((e.estado === 'falhou' || e.estado === 'parado') && e.recente) || e.passou_teto) out.push({ tipo: 'espera', nivel: 'aviso', grupo: 'producao', texto: `Espera ${e.chave}: ${e.passou_teto ? 'passou do teto' : e.estado}` });
-  for (const a of aguardandoOk) out.push({ tipo: 'ok', nivel: 'aviso', grupo: 'bots', texto: `inemaccbot aguarda seu OK: ${a.slug} (${a.fase})` });
+  for (const a of aguardandoOk) out.push({ tipo: 'ok', nivel: 'aviso', grupo: 'bots', texto: `ARCKHÉccbot aguarda seu OK: ${a.slug} (${a.fase})` });
   // Sessêo viva que terminou a vez com pergunta (Nei, 13/11): vira item e aviso do navegador.
   for (const t of g.terminais.dados?.vivos ?? []) { const q = t.transcript?.pergunta; if (q) out.push({ tipo: 'pergunta', nivel: 'aviso', grupo: 'terminais', texto: `${t.projeto} pergunta: ${q}` }); }
   for (const t of g.terminais.dados?.interrompidos ?? []) out.push({ tipo: 'terminal', nivel: 'aviso', grupo: 'terminais', texto: `Terminal interrompido em ${t.projeto}` });
@@ -61,13 +61,13 @@ export function montarEsperando(g: GruposColetados, pendencias: { titulo: string
 
 export interface Painel {
   versao: string; gerado_em: number; ms: number;
-  grupos: GruposColetados & { vagas: Grupo<Awaited<ReturnType<typeof coletarVagas>>['dados']>; radar: Grupo<ReturnType<typeof coletarRadar>['dados']>; escada: Grupo<ReturnType<typeof coletarEscada>['dados']>; tendencias: Grupo<ReturnType<typeof coletarTendencias>['dados']>; pay: Grupo<ReturnType<typeof coletarPay>['dados']>; portal: Grupo<ReturnType<typeof coletarPortal>['dados']>; esperando: Grupo<{ itens: ItemEsperando[] }>; v3: Grupo<unknown>; inemaccbot: Grupo<unknown>; v2: Grupo<unknown> };
+  grupos: GruposColetados & { vagas: Grupo<Awaited<ReturnType<typeof coletarVagas>>['dados']>; radar: Grupo<ReturnType<typeof coletarRadar>['dados']>; escada: Grupo<ReturnType<typeof coletarEscada>['dados']>; tendencias: Grupo<ReturnType<typeof coletarTendencias>['dados']>; pay: Grupo<ReturnType<typeof coletarPay>['dados']>; portal: Grupo<ReturnType<typeof coletarPortal>['dados']>; esperando: Grupo<{ itens: ItemEsperando[] }>; v3: Grupo<unknown>; ARCKHÉccbot: Grupo<unknown>; v2: Grupo<unknown> };
   alertas: AlertaPainel[];
 }
 
 export async function montarPainel(d: DepsPainel): Promise<Painel> {
   const t0 = Date.now();
-  const [maquina, bots, producao, publicacao, creditos, sites, vagas, terminais, radar, vps, apis, escada, tendencias, pay, inemapro, portal] = await Promise.all([
+  const [maquina, bots, producao, publicacao, creditos, sites, vagas, terminais, radar, vps, apis, escada, tendencias, pay, ARCKHÉpro, portal] = await Promise.all([
     grupo(d, async () => ({ dados: await coletarMaquina(d), ausentes: [] })),
     grupo(d, () => coletarBots(d)),
     grupo(d, () => coletarProducao(d)),
@@ -82,13 +82,13 @@ export async function montarPainel(d: DepsPainel): Promise<Painel> {
     grupo(d, () => coletarEscada(d)),
     grupo(d, () => coletarTendencias(d)),
     grupo(d, () => coletarPay(d)),
-    grupo(d, () => coletarInemapro(d)),
+    grupo(d, () => coletarARCKHÉpro(d)),
     grupo(d, () => coletarPortal(d)),
   ]);
-  const g: GruposColetados = { maquina, bots, producao, publicacao, creditos, sites, terminais, vps, apis, pay, inemapro };
+  const g: GruposColetados = { maquina, bots, producao, publicacao, creditos, sites, terminais, vps, apis, pay, ARCKHÉpro };
   const esperando = await grupo(d, () => {
     const pend = coletarPendencias(d);
-    return { dados: { itens: montarEsperando(g, pend, bots.dados?.inemaccbot?.aguardando_ok ?? [], tendencias.dados?.oportunidades ?? null) }, ausentes: pend === null ? ['pendencias.md'] : [] };
+    return { dados: { itens: montarEsperando(g, pend, bots.dados?.ARCKHÉccbot?.aguardando_ok ?? [], tendencias.dados?.oportunidades ?? null) }, ausentes: pend === null ? ['pendencias.md'] : [] };
   });
   const alertas = avaliarAlertas(g, d.agora());
   if (d.enviarTelegram) {
@@ -97,9 +97,9 @@ export async function montarPainel(d: DepsPainel): Promise<Painel> {
   // Um quadro por bot (Nei, 11/11): mesmos dados do grupo "bots", fatiados.
   const fatia = <T>(f: (b: NonNullable<typeof bots.dados>) => T) => ({ ...bots, dados: bots.dados ? f(bots.dados) : undefined });
   const v3 = fatia((b) => ({ servico: b.servicos.openpcbotv3 ?? 'desconhecido', bot: b.v3 }));
-  const inemaccbot = fatia((b) => ({ servico: b.servicos.inemaccbot ?? 'desconhecido', bot: b.inemaccbot }));
+  const ARCKHÉccbot = fatia((b) => ({ servico: b.servicos.ARCKHÉccbot ?? 'desconhecido', bot: b.ARCKHÉccbot }));
   const v2 = fatia((b) => ({ servico: b.servicos.openpcbot ?? 'desconhecido', bot: b.v2 }));
-  return { versao: d.versao, gerado_em: d.agora(), ms: Date.now() - t0, grupos: { ...g, vagas, radar, escada, tendencias, pay, portal, esperando, v3, inemaccbot, v2 }, alertas };
+  return { versao: d.versao, gerado_em: d.agora(), ms: Date.now() - t0, grupos: { ...g, vagas, radar, escada, tendencias, pay, portal, esperando, v3, ARCKHÉccbot, v2 }, alertas };
 }
 
 export { falhaCompletaV3 };

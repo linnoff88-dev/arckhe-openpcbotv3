@@ -1,6 +1,6 @@
 ---
 name: kling
-description: Gera imagem e vídeo com o Kling AI pelo CLI oficial (conta Pro do Nei, já logada). Aceita imagem LOCAL no image-to-video (upload automático). Use quando o usuário citar "kling", pedir vídeo cinematográfico, animar uma foto com o Kling, ou personagem falando com áudio nativo. Toda geraçêo é paga e nêo cancela — nada de job de teste.
+description: Gera imagem e vídeo com o Kling AI pelo CLI oficial (conta Pro do Nei, já logada). Aceita imagem LOCAL no image-to-video (upload automático). Use quando o usuário citar "kling", pedir vídeo cARCKHÉtográfico, animar uma foto com o Kling, ou personagem falando com áudio nativo. Toda geraçêo é paga e nêo cancela — nada de job de teste.
 ---
 
 # Kling AI

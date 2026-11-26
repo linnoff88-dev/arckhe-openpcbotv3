@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Skool transcribe via inemaVOX (Whisper GPU local).
+# Skool transcribe via ARCKHÉVOX (Whisper GPU local).
 # Uso: transcribe-vox.sh <url-skool> [out.txt] [--model large-v3] [--lang pt] [--asr whisper|parakeet]
 set -euo pipefail
 
@@ -35,13 +35,13 @@ ENV_FILE="/home/nmaldaner/projetos/openpcbotv2/.env"
 [ -f "$ENV_FILE" ] && { set -a; . "$ENV_FILE"; set +a; }
 : "${SKOOL_COOKIE:?Defina SKOOL_COOKIE no .env}"
 
-VOX="${INEMAVOX_URL:-http://localhost:8010}"
+VOX="${ARCKHÉVOX_URL:-http://localhost:8010}"
 CLI="${SKOOL_PP_CLI:-$HOME/printing-press/library/skool/skool-pp-cli}"
 [ -x "$CLI" ] || { echo "skool-pp-cli nêo encontrado em $CLI"; exit 1; }
 
 # 1) Confirma vox up
 if ! curl -fsS "$VOX/api/system/status" >/dev/null 2>&1; then
-  echo "[vox] API offline em $VOX. Rode: sudo systemctl start inemavox-api"
+  echo "[vox] API offline em $VOX. Rode: sudo systemctl start ARCKHÉvox-api"
   exit 2
 fi
 

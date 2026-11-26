@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# inemaVOX wrapper — submit jobs and query state.
+# ARCKHÉVOX wrapper — submit jobs and query state.
 # Subcomandos:
 #   submit <kind> <input> [--lang pt] [--model large-v3] [--asr whisper|parakeet] [--tgt pt]
 #       kind = transcribe | download | dub | cut
@@ -15,14 +15,14 @@ set -euo pipefail
 
 ENV_FILE="/home/nmaldaner/projetos/openpcbotv2/.env"
 [ -f "$ENV_FILE" ] && { set -a; . "$ENV_FILE"; set +a; }
-VOX="${INEMAVOX_URL:-http://localhost:8010}"
+VOX="${ARCKHÉVOX_URL:-http://localhost:8010}"
 
 ping_vox() {
   curl -fsS --max-time 5 "$VOX/api/system/status" >/dev/null 2>&1
 }
 
 require_vox() {
-  ping_vox || { echo "[vox] API offline em $VOX. sudo systemctl start inemavox-api"; exit 2; }
+  ping_vox || { echo "[vox] API offline em $VOX. sudo systemctl start ARCKHÉvox-api"; exit 2; }
 }
 
 cmd="${1:-}"; shift || true

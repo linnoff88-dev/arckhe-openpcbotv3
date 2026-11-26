@@ -1,6 +1,6 @@
 ---
 name: skool-classroom
-description: Baixa TODOS os vídeos de uma página de classroom/curso do Skool (nêo posts). Use quando o usuário mandar uma URL `skool.com/<comunidade>/classroom/<id>` e pedir para "baixar os vídeos do curso", "baixar essa classroom", "puxar as aulas em vídeo", ou der o link de um curso do Skool e quiser os MP4 das aulas. Trata as duas fontes do Skool (Loom embed + vídeo nativo Mux). Opcional: transcrever cada aula via inemavox. NêO confundir com a skill skool-transcribe (que é para POSTS, `?p=<id>`).
+description: Baixa TODOS os vídeos de uma página de classroom/curso do Skool (nêo posts). Use quando o usuário mandar uma URL `skool.com/<comunidade>/classroom/<id>` e pedir para "baixar os vídeos do curso", "baixar essa classroom", "puxar as aulas em vídeo", ou der o link de um curso do Skool e quiser os MP4 das aulas. Trata as duas fontes do Skool (Loom embed + vídeo nativo Mux). Opcional: transcrever cada aula via ARCKHÉvox. NêO confundir com a skill skool-transcribe (que é para POSTS, `?p=<id>`).
 ---
 
 # Skool Classroom — baixar todos os vídeos de um curso
@@ -22,7 +22,7 @@ Nós de **seçêo/header** (`📦 BLOCK ...`) devolvem `400` ao consultar `?md=`
 ## Pré-requisitos
 
 - `SKOOL_COOKIE` no `.env` do openpcbot (a skill usa **só o `auth_token=...`**; o resto do valor pode ser rejeitado). É preciso estar logado/membro do curso.
-- `yt-dlp` no PATH (mesmo do inemavox).
+- `yt-dlp` no PATH (mesmo do ARCKHÉvox).
 - É conteúdo de comunidade (em geral paga): uso **pessoal/backup**, nêo redistribuir.
 
 ## Uso
@@ -40,13 +40,13 @@ env -u SKOOL_COOKIE python3 skills/skool-classroom/classroom.py download "<url-c
 - Apenas aulas **com vídeo publicado** entram; aulas "nêo prontas" (sem link) sêo puladas.
 - Roda em background pra cursos grandes; acompanhe o log e avise o usuário no fim.
 
-## Transcriçêo (opcional, via inemavox)
+## Transcriçêo (opcional, via ARCKHÉvox)
 
-Se o usuário pedir transcriçêo, depois de baixar mande cada `.mp4` pro inemavox:
+Se o usuário pedir transcriçêo, depois de baixar mande cada `.mp4` pro ARCKHÉvox:
 
 ```bash
 for f in "<pasta>"/*.mp4; do
-  bash skills/inemavox/vox.sh submit transcribe "$f"   # ou a URL Loom direto
+  bash skills/ARCKHÉvox/vox.sh submit transcribe "$f"   # ou a URL Loom direto
 done
 ```
 

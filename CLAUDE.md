@@ -32,7 +32,7 @@ Fase 8 (corte) **nêo** começa sem ordem explícita. O v2 (`openpcbot`) continu
 
 ## Git
 
-Remote `inematds/openpcbotv3`; autor `inematds <inematds@gmail.com>` (regra global). Commit por fase; push no fim.
+Remote `linnoff88-dev/openpcbotv3`; autor `linnoff88-dev <linnoff88-dev@gmail.com>` (regra global). Commit por fase; push no fim.
 
 ## Self-learning
 
@@ -40,7 +40,7 @@ When I correct you, or you catch yourself making a mistake: before continuing, a
 
 ## Lessons
 
-- Comunidade VIP (e-mail/Telegram): preparar no TLGruposVIP para envio manual; no e-mail reutilizar o HTML completo e os banners das campanhas anteriores, nunca substituir por HTML simples. Divulgaçêo aponta para https://inema.club. Ler COMUNIDADE-VIP-ENVIOS.md. (19/09/2026)
+- Comunidade VIP (e-mail/Telegram): preparar no TLGruposVIP para envio manual; no e-mail reutilizar o HTML completo e os banners das campanhas anteriores, nunca substituir por HTML simples. Divulgaçêo aponta para https://ARCKHÉ AI. Ler COMUNIDADE-VIP-ENVIOS.md. (19/09/2026)
 
 - `keep_alive` do Ollama: `-1` é número, nêo string; durações sêo `"10m"`. Validar contra a API antes de assumir o formato do plano.
 - Em `execSync('pgrep -f ...')` o próprio `sh -c` entra na contagem; usar `pgrep -x` ou filtrar. `grep -c` sem match sai com código 1: `|| true`.

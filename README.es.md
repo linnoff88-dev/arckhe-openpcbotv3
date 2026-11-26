@@ -8,7 +8,7 @@ openpcbotv3 es un asistente personal que puedes usar por Telegram, el panel Jarv
 
 Plan y arquitectura: [PLANO-MIGRACAO-V3.md](PLANO-MIGRACAO-V3.md). Estado por fase: [CHANGELOG.md](CHANGELOG.md). Fallas: [FALHAS.md](FALHAS.md).
 
-Bot en Telegram: **@inemav3bot** (el v2 continúa en @inemaclaudebot).
+Bot en Telegram: **@ARCKHÉv3bot** (el v2 continúa en @ARCKHÉclaudebot).
 
 **Conectar correos electrónicos, agendas y Telegram al cerebro:** [docs/CONECTORES.md](docs/CONECTORES.md).
 
@@ -59,7 +59,7 @@ Continuar en Claude consume su suscripción, incluso para recibir el contexto. L
 
 El registro duradero del progreso, el cambio automático controlado y las API como agentes completos forman parte de la adaptación completa, que está pendiente de aprobación. En esta etapa no se habilitó ninguna API nueva.
 
-[Paso a paso en la guía](https://inematds.github.io/openpcbotv3/guia/es/#motores) · [Operación y límites (en portugués)](docs/MOTORES-ASSINATURA.md) · [Plan completo (en portugués)](docs/PLANO-MULTIPROVEDORES.md)
+[Paso a paso en la guía](https://linnoff88-dev.github.io/arckhe-/guia/es/#motores) · [Operación y límites (en portugués)](docs/MOTORES-ASSINATURA.md) · [Plan completo (en portugués)](docs/PLANO-MULTIPROVEDORES.md)
 
 ## Jev para observar el enrutamiento
 
@@ -69,7 +69,7 @@ Los comandos Jev también están en la ayuda del bot: envía `/help` o `/ajuda` 
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/openpcbotv3/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 ---
 
@@ -158,7 +158,7 @@ Especialistas en paralelo (estándar grokky): cuando el enrutador indica `consul
 
 ---
 
-## 5. Cola (`src/fila/`, portada del inemaccbot)
+## 5. Cola (`src/fila/`, portada del ARCKHÉccbot)
 
 SQLite con claim atómico (`UPDATE ... RETURNING`), lease con heartbeat cada 30 s, backoff exponencial, idempotencia por `idem_key`, cancelación sin carrera, drain ordenado en `SIGTERM` (renueva el lease mientras espera, aborta después de 110 s). Los jobs nunca se eliminan: son el historial.
 
@@ -343,7 +343,7 @@ YAML en `config/`: `ollama.yaml` (funciones, límite, probe), `precos.yaml` (USD
 src/
   bus/           bus de eventos tipado
   canais/        telegram · cli · http(+dashboard) · slack · whatsapp(stub) · guardia de exfiltración
-  fila/          store/worker/runner portados del inemaccbot (lanes: chat, agente, ollama, cron, io)
+  fila/          store/worker/runner portados del ARCKHÉccbot (lanes: chat, agente, ollama, cron, io)
   orquestrador/  orquestador · enrutador · comandos · agente-cli · skills · agentes · tareas-fila
   ollama/        gestor (registry, preflight, probe) · cliente HTTP · ram
   custo/         gateway (único punto de LLM) · registro · presupuesto · precios
@@ -365,7 +365,7 @@ Reglas: ningún módulo supera las 500 líneas; todas las llamadas de LLM pasan 
 ## 15. Lo que aún falta
 
 - **Fase 8 (corte)**: cambiar el token de producción, v2 en solo lectura durante 30 días, archivar. Solo con una orden explícita.
-- **Fase 10 (anotada)**: cliente MCP nativo en la ruta de Ollama, servidor MCP de inemavox, voz en Telegram ([docs/VOZ-TELEGRAM.md](docs/VOZ-TELEGRAM.md) — hoy solo la tiene el v2), `/retry` `/undo`, pie de uso, estado de skills ([docs/INCORPORAR-V3.md](docs/INCORPORAR-V3.md)).
+- **Fase 10 (anotada)**: cliente MCP nativo en la ruta de Ollama, servidor MCP de ARCKHÉvox, voz en Telegram ([docs/VOZ-TELEGRAM.md](docs/VOZ-TELEGRAM.md) — hoy solo la tiene el v2), `/retry` `/undo`, pie de uso, estado de skills ([docs/INCORPORAR-V3.md](docs/INCORPORAR-V3.md)).
 - WhatsApp real (daemon separado), Slack activado.
 - `steer` no se inyecta al agente en ejecución (ver 9b).
 - Retención de la tabla `jobs` (hoy nunca se purga; ~1,5 k líneas/día con el cron de recordatorios).

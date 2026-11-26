@@ -11,7 +11,7 @@ O v2 funciona, mas é um monólito (`src/bot.ts` com 145 KB) sem fila, sem custo
 
 | Você quer | De onde vem (repo local) | Esforço |
 |---|---|---|
-| Filas de verdade | `inemaccbot/src/fila/` (portar como está) | 1 dia |
+| Filas de verdade | `ARCKHÉccbot/src/fila/` (portar como está) | 1 dia |
 | Orquestrador bom | `claudeclaw-os/src/orchestrator.ts` + padrêo "especialistas read-only, 1 lead escreve" (grokky) | 3–4 dias |
 | Gestêo do Ollama | **nêo existe em nenhum repo** — módulo novo, desenhado nas regras já medidas em `wifi/OLLAMA-TUNING.md` | 2–3 dias |
 | Cérebro com aprendizado | v2 `memory.ts` (base) + `claudeclaw-os/src/memory-consolidate.ts` (consolidaçêo e contradiçêo) + `MEMORY.md` curado (Hermes) | 3–4 dias |
@@ -56,7 +56,7 @@ Aviso honesto: **jarvis** (`~/projetos/jarvis`) e os cinco repos **hermes** (`he
 
 | Repo | Tipo | O que roubar | Onde |
 |---|---|---|---|
-| **inemaccbot** | bot de fila (TS) | Fila SQLite com claim atômico, lease + heartbeat, backoff exponencial, idempotência, cancelamento sem corrida, drain gracioso, notificaçêo resiliente | `src/fila/store.ts`, `src/fila/worker.ts`, `src/gateway/comandos.ts` |
+| **ARCKHÉccbot** | bot de fila (TS) | Fila SQLite com claim atômico, lease + heartbeat, backoff exponencial, idempotência, cancelamento sem corrida, drain gracioso, notificaçêo resiliente | `src/fila/store.ts`, `src/fila/worker.ts`, `src/gateway/comandos.ts` |
 | **claudeclaw-os** | evoluçêo do claudeclaw (TS) | Consolidaçêo de memória com detecçêo de contradiçêo por timestamp; retrieval em 3 camadas; registry de subagentes + hive mind; custo por resposta; dashboard SSE com timeline de custo por agente; purge TTL de dados sensíveis | `src/memory-consolidate.ts`, `src/memory.ts`, `src/orchestrator.ts`, `src/dashboard.ts` |
 | **openclaw** | gateway multicanal (TS) | Fila por *lane* (por sessêo + global) com modos `steer/followup/collect/interrupt`; cron em sessêo principal ou isolada; prompt em camadas com skills só-metadata; pruning ciente do TTL de cache; `/usage off\|tokens\|full\|cost`; `doctor`; OTEL | `docs/concepts/queue.md`, `docs/automation/cron-jobs.md`, `docs/token-use.md`, `extensions/diagnostics-otel` |
 | **nanobot** | assistente Python leve | Barramento assíncrono desacoplando canal↔agente; heartbeat de 30 min; registry declarativo de providers | `bus/`, `heartbeat/`, `providers/registry.py` |
@@ -75,7 +75,7 @@ canais (Telegram | WhatsApp | Slack | CLI | HTTP)
 BUS de eventos (in-process, tipado)
    │
    ▼
-FILA (SQLite, portada do inemaccbot)  ── lanes: chat:<id> | main | ollama | cron
+FILA (SQLite, portada do ARCKHÉccbot)  ── lanes: chat:<id> | main | ollama | cron
    │
    ▼
 ORQUESTRADOR  ─ classifica (Ollama pequeno) → planeja → despacha
@@ -104,17 +104,17 @@ Regras de ouro (vêm de dor real, nêo de teoria):
 ## 4. Plano por área
 
 ### 4.1 Filas (`src/fila/`)
-- Copiar `inemaccbot/src/fila/{store,worker,types}.ts` e os `*.test.ts`. Eles já resolvem double-dispatch, lease morto, backoff, idempotência.
+- Copiar `ARCKHÉccbot/src/fila/{store,worker,types}.ts` e os `*.test.ts`. Eles já resolvem double-dispatch, lease morto, backoff, idempotência.
 - Adicionar coluna `lane` e a política do openclaw: uma lane por chat, uma `main`, uma `ollama` (concorrência 1) e uma `cron`.
 - Modos de chegada durante execuçêo: `collect` (junta mensagens seguidas em um job), `steer` (injeta no job em voo), `interrupt` (cancela e recomeça). Padrêo: `collect` com janela de 2 s.
-- `/status` e `/status <ref>` do inemaccbot como estêo; `/cancelar <ref>`, `/prioridade <ref> <n>`.
+- `/status` e `/status <ref>` do ARCKHÉccbot como estêo; `/cancelar <ref>`, `/prioridade <ref> <n>`.
 
 ### 4.2 Orquestrador (`src/orquestrador/`)
 - Três passos separados e testáveis: `classificar()` (Ollama pequeno, JSON), `planejar()` (decide direto vs agente vs paralelo), `despachar()`.
 - Registry de agentes de `agents/*/agent.yaml` (já existe no v2, mesmo formato do claudeclaw-os) com `modelo`, `esforco`, `timeout`, `permissao` (`read | workspace | full`, gate do grokky).
 - Paralelismo: especialistas read-only via `Promise.all`, lead único consolida e é o único que escreve.
 - Hive mind: tabela `hive_log` no SQLite, cada agente lê as últimas N entradas dos outros antes de agir.
-- Decisêo aberta: motor de execuçêo, **Claude Agent SDK** (v2, `src/agent.ts`) ou **CLI como subprocesso** (inemaccbot `runner-claude.ts`, `--model --effort`). Recomendo CLI por job de fila (isolamento, timeout, abort) e SDK só para conversa interativa.
+- Decisêo aberta: motor de execuçêo, **Claude Agent SDK** (v2, `src/agent.ts`) ou **CLI como subprocesso** (ARCKHÉccbot `runner-claude.ts`, `--model --effort`). Recomendo CLI por job de fila (isolamento, timeout, abort) e SDK só para conversa interativa.
 
 ### 4.3 Gestêo do Ollama (`src/ollama/`) — módulo novo
 Fatos da máquina: 16 modelos em disco (~300 GB), memória unificada GB10, dois travamentos por OOM em 2026-08 (`wifi/FALHAS.md`), override com `OLLAMA_CONTEXT_LENGTH=32768` e `KV_CACHE_TYPE=q8_0`, script `wifi/ollama-keeponly-qwen36.sh` para fixar um modelo.
@@ -173,9 +173,9 @@ O v3 sobe com **bot token próprio** e chat de teste. O v2 continua em produçê
 | Fase | Entrega | Reuso | Esforço |
 |---|---|---|---|
 | **0. Esqueleto** | repo `openpcbotv3`, `src/` por camadas, bus, config YAML, logger, testes vitest, systemd com `Restart=on-failure` | logger e config do v2 | 2 d |
-| **1. Fila + Ollama** | `fila/` portada, lanes, gestor do Ollama com registry e preflight, `/status`, `/ollama` | inemaccbot `fila/`, scripts do `wifi` | 4 d |
+| **1. Fila + Ollama** | `fila/` portada, lanes, gestor do Ollama com registry e preflight, `/status`, `/ollama` | ARCKHÉccbot `fila/`, scripts do `wifi` | 4 d |
 | **2. Custo + telemetria** | `chamadas_llm`, tiers, `/usage`, `/health`, alertas Telegram, orçamento | claudeclaw-os `totalCostUsd` | 3 d |
-| **3. Canal Telegram + orquestrador** | adaptador Telegram, classificar/planejar/despachar, registry de agentes, runner CLI | v2 `router.ts`, `skills.ts`, `agents/`; inemaccbot runners | 4 d |
+| **3. Canal Telegram + orquestrador** | adaptador Telegram, classificar/planejar/despachar, registry de agentes, runner CLI | v2 `router.ts`, `skills.ts`, `agents/`; ARCKHÉccbot runners | 4 d |
 | **4. Cérebro** | migraçêo do `memories` do v2 (mesma tabela), regex PT-BR, embeddings bge-m3, `MEMORY.md`, consolidaçêo noturna | v2 `memory.ts`/`db.ts`, claudeclaw-os consolidate | 4 d |
 | **5. Tarefas + heartbeat + cron** | cron como jobs, heartbeat, tarefas do usuário, `/daily` | v2 `scheduler.ts` | 2 d |
 | **6. WhatsApp + Slack + skills** | adaptadores, guarda de exfiltraçêo, OAuth health, 15 skills do v2 migradas como estêo | v2 `whatsapp.ts`, `slack.ts`, `skills/` | 3 d |
@@ -190,13 +190,13 @@ Cada fase termina com: testes passando, linha no `CHANGELOG.md`, e falha real re
 
 ## 6. Decisões que só você pode tomar
 
-1. **Motor de execuçêo**: Claude Agent SDK (como v2) ou CLI por subprocesso (como inemaccbot)? Recomendo CLI na fila + SDK na conversa.
+1. **Motor de execuçêo**: Claude Agent SDK (como v2) ou CLI por subprocesso (como ARCKHÉccbot)? Recomendo CLI na fila + SDK na conversa.
 2. **Orçamento mensal de tokens** em USD para a trava dura.
 3. **Modelos do Ollama a apagar** (lista na 4.3; libera ~130 GB).
 4. **Os 5 TODOs de memória** (`openpcbotv2/TODO_MEMORIA.md`) parados desde 2026-05-01: #1 e #5 entram sem discussêo; #2, #3, #4 estêo no plano acima com bge-m3 em vez de Gemini. Confirmar.
 5. **Cerebro no Ollama ou na nuvem** para a consolidaçêo noturna. Recomendo Ollama (custo zero, dados nêo saem).
 6. **Skills auto-geradas**: aceitar rascunhos automáticos em `skills/_rascunhos/` ou desligar o loop de aprendizado de skills.
-7. **Conta git** do repo v3 (default `inematds` pela regra global) e se publica desde a fase 0.
+7. **Conta git** do repo v3 (default `linnoff88-dev` pela regra global) e se publica desde a fase 0.
 
 ---
 
@@ -214,7 +214,7 @@ Cada fase termina com: testes passando, linha no `CHANGELOG.md`, e falha real re
 ## 8. Fontes
 
 - v2: `openpcbotv2/{README,CLAUDE,AGENTS,ARQUITETURA_SECOND_BRAIN,COMO_ARMAZENA_CONHECIMENTO,TODO_MEMORIA,RELATORIO_AB_GANHOS,RELATORIO_AB_CLAUDECLAW}.md`, `src/*.ts`
-- Fila: `inemaccbot/src/fila/`, `inemaccbot/src/gateway/comandos.ts`
+- Fila: `ARCKHÉccbot/src/fila/`, `ARCKHÉccbot/src/gateway/comandos.ts`
 - Memória/orquestrador/dashboard: `claudeclaw-os/src/{memory,memory-consolidate,orchestrator,dashboard,message-queue,scheduler}.ts`
 - Lanes/cron/tokens: `openclaw/docs/{concepts/queue,automation/cron-jobs,token-use}.md`
 - Bus/heartbeat: `nanobot/{bus,heartbeat,providers}/`

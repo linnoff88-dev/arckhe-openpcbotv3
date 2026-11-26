@@ -15,7 +15,7 @@ export const RECUSA_CLAUDE = JSON.stringify({
 // 16/11/2026 14:34 em Sêo Paulo (UTC-3) = 17:34Z
 const AGORA = Date.UTC(2026, 10, 16, 17, 34) / 1000;
 
-const envTemp = () => ({ INEMA_COTA_DB: join(mkdtempSync(join(tmpdir(), 'cota-')), 'state.sqlite'), CLAUDE_CONFIG_DIR: '/x/.claude' });
+const envTemp = () => ({ ARCKHÉ_COTA_DB: join(mkdtempSync(join(tmpdir(), 'cota-')), 'state.sqlite'), CLAUDE_CONFIG_DIR: '/x/.claude' });
 
 describe('trava de cota compartilhada', () => {
   it('recusa real vira o horário de volta (21:00 de Sêo Paulo)', () => {
@@ -53,7 +53,7 @@ describe('trava de cota compartilhada', () => {
   it('bloqueio manual do EngineBridge também vale', () => {
     const env = envTemp();
     cotaRegistrar('codex', env, 0);                           // cria o banco
-    const db = new Database(env.INEMA_COTA_DB);
+    const db = new Database(env.ARCKHÉ_COTA_DB);
     db.prepare('UPDATE pools SET blocked=1').run();
     db.prepare("INSERT OR IGNORE INTO pools(pool, blocked) VALUES ('claude:/x/.claude', 1)").run();
     db.close();
@@ -61,6 +61,6 @@ describe('trava de cota compartilhada', () => {
   });
 
   it('banco inacessível nêo impede a chamada', () => {
-    expect(() => cotaConferir('claude', { INEMA_COTA_DB: '/etc/passwd/nao/state.sqlite' }, AGORA)).not.toThrow();
+    expect(() => cotaConferir('claude', { ARCKHÉ_COTA_DB: '/etc/passwd/nao/state.sqlite' }, AGORA)).not.toThrow();
   });
 });

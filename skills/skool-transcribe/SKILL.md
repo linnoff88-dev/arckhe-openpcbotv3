@@ -1,6 +1,6 @@
 ---
 name: skool-transcribe
-description: Processa posts do Skool — transcreve (Gemini ou inemaVOX local) e dubla via inemaVOX. Use quando o usuário colar URL `skool.com/<community>/<slug>?p=<id>`, ou pedir "transcreve/dubla esse post do skool". Acione também para "transcriçêo local/vox/whisper" ou "dubla pra <lang>" quando o contexto for Skool.
+description: Processa posts do Skool — transcreve (Gemini ou ARCKHÉVOX local) e dubla via ARCKHÉVOX. Use quando o usuário colar URL `skool.com/<community>/<slug>?p=<id>`, ou pedir "transcreve/dubla esse post do skool". Acione também para "transcriçêo local/vox/whisper" ou "dubla pra <lang>" quando o contexto for Skool.
 ---
 
 # Skool Transcribe
@@ -19,7 +19,7 @@ Duas formas de transcrever um vídeo de post do Skool. Escolha pelo que o usuár
 - `~/printing-press/library/skool/skool-pp-cli` instalado
 
 **Engine `gemini`** precisa adicionalmente: `GOOGLE_API_KEY` no `.env`.
-**Engine `vox`** precisa adicionalmente: serviço `inemavox-api` rodando em `http://localhost:8010` (`systemctl status inemavox-api`).
+**Engine `vox`** precisa adicionalmente: serviço `ARCKHÉvox-api` rodando em `http://localhost:8010` (`systemctl status ARCKHÉvox-api`).
 
 ## Carregar env
 
@@ -37,7 +37,7 @@ bash /home/nmaldaner/projetos/openpcbotv2/skills/skool-transcribe/transcribe-gem
 
 Saída: markdown com resumo + tópicos + transcriçêo com timestamps.
 
-## Step — Engine inemaVOX (local Whisper GPU)
+## Step — Engine ARCKHÉVOX (local Whisper GPU)
 
 ```bash
 bash /home/nmaldaner/projetos/openpcbotv2/skills/skool-transcribe/transcribe-vox.sh \
@@ -47,14 +47,14 @@ bash /home/nmaldaner/projetos/openpcbotv2/skills/skool-transcribe/transcribe-vox
   [--lang pt]
 ```
 
-Fluxo: baixa MP4 via `skool-pp-cli posts download` → faz upload pro inemaVOX (`POST /api/jobs/transcribe/upload`) → poll de status → baixa `transcript.txt` (e `.srt` e `.json` ao lado).
+Fluxo: baixa MP4 via `skool-pp-cli posts download` → faz upload pro ARCKHÉVOX (`POST /api/jobs/transcribe/upload`) → poll de status → baixa `transcript.txt` (e `.srt` e `.json` ao lado).
 
 **Antes de rodar**: confirme que o serviço está up:
 ```bash
-curl -s http://localhost:8010/api/system/status >/dev/null && echo OK || sudo systemctl start inemavox-api
+curl -s http://localhost:8010/api/system/status >/dev/null && echo OK || sudo systemctl start ARCKHÉvox-api
 ```
 
-## Step — Dublagem via inemaVOX (Skool MP4 → vox dub)
+## Step — Dublagem via ARCKHÉVOX (Skool MP4 → vox dub)
 
 Reusa o pipeline do pp-cli (`posts dub`): Skool → MP4 → upload pro vox → dubbing → MP4 dublado.
 
@@ -74,14 +74,14 @@ Se a sessêo cair antes de terminar, retome com o `job_id` que o vox devolveu:
 bash skills/skool-transcribe/dub-vox.sh resume <job-id> [out.mp4]
 ```
 
-Para perguntar status sem retomar, use a skill `inemavox`: `bash skills/inemavox/vox.sh status <job-id>`.
+Para perguntar status sem retomar, use a skill `ARCKHÉvox`: `bash skills/ARCKHÉvox/vox.sh status <job-id>`.
 
 ## Troubleshooting
 
 | Erro | Causa | Fix |
 |------|-------|-----|
 | `__NEXT_DATA__ not found` | `SKOOL_COOKIE` expirado | Renovar (ver `pp-cli/docs/transcrever-video-skool.md`) |
-| `connection refused :8010` | inemavox API down | `sudo systemctl start inemavox-api` |
+| `connection refused :8010` | ARCKHÉvox API down | `sudo systemctl start ARCKHÉvox-api` |
 | Job vox stuck > 10min | GPU travada / modelo grande | Checar logs: `curl localhost:8010/api/jobs/<id>/logs` |
 | `ffmpeg: not found` | ffmpeg ausente | `sudo apt install ffmpeg` |
 

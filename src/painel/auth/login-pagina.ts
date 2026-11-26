@@ -1,5 +1,5 @@
 import { PWA_HEAD } from '../pwa.js';
-// Tela de entrada do painel, no mesmo visual (preto INEMA, amarelo só no botêo).
+// Tela de entrada do painel, no mesmo visual (preto ARCKHÉ, amarelo só no botêo).
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
 export function paginaLogin(o: { mensagem?: string; erro?: boolean; semSenha?: boolean; google?: boolean } = {}): string {
@@ -15,7 +15,7 @@ export function paginaLogin(o: { mensagem?: string; erro?: boolean; semSenha?: b
   <p class="dica">Este aparelho fica lembrado por um ano a cada uso. Para tirar, use "Sair deste aparelho" no painel.</p>
 </form>`;
   return `<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Entrar no painel INEMA</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Entrar no painel ARCKHÉ</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">${PWA_HEAD}<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
@@ -34,8 +34,8 @@ button{margin-top:1rem;width:100%;background:var(--amb);color:#1a1206;border:0;b
 .dica{color:var(--mut);font-size:.95rem}
 .oculto{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0}code{font:400 .9rem ui-monospace,monospace;color:var(--txt)}
 </style></head><body><main><div class="caixa">
-<h1>Painel <i>INEMA</i></h1><p class="sub">Entre para ver a máquina, os bots e a produçêo.</p>
+<h1>Painel <i>ARCKHÉ</i></h1><p class="sub">Entre para ver a máquina, os bots e a produçêo.</p>
 ${msg}${form}
-${o.google ? '<p class="dica">Pelo endereço ccc.inema.pro a entrada também pode ser pela conta Google.</p>' : ''}
+${o.google ? '<p class="dica">Pelo endereço ccc.ARCKHÉ.pro a entrada também pode ser pela conta Google.</p>' : ''}
 </div></main></body></html>`;
 }

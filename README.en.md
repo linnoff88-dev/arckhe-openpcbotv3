@@ -8,7 +8,7 @@ openpcbotv3 is a personal assistant you use through Telegram, the Jarvis dashboa
 
 Plan and architecture: [PLANO-MIGRACAO-V3.md](PLANO-MIGRACAO-V3.md). Status by phase: [CHANGELOG.md](CHANGELOG.md). Failures: [FALHAS.md](FALHAS.md).
 
-Telegram bot: **@inemav3bot** (v2 continues at @inemaclaudebot).
+Telegram bot: **@ARCKHÉv3bot** (v2 continues at @ARCKHÉclaudebot).
 
 **Connect email, calendars, and Telegram to the brain:** [docs/CONECTORES.md](docs/CONECTORES.md).
 
@@ -59,7 +59,7 @@ Continuing with Claude uses its subscription, including to receive the context. 
 
 Durable progress tracking, controlled automatic switching, and APIs as complete agents are part of the full adaptation, which is awaiting approval. No new APIs have been enabled at this stage.
 
-[Step-by-step guide](https://inematds.github.io/openpcbotv3/guia/en/#motores) · [Operations and limitations (in Portuguese)](docs/MOTORES-ASSINATURA.md) · [Complete plan (in Portuguese)](docs/PLANO-MULTIPROVEDORES.md)
+[Step-by-step guide](https://linnoff88-dev.github.io/arckhe-/guia/en/#motores) · [Operations and limitations (in Portuguese)](docs/MOTORES-ASSINATURA.md) · [Complete plan (in Portuguese)](docs/PLANO-MULTIPROVEDORES.md)
 
 ## Jev for observing routing
 
@@ -69,7 +69,7 @@ Jev commands are also in the bot's help: send `/help` or `/ajuda` to see the lis
 
 ## 📖 User Guide
 
-Full guide (landing page + walkthrough): **https://inematds.github.io/openpcbotv3/guia/en/**
+Full guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
 ---
 
@@ -158,7 +158,7 @@ Parallel specialists (grokky pattern): when the router indicates `consultar`, up
 
 ---
 
-## 5. Queue (`src/fila/`, ported from inemaccbot)
+## 5. Queue (`src/fila/`, ported from ARCKHÉccbot)
 
 SQLite with atomic claim (`UPDATE ... RETURNING`), lease with heartbeat every 30 s, exponential backoff, idempotency via `idem_key`, race-free cancellation, graceful drain on `SIGTERM` (renews lease while waiting, aborts after 110 s). Jobs are never deleted: they are the history.
 
@@ -343,7 +343,7 @@ YAML in `config/`: `ollama.yaml` (roles, threshold, probe), `precos.yaml` (USD/1
 src/
   bus/           typed event bus
   canais/        telegram · cli · http(+dashboard) · slack · whatsapp(stub) · exfiltration guard
-  fila/          store/worker/runner ported from inemaccbot (lanes: chat, agente, ollama, cron, io)
+  fila/          store/worker/runner ported from ARCKHÉccbot (lanes: chat, agente, ollama, cron, io)
   orquestrador/  orchestrator · router · commands · agent-cli · skills · agents · queue-tasks
   ollama/        manager (registry, preflight, probe) · HTTP client · RAM
   custo/         gateway (only LLM entry point) · records · budget · prices
@@ -365,7 +365,7 @@ Rules: no module over 500 lines; all LLM calls go through `custo/gateway.ts`; Ol
 ## 15. What's still missing
 
 - **Phase 8 (cutover)**: replace the production token, v2 read-only for 30 days, archive. Only by explicit instruction.
-- **Phase 10 (noted)**: native MCP client in the Ollama path, inemavox MCP server, voice on Telegram ([docs/VOZ-TELEGRAM.md](docs/VOZ-TELEGRAM.md) — currently only v2 has it), `/retry` `/undo`, usage footer, skill health ([docs/INCORPORAR-V3.md](docs/INCORPORAR-V3.md)).
+- **Phase 10 (noted)**: native MCP client in the Ollama path, ARCKHÉvox MCP server, voice on Telegram ([docs/VOZ-TELEGRAM.md](docs/VOZ-TELEGRAM.md) — currently only v2 has it), `/retry` `/undo`, usage footer, skill health ([docs/INCORPORAR-V3.md](docs/INCORPORAR-V3.md)).
 - Real WhatsApp (separate daemon), Slack enabled.
 - `steer` does not inject into a running agent (see 9b).
 - Retention for the `jobs` table (currently never purged; ~1.5 k rows/day with the reminders cron).
