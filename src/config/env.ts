@@ -4,7 +4,7 @@
 //
 // Ordem de precedência (mais forte primeiro):
 //   1. variáveis já presentes no processo (systemd EnvironmentFile, shell)
-//   2. openpcbotv3/.env
+//   2. arckhe-openpcbotv3/.env
 //   3. openpcbotv2/.env  (keys compartilhadas)
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir, hostname } from 'node:os';

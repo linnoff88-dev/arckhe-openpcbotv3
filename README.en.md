@@ -59,7 +59,7 @@ Continuing with Claude uses its subscription, including to receive the context. 
 
 Durable progress tracking, controlled automatic switching, and APIs as complete agents are part of the full adaptation, which is awaiting approval. No new APIs have been enabled at this stage.
 
-[Step-by-step guide](https://linnoff88-dev.github.io/arckhe-/guia/en/#motores) · [Operations and limitations (in Portuguese)](docs/MOTORES-ASSINATURA.md) · [Complete plan (in Portuguese)](docs/PLANO-MULTIPROVEDORES.md)
+[Step-by-step guide](https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/en/#motores) · [Operations and limitations (in Portuguese)](docs/MOTORES-ASSINATURA.md) · [Complete plan (in Portuguese)](docs/PLANO-MULTIPROVEDORES.md)
 
 ## Jev for observing routing
 
@@ -69,7 +69,7 @@ Jev commands are also in the bot's help: send `/help` or `/ajuda` to see the lis
 
 ## 📖 User Guide
 
-Full guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Full guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/en/**
 
 ---
 

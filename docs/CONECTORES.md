@@ -84,7 +84,7 @@ A primeira do arquivo é a padrêo. Para fixar outra: `GOOGLE_CONTA_PADRAO=linno
 Uma vez por conta. O comando imprime uma URL: abra no navegador **logado naquela conta**.
 
 ```bash
-cd ~/projetos/openpcbotv3/conectores/google
+cd ~/projetos/arckhe-openpcbotv3/conectores/google
 python3 gmail.py --conta nei2014  auth
 python3 gmail.py --conta linnoff88-dev    auth
 python3 gmail.py --conta nei2024 auth
@@ -128,7 +128,7 @@ no Ollama e grava como memória com `origem = gmail:<alias>`. Rodar agora, sem e
 Mesma credencial, mesmo `contas.json`. Só o consentimento é separado, porque o escopo é outro.
 
 ```bash
-cd ~/projetos/openpcbotv3/conectores/google
+cd ~/projetos/arckhe-openpcbotv3/conectores/google
 python3 gcal.py --conta nei2014  auth
 python3 gcal.py --conta linnoff88-dev    auth
 python3 gcal.py --conta nei2024 auth
@@ -194,7 +194,7 @@ Ou, no chat, mande `/chatid` (funciona nos chats onde o bot responde). Grupo tem
 
 ### 3.4 Configurar quem o bot responde e quem ele só observa
 
-No `~/projetos/openpcbotv3/.env`:
+No `~/projetos/arckhe-openpcbotv3/.env`:
 
 ```bash
 # Chats onde ele CONVERSA (responde). Default: só o ALLOWED_CHAT_ID.

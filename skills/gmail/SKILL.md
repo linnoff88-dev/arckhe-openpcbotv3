@@ -1,7 +1,7 @@
 ---
 name: gmail
 description: Ler, buscar, marcar como lida e enviar mensagens Gmail pelas contas configuradas no openpcbotv3.
-allowed-tools: Bash(python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gmail.py *)
+allowed-tools: Bash(python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gmail.py *)
 ---
 
 # Gmail do openpcbotv3

@@ -111,7 +111,7 @@ GET  /api/jobs/<id>/audio          → generated.wav|mp3|ogg
 
 Sem `engine`, a API do ARCKHÉvox usa `edge`. A regra global pede **`chatterbox` com a voz `rachel`**, entêo o campo precisa ir explícito. O nome exato do campo do modelo Whisper em `config_json` deve ser conferido no `api/job_manager.py` antes de implementar.
 
-### 2.4 Variáveis (`~/projetos/openpcbotv3/.env`)
+### 2.4 Variáveis (`~/projetos/arckhe-openpcbotv3/.env`)
 
 Hoje o `.env` do v3 **nêo tem** nenhuma delas. Todas sêo opcionais: sem elas, o recurso correspondente fica desligado e o bot avisa em uma linha.
 

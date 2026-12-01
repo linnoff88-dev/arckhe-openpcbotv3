@@ -1,7 +1,7 @@
 # musica — clonar ou criar música (Kie / Suno)
 
 > O código canônico vive em `~/projetos/musicaclone` (repo `linnoff88-dev/musicaclone`,
-> guia em https://linnoff88-dev.github.io/arckhe-/guia/). Os arquivos aqui sêo
+> guia em https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/). Os arquivos aqui sêo
 > symlinks — editar um edita o outro; commitar é no repo musicaclone.
 
 

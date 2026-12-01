@@ -43,7 +43,7 @@ de legendas — o SRT só serve de contexto (a legenda vai pelo Studio).
 ## Passo 2b — FILA do yt-pub-lives
 
 ```bash
-python3 ~/projetos/openpcbotv3/skills/youtube-publicar/enfileira.py <video.mp4> \
+python3 ~/projetos/arckhe-openpcbotv3/skills/youtube-publicar/enfileira.py <video.mp4> \
   --plano <plano.json> --canal lives1          # move o MP4 (use --copiar para manter o original)
 ```
 - Cria `~/projetos/yt-pub-lives1/imports/<nome>/` com MP4 + `thumb.jpg` + `manifest.json`.

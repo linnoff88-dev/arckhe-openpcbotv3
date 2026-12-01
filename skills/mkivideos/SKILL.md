@@ -13,7 +13,7 @@ mesmo host, banco compartilhado `MKIVIDEOS_DB`).
 
 ```bash
 bash skills/mkivideos/mki.sh ping
-bash skills/mkivideos/mki.sh add curso https://linnoff88-dev.github.io/arckhe-skills-craft --curso skills-craft --modulo t1m1-o-que-e-uma-agent-skill
+bash skills/mkivideos/mki.sh add curso https://linnoff88-dev.github.io/arckhe-openpcbotv3/arckhe-skills-craft --curso skills-craft --modulo t1m1-o-que-e-uma-agent-skill
 bash skills/mkivideos/mki.sh fila
 bash skills/mkivideos/mki.sh stats         # status + por curso (X/Y) + ETA
 bash skills/mkivideos/mki.sh status <id>

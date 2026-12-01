@@ -1,7 +1,7 @@
 ---
 name: google-calendar
 description: Manage Google Calendar from Claude Code. Multi-account (linnoff88-dev, nei2014, nei2024). Create events with Meet links, send invites, check availability, delete events.
-allowed-tools: Bash(python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py *)
+allowed-tools: Bash(python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py *)
 ---
 
 # Google Calendar Skill
@@ -21,8 +21,8 @@ Always use `--account ALIAS` to target a specific account. Omit for default (lin
 ### List upcoming events (one account)
 
 ```bash
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py list
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account nei2014 list --days 7
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py list
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account nei2014 list --days 7
 ```
 
 Returns JSON array: `id`, `summary`, `start`, `end`, `attendees`, `meet_link`, `account`.
@@ -30,19 +30,19 @@ Returns JSON array: `id`, `summary`, `start`, `end`, `attendees`, `meet_link`, `
 ### List from ALL accounts (aggregated, sorted by time)
 
 ```bash
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py list --all --days 14
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py list --all --days 14
 ```
 
 ### Get event details
 
 ```bash
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account nei2014 get <event_id>
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account nei2014 get <event_id>
 ```
 
 ### Create event
 
 ```bash
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account linnoff88-dev create \
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account linnoff88-dev create \
   --title "Reuniêo X" \
   --date 2026-05-20 \
   --time 14:00 \
@@ -66,7 +66,7 @@ Flags:
 ### Update event
 
 ```bash
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account linnoff88-dev update <event_id> \
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account linnoff88-dev update <event_id> \
   --field title --value "Novo Título"
 ```
 
@@ -75,7 +75,7 @@ Fields: `title`, `description`, `date` (YYYY-MM-DD).
 ### Delete event
 
 ```bash
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account nei2014 delete <event_id>
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account nei2014 delete <event_id>
 ```
 
 Sends cancellation notices to all attendees.
@@ -83,16 +83,16 @@ Sends cancellation notices to all attendees.
 ### Check free/busy
 
 ```bash
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account linnoff88-dev freebusy --date 2026-05-20
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account linnoff88-dev freebusy --date 2026-05-20 --days 3
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account linnoff88-dev freebusy --date 2026-05-20
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account linnoff88-dev freebusy --date 2026-05-20 --days 3
 ```
 
 ### Authenticate an account
 
 ```bash
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account linnoff88-dev auth
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account nei2014 auth
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account nei2024 auth
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account linnoff88-dev auth
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account nei2014 auth
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account nei2024 auth
 ```
 
 Run OAuth with `python3 -u`, keep the process active and open its URL in a browser on the same machine. Never probe the callback port. Each saves its own token (`~/.config/google/token_gcal_ALIAS.json`). All three share the same `credentials.json` OAuth client.
@@ -142,9 +142,9 @@ Requires `~/.config/google/credentials.json` (Google OAuth 2.0 Desktop Client). 
 Authenticate each account once:
 
 ```bash
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account linnoff88-dev auth
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account nei2014 auth
-python3 /home/nmaldaner/projetos/openpcbotv3/conectores/google/gcal.py --account nei2024 auth
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account linnoff88-dev auth
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account nei2014 auth
+python3 /home/nmaldaner/projetos/arckhe-openpcbotv3/conectores/google/gcal.py --account nei2024 auth
 ```
 
 Tokens saved to:
