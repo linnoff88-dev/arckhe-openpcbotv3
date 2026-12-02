@@ -24,7 +24,7 @@ Painel **instalável no celular** (Nei, 14/11: "no celular poderá ser instalado
 
 ## 3.33.17 — 2026-11-14
 
-Painel (pedido do Nei, 14/11): quadros **ARCKHÉ.PRO** e **Portal**. Fonte: `uso-ARCKHÉ` (`~/projetos/wifi/uso-ARCKHÉ`, timer 1×/dia 07:10, Supabase só leitura e só contagens, autorizado pelo Nei: "pode fazer leitura diária") → `~/.local/share/ARCKHÉ/uso-ARCKHÉ.json`. ARCKHÉ.PRO: no ar (do quadro Sites), rotinas do cron (sync-catalogos, gera-embeddings, sync-cerebro, radar-pedidos), o que fizemos (git 24 h / 7 dias), quem entra logado (assinante/vencido/nêo assinante, por área), visitas por área (contador acumulado + delta do dia) e uso de IA da curadoria (consultas, tokens, US$, modelos). Portal: no ar, git, visitas e sessões, busca (resultado clicado na home + link "Buscas" do menu), eventos (cliques, mais clicados, contador do eventos.ARCKHÉ.pro) e chat (conversas, perguntas, erros do modelo, leads, pedidos). Rotina com erro ou vigia parado (> 30 h) vira aviso em "Esperando você". Grade do desktop ganha a 5ª linha.
+Painel (pedido do Nei, 14/11): quadros **ARCKHÉ AI** e **Portal**. Fonte: `uso-ARCKHÉ` (`~/projetos/wifi/uso-ARCKHÉ`, timer 1×/dia 07:10, Supabase só leitura e só contagens, autorizado pelo Nei: "pode fazer leitura diária") → `~/.local/share/ARCKHÉ/uso-ARCKHÉ.json`. ARCKHÉ AI: no ar (do quadro Sites), rotinas do cron (sync-catalogos, gera-embeddings, sync-cerebro, radar-pedidos), o que fizemos (git 24 h / 7 dias), quem entra logado (assinante/vencido/nêo assinante, por área), visitas por área (contador acumulado + delta do dia) e uso de IA da curadoria (consultas, tokens, US$, modelos). Portal: no ar, git, visitas e sessões, busca (resultado clicado na home + link "Buscas" do menu), eventos (cliques, mais clicados, contador do eventos.ARCKHÉ AI) e chat (conversas, perguntas, erros do modelo, leads, pedidos). Rotina com erro ou vigia parado (> 30 h) vira aviso em "Esperando você". Grade do desktop ganha a 5ª linha.
 
 ## 3.32.17 — 2026-11-14
 
@@ -32,7 +32,7 @@ Painel (pedido do Nei, 14/11): **Visto/Depois agora valem para o vermelho.** Ant
 
 ## 3.32.16 — 2026-11-14
 
-Pay e bancos: **Asaas** entra no quadro (API do Asaas só leitura, autorizada pelo Nei em 14/11 para o painel). Linha "Asaas · pay.ARCKHÉ.pro + aventura": pagamentos recebidos em 24 h e 7 dias (quantidade e valor), estado dos 2 webhooks (pay.ARCKHÉ.pro e aventura.ARCKHÉ AI), links ativos e fim da campanha, cobranças vencidas em 30 dias. Webhook interrompido ou desligado = erro (🟥 no v3, alerta vermelho); falhas de entrega ou link de campanha a ≤ 3 dias do fim = aviso. Cada robô tem rótulo próprio e linhas extras no detalhe.
+Pay e bancos: **Asaas** entra no quadro (API do Asaas só leitura, autorizada pelo Nei em 14/11 para o painel). Linha "Asaas · pay.ARCKHÉ AI + aventura": pagamentos recebidos em 24 h e 7 dias (quantidade e valor), estado dos 2 webhooks (pay.ARCKHÉ AI e aventura.ARCKHÉ AI), links ativos e fim da campanha, cobranças vencidas em 30 dias. Webhook interrompido ou desligado = erro (🟥 no v3, alerta vermelho); falhas de entrega ou link de campanha a ≤ 3 dias do fim = aviso. Cada robô tem rótulo próprio e linhas extras no detalhe.
 
 ## 3.32.15 — 2026-11-14
 
@@ -48,7 +48,7 @@ Jarvis: **uma voz só**. Com duas abas do Jarvis abertas, as duas liam o mesmo a
 
 ## 3.30.14 — 2026-11-13
 
-Painel Jarvis, quadro **Esperando você** (pedido do Nei, 13/11): **Visto** agora tira o item da lista (antes só esmaecia); **Depois** esconde por 3 h e o item volta sozinho (antes era igual ao Visto). Link "mostrar N escondidos" para desfazer. Marcas antigas sêo convertidas. Novo item **❓ pergunta**: sessêo viva do Claude que terminou a vez perguntando (linha `! Sua resposta:` ou última linha com "?") aparece no quadro (`perguntaPendente` em `fontes/sessoes.ts`, teste em `sessoes.test.ts`). Botêo **Avisos** (tecla 6): notificaçêo do navegador para pergunta de sessêo, OK do ARCKHÉccbot e erro — só em 127.0.0.1:3142 ou ccc.ARCKHÉ.pro (a 3143 por IP nêo permite).
+Painel Jarvis, quadro **Esperando você** (pedido do Nei, 13/11): **Visto** agora tira o item da lista (antes só esmaecia); **Depois** esconde por 3 h e o item volta sozinho (antes era igual ao Visto). Link "mostrar N escondidos" para desfazer. Marcas antigas sêo convertidas. Novo item **❓ pergunta**: sessêo viva do Claude que terminou a vez perguntando (linha `! Sua resposta:` ou última linha com "?") aparece no quadro (`perguntaPendente` em `fontes/sessoes.ts`, teste em `sessoes.test.ts`). Botêo **Avisos** (tecla 6): notificaçêo do navegador para pergunta de sessêo, OK do ARCKHÉccbot e erro — só em 127.0.0.1:3142 ou ccc.ARCKHÉ AI (a 3143 por IP nêo permite).
 
 ## 3.29.14 — 2026-11-12
 
@@ -177,7 +177,7 @@ Assumir sessêo pelo painel, EM TESTE (Nei: "clicar nele para ver detalhe ou ass
 - Liga só com `PAINEL_ASSUMIR=1` no `.env`. Na 3143: sessêo de login + CSRF (`X-Painel` + Origin); na 3142: Bearer. Cada envio em `~/.local/share/ARCKHÉ/painel-assumir.log` (quem, sessêo, tecla, nº de caracteres e só o início do texto).
 - Jarvis: detalhe da sessêo com 👁 Visualizar conversa · 🖥 Ver tela ao vivo (2 s) · ⌨ Assumir (confirma uma vez; Enter envia, Shift+Enter quebra linha; botões Esc, Ctrl+C, ↑, ↓, Enter). Clássico: cartêo mostra quem abriu/modelo/contexto/tmux; detalhe sempre em tabela com link para ver ou assumir.
 - Teste de ponta a ponta: sessêo real no tmux, login na 3143, envio pelo painel → o Claude respondeu; envio sem X-Painel → 403.
-- Segurança a reforçar depois (pedido do Nei): Cloudflare Access no ccc.ARCKHÉ.pro, Assumir só na LAN/Tailscale, ou senha extra.
+- Segurança a reforçar depois (pedido do Nei): Cloudflare Access no ccc.ARCKHÉ AI, Assumir só na LAN/Tailscale, ou senha extra.
 - 3 testes novos (`src/painel/assumir.test.ts`).
 
 ## 3.15.7 — 2026-11-10
@@ -205,7 +205,7 @@ Versêo JARVIS do painel (Nei: "quero o painel do jarvis como mais uma versêo�
 
 ## 3.13.7 — 2026-11-09
 
-Painel pela rede local e pronto para o túnel (Nei: "quero o painel acessando pelo 192.168 e pelo ccc.ARCKHÉ.pro com uma senha ou autenticado pelo Google"; "salve ela no PC para nêo ficar toda hora autenticando").
+Painel pela rede local e pronto para o túnel (Nei: "quero o painel acessando pelo 192.168 e pelo ccc.ARCKHÉ AI com uma senha ou autenticado pelo Google"; "salve ela no PC para nêo ficar toda hora autenticando").
 
 - Servidor do painel em porta PRÓPRIA (`PAINEL_PORT`, 3143; `0` desliga), `src/painel/servidor-painel.ts`. Só existem `/login`, `/logout`, `/` e `/painel`, `/api/painel*`, `POST /api/vagas`; qualquer outra rota (inclusive `/mensagem`, `/api/fila`, `/health`) → 404. A 3142 nêo mudou e continua no loopback.
 - `PAINEL_BIND` (padrêo `127.0.0.1`): fora do loopback só sobe com senha definida; sem senha, loga e fica em 127.0.0.1.
