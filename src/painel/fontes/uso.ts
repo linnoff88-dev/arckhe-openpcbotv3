@@ -23,10 +23,10 @@ function coletar(d: DepsPainel, lado: 'pro' | 'portal'): { dados: DadosUso; ause
   return { ausentes: [], dados: base(b, lado, d.agora()) };
 }
 
-export const coletarARCKHÉpro = (d: DepsPainel) => coletar(d, 'pro');
+export const coletarARCKHÉ AI = (d: DepsPainel) => coletar(d, 'pro');
 export const coletarPortal = (d: DepsPainel) => coletar(d, 'portal');
 
-/** Alerta (selo, Esperando você e 🟡 no v3, uma vez por chave): rotina do ARCKHÉpro com erro e vigia parado. */
+/** Alerta (selo, Esperando você e 🟡 no v3, uma vez por chave): rotina do ARCKHÉ AI com erro e vigia parado. */
 export function alertasUso(p: DadosUso | undefined): { chave: string; nivel: 'erro' | 'aviso'; texto: string }[] {
   if (!p) return [];
   const out: { chave: string; nivel: 'erro' | 'aviso'; texto: string }[] = [];

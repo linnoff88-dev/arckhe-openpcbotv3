@@ -11,7 +11,7 @@ import { coletarPublicacao } from './fontes/publicacao.js';
 import { coletarEscada } from './fontes/escada.js';
 import { coletarTendencias, type Oportunidades } from './fontes/tendencias.js';
 import { alertasPay, coletarPay } from './fontes/pay.js';
-import { alertasUso, coletarARCKHÉpro, coletarPortal } from './fontes/uso.js';
+import { alertasUso, coletarARCKHÉ AI, coletarPortal } from './fontes/uso.js';
 import { coletarRadar } from './fontes/radar.js';
 import { coletarVps } from './fontes/vps.js';
 import { coletarApis } from './fontes/apis.js';
@@ -37,7 +37,7 @@ export function montarEsperando(g: GruposColetados, pendencias: { titulo: string
   // Pay e bancos (Nei, 14/11): robô de pagamento com problema vai para o topo.
   for (const a of alertasPay(g.pay?.dados)) out.push({ tipo: 'falha', nivel: a.nivel, grupo: 'pay', texto: a.texto });
   // ARCKHÉ AI (Nei, 14/11): rotina do cron que falhou ou vigia de uso parado.
-  for (const a of alertasUso(g.ARCKHÉpro?.dados)) out.push({ tipo: 'falha', nivel: a.nivel, grupo: 'ARCKHÉpro', texto: a.texto });
+  for (const a of alertasUso(g.ARCKHÉ AI?.dados)) out.push({ tipo: 'falha', nivel: a.nivel, grupo: 'ARCKHÉ AI', texto: a.texto });
   // Radar de oportunidades (Nei, 13/11): pauta esperando "faz N" no v3, ou erro se nêo rodou.
   if (oport) {
     const esp = oport.pautas.filter((p) => p.estado === 'esperando');
@@ -67,7 +67,7 @@ export interface Painel {
 
 export async function montarPainel(d: DepsPainel): Promise<Painel> {
   const t0 = Date.now();
-  const [maquina, bots, producao, publicacao, creditos, sites, vagas, terminais, radar, vps, apis, escada, tendencias, pay, ARCKHÉpro, portal] = await Promise.all([
+  const [maquina, bots, producao, publicacao, creditos, sites, vagas, terminais, radar, vps, apis, escada, tendencias, pay, ARCKHÉ AI, portal] = await Promise.all([
     grupo(d, async () => ({ dados: await coletarMaquina(d), ausentes: [] })),
     grupo(d, () => coletarBots(d)),
     grupo(d, () => coletarProducao(d)),
@@ -82,10 +82,10 @@ export async function montarPainel(d: DepsPainel): Promise<Painel> {
     grupo(d, () => coletarEscada(d)),
     grupo(d, () => coletarTendencias(d)),
     grupo(d, () => coletarPay(d)),
-    grupo(d, () => coletarARCKHÉpro(d)),
+    grupo(d, () => coletarARCKHÉ AI(d)),
     grupo(d, () => coletarPortal(d)),
   ]);
-  const g: GruposColetados = { maquina, bots, producao, publicacao, creditos, sites, terminais, vps, apis, pay, ARCKHÉpro };
+  const g: GruposColetados = { maquina, bots, producao, publicacao, creditos, sites, terminais, vps, apis, pay, ARCKHÉ AI };
   const esperando = await grupo(d, () => {
     const pend = coletarPendencias(d);
     return { dados: { itens: montarEsperando(g, pend, bots.dados?.ARCKHÉccbot?.aguardando_ok ?? [], tendencias.dados?.oportunidades ?? null) }, ausentes: pend === null ? ['pendencias.md'] : [] };

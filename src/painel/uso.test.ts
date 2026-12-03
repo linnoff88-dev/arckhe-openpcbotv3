@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { alertasUso, coletarARCKHÉpro, coletarPortal } from './fontes/uso.js';
+import { alertasUso, coletarARCKHÉ AI, coletarPortal } from './fontes/uso.js';
 import { montarEsperando } from './agregador.js';
 
 const AGORA = 1_794_700_000;
@@ -13,7 +13,7 @@ const grava = (o: unknown) => { const d = mkdtempSync(join(tmpdir(), 'uso-')); c
 describe('ARCKHÉ AI e Portal (uso-ARCKHÉ)', () => {
   it('lê cada lado do arquivo; sem arquivo = ausente', () => {
     const f = grava({ atualizado: AGORA - 3600, erros: [], pro: { acessos_7d: { pessoas: 93 }, rotinas: [{ nome: 'sync-cerebro', estado: 'ok' }] }, portal: { visitas_24h: { visitas: 222 } } });
-    const pro = coletarARCKHÉpro(deps(f)), po = coletarPortal(deps(f));
+    const pro = coletarARCKHÉ AI(deps(f)), po = coletarPortal(deps(f));
     expect(pro.ausentes).toEqual([]);
     expect((pro.dados.acessos_7d as { pessoas: number }).pessoas).toBe(93);
     expect((po.dados.visitas_24h as { visitas: number }).visitas).toBe(222);
@@ -23,10 +23,10 @@ describe('ARCKHÉ AI e Portal (uso-ARCKHÉ)', () => {
   });
   it('rotina com erro e arquivo de mais de 30 h viram aviso em Esperando você', () => {
     const f = grava({ atualizado: AGORA - 31 * 3600, pro: { rotinas: [{ nome: 'gera-embeddings', estado: 'erro' }] } });
-    const p = coletarARCKHÉpro(deps(f)).dados;
+    const p = coletarARCKHÉ AI(deps(f)).dados;
     expect(alertasUso(p).map((a) => a.texto)).toEqual(['ARCKHÉ AI e Portal: o uso-ARCKHÉ nêo atualiza há mais de 30 h', 'ARCKHÉ AI: a rotina gera-embeddings falhou na última execuçêo']);
-    const g = { bots: {}, producao: {}, creditos: {}, terminais: {}, ARCKHÉpro: { ok: true, gerado_em: AGORA, dados: p } } as never;
+    const g = { bots: {}, producao: {}, creditos: {}, terminais: {}, ARCKHÉ AI: { ok: true, gerado_em: AGORA, dados: p } } as never;
     const itens = montarEsperando(g, [], []);
-    expect(itens.filter((i) => i.grupo === 'ARCKHÉpro').length).toBe(2);
+    expect(itens.filter((i) => i.grupo === 'ARCKHÉ AI').length).toBe(2);
   });
 });

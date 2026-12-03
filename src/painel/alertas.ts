@@ -30,7 +30,7 @@ export interface GruposColetados {
   vps: Grupo<D<typeof coletarVps>>;
   apis: Grupo<D<typeof coletarApis>>;
   pay?: Grupo<DadosPay>;
-  ARCKHÉpro?: Grupo<DadosUso>;
+  ARCKHÉ AI?: Grupo<DadosUso>;
 }
 
 export const LIMITES = { discoPct: 90, memoriaGb: 10, reinicioH: 6, limitePct: 80 };
@@ -118,7 +118,7 @@ export const REGRAS: Regra[] = [
   // Pay e bancos (Nei, 14/11): robô de pagamento parado é sempre erro.
   { id: 'pay', grupo: 'pay', avaliar: (g) => alertasPay(g.pay?.dados) },
   // ARCKHÉ AI (Nei, 14/11): rotina do cron com erro ou uso-ARCKHÉ parado.
-  { id: 'ARCKHÉpro', grupo: 'ARCKHÉpro', avaliar: (g) => alertasUso(g.ARCKHÉpro?.dados) },
+  { id: 'ARCKHÉ AI', grupo: 'ARCKHÉ AI', avaliar: (g) => alertasUso(g.ARCKHÉ AI?.dados) },
   { id: 'terminal-interrompido', grupo: 'terminais', avaliar: (g) => (g.terminais.dados?.interrompidos ?? [])
     .map((t) => ({ chave: `terminal-interrompido:${t.session_id}`, nivel: 'aviso' as const, texto: `Terminal interrompido em ${t.projeto}` })) },
 ];
