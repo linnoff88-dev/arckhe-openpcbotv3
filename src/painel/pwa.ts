@@ -12,7 +12,7 @@ const COR = '#0c0c10';
 
 export const MANIFESTO = {
   name: 'Painel ARCKHÉ', short_name: 'Painel ARCKHÉ', lang: 'pt-BR',
-  description: 'Painel da máquina, bots, produçêo, ARCKHÉ.PRO e portal.',
+  description: 'Painel da máquina, bots, produçêo, ARCKHÉ AI e portal.',
   start_url: '/', scope: '/', id: '/', display: 'standalone', orientation: 'portrait',
   background_color: COR, theme_color: COR,
   icons: [

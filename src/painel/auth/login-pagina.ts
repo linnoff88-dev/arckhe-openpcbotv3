@@ -36,6 +36,6 @@ button{margin-top:1rem;width:100%;background:var(--amb);color:#1a1206;border:0;b
 </style></head><body><main><div class="caixa">
 <h1>Painel <i>ARCKHÉ</i></h1><p class="sub">Entre para ver a máquina, os bots e a produçêo.</p>
 ${msg}${form}
-${o.google ? '<p class="dica">Pelo endereço ccc.ARCKHÉ.pro a entrada também pode ser pela conta Google.</p>' : ''}
+${o.google ? '<p class="dica">Pelo endereço ccc.ARCKHÉ AI a entrada também pode ser pela conta Google.</p>' : ''}
 </div></main></body></html>`;
 }

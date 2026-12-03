@@ -1,4 +1,4 @@
-// ARCKHÉ.PRO e Portal (Nei, 14/11/2026): o que fizemos (git), se está rodando (rotinas do cron) e uso
+// ARCKHÉ AI e Portal (Nei, 14/11/2026): o que fizemos (git), se está rodando (rotinas do cron) e uso
 // (acessos, uso de IA, visitas, busca, eventos, chat). Quem coleta é o uso-ARCKHÉ (~/projetos/wifi/uso-ARCKHÉ,
 // timer 1×/dia, Supabase só leitura, só contagens), que grava ~/.local/share/ARCKHÉ/uso-ARCKHÉ.json. Aqui só leitura.
 import type { DepsPainel } from '../tipos.js';
@@ -30,9 +30,9 @@ export const coletarPortal = (d: DepsPainel) => coletar(d, 'portal');
 export function alertasUso(p: DadosUso | undefined): { chave: string; nivel: 'erro' | 'aviso'; texto: string }[] {
   if (!p) return [];
   const out: { chave: string; nivel: 'erro' | 'aviso'; texto: string }[] = [];
-  if (p.parado) out.push({ chave: 'uso:parado', nivel: 'aviso', texto: 'ARCKHÉ.PRO e Portal: o uso-ARCKHÉ nêo atualiza há mais de 30 h' });
+  if (p.parado) out.push({ chave: 'uso:parado', nivel: 'aviso', texto: 'ARCKHÉ AI e Portal: o uso-ARCKHÉ nêo atualiza há mais de 30 h' });
   for (const r of (Array.isArray(p.rotinas) ? p.rotinas : []) as Obj[]) {
-    if (r.estado === 'erro') out.push({ chave: `uso:rotina:${String(r.nome)}:${String(r.quando)}`, nivel: 'aviso', texto: `ARCKHÉ.PRO: a rotina ${String(r.nome)} falhou na última execuçêo` });
+    if (r.estado === 'erro') out.push({ chave: `uso:rotina:${String(r.nome)}:${String(r.quando)}`, nivel: 'aviso', texto: `ARCKHÉ AI: a rotina ${String(r.nome)} falhou na última execuçêo` });
   }
   return out;
 }

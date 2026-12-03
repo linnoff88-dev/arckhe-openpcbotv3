@@ -52,7 +52,7 @@ describe('Pay e bancos — Asaas', async () => {
   type Desenho = { tile: (d: unknown, g: unknown) => { frase: string; corpo: string }; detalhe: (d: unknown, g: unknown) => string };
   const G = (new Function(`${JS_AJUDA}\nvar NOMES={};function tok(){return'x'}\n${JS_GRUPOS}\nreturn G;`)() as Record<string, Desenho>);
   it('webhook interrompido: erro, rótulo próprio e linhas extras no detalhe', () => {
-    const d = normalizarPay({ atualizado: AGORA - 60, robos: [{ nome: 'Asaas', onde: 'pay.ARCKHÉ.pro', estado: 'erro', motivo: 'webhook pay.ARCKHÉ.pro INTERROMPIDO', rotulo: 'pagamentos recebidos', pix_24h: 7, pix_7d: 67, valor_7d: 3121.48, extra: [['webhook pay.ARCKHÉ.pro', 'INTERROMPIDO'], ['links ativos', '7']] }] }, AGORA);
+    const d = normalizarPay({ atualizado: AGORA - 60, robos: [{ nome: 'Asaas', onde: 'pay.ARCKHÉ AI', estado: 'erro', motivo: 'webhook pay.ARCKHÉ AI INTERROMPIDO', rotulo: 'pagamentos recebidos', pix_24h: 7, pix_7d: 67, valor_7d: 3121.48, extra: [['webhook pay.ARCKHÉ AI', 'INTERROMPIDO'], ['links ativos', '7']] }] }, AGORA);
     expect(alertasPay(d)[0].nivel).toBe('erro');
     expect(G.pay.tile(d, { ok: true }).corpo).toContain('pagamentos recebidos');
     const det = G.pay.detalhe(d, { ok: true });

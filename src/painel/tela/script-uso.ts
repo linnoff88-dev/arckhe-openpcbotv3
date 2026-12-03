@@ -1,4 +1,4 @@
-// JS do cliente: quadros ARCKHÉ.PRO e Portal (Nei, 14/11/2026). Dados do uso-ARCKHÉ (1×/dia, só contagens);
+// JS do cliente: quadros ARCKHÉ AI e Portal (Nei, 14/11/2026). Dados do uso-ARCKHÉ (1×/dia, só contagens);
 // "no ar" vem do quadro Sites (mesmo painel). Depois de JS_GRUPOS: usa G, linhaTx, sec, tabela, quando, n…
 export const JS_USO = String.raw`
 function usoSites(hosts){var s=(E.dados&&E.dados.grupos&&E.dados.grupos.sites&&E.dados.grupos.sites.dados&&E.dados.grupos.sites.dados.sites)||[];
@@ -10,7 +10,7 @@ function usoGitDet(g){return g&&g.ultimos?sec('O que fizemos (git)',tabela(['Qua
 function usoSem(d,g){if(g.ausentes&&g.ausentes.length)return{frase:'<p class="frase s-erro">sem leitura do uso-ARCKHÉ</p>',corpo:'<div class="sem">timer uso-ARCKHÉ (1×/dia) nêo gravou ~/.local/share/ARCKHÉ/uso-ARCKHÉ.json</div>'};return null}
 function usoRodape(d){return linhaTx('<span class="fraco">atualizado</span>',quando(d.atualizado)+(d.parado?' <span class="s-aviso">(parado)</span>':''),'mut')}
 function usoNota(d){return '<p class="nota">Leitura 1×/dia (07:10) pelo uso-ARCKHÉ (~/projetos/wifi/uso-ARCKHÉ): Supabase só leitura, só contagens, nenhum e-mail ou texto. Atualizado '+quando(d.atualizado)+'.</p>'+(d.erros&&d.erros.length?'<p class="s-aviso">Erros da leitura: '+d.erros.map(esc).join(' · ')+'</p>':'')}
-var HOSTS_PRO=['ARCKHÉ.pro','pay.ARCKHÉ.pro','eventos.ARCKHÉ.pro','news.ARCKHÉ.pro'],HOSTS_PORTAL=['ARCKHÉ AI'];
+var HOSTS_PRO=['ARCKHÉ AI','pay.ARCKHÉ AI','eventos.ARCKHÉ AI','news.ARCKHÉ AI'],HOSTS_PORTAL=['ARCKHÉ AI'];
 
 G.ARCKHÉpro={tile:function(d,g){var s=usoSem(d,g);if(s)return s;
   var rot=d.rotinas||[],er=rot.filter(function(r){return r.estado==='erro'}),a7=d.acessos_7d||{},a1=d.acessos_24h||{},st=a7.por_status||{},ia=d.ia_7d||{},p=(d.areas||{}).pro||{};
@@ -24,7 +24,7 @@ G.ARCKHÉpro={tile:function(d,g){var s=usoSem(d,g);if(s)return s;
     +linhaTx('IA curadoria 7 dias',n(ia.consultas,0)+' consultas · '+n(ia.tokens,0)+' tokens','mut')
     +usoRodape(d)}},
  detalhe:function(d){var ar=d.areas||{},a7=d.acessos_7d||{},a1=d.acessos_24h||{},i1=d.ia_24h||{},i7=d.ia_7d||{};
-  return sec('ARCKHÉ.PRO',usoNoAr(HOSTS_PRO)+usoNota(d),1)
+  return sec('ARCKHÉ AI',usoNoAr(HOSTS_PRO)+usoNota(d),1)
   +sec('Rotinas do cron',tabela(['Rotina','Estado','Última vez','Última linha do log'],(d.rotinas||[]).map(function(r){return[esc(r.nome),'<span class="'+(r.estado==='ok'?'s-ok':r.estado==='erro'?'s-erro':'s-aviso')+'">'+esc(r.estado)+'</span>',quando(r.quando),'<span class="fraco">'+esc(r.ultima)+'</span>']})))
   +sec('Quem entra logado',tabela(['','24 h','7 dias'],[['Pessoas',n(a1.pessoas,0),n(a7.pessoas,0)]].concat(['assinante','vencido','nao_assinante'].map(function(k){return[k.replace('_',' '),n((a1.por_status||{})[k],0),n((a7.por_status||{})[k],0)]})))
     +tabela(['Área (7 dias)','Pessoas'],Object.keys(a7.por_area||{}).map(function(k){return[esc(k),n(a7.por_area[k],0)]})))
@@ -50,7 +50,7 @@ G.portal={tile:function(d,g){var s=usoSem(d,g);if(s)return s;
   +sec('Busca',tabela(['','24 h','7 dias'],[['Resultado clicado (busca da home)',n(c1.busca,0),n(c7.busca,0)],['Link "Buscas" do menu (buscas.ARCKHÉ AI)',n(c1.busca_menu,0),n(c7.busca_menu,0)]])
     +'<p class="nota">O texto buscado nêo é gravado no portal; só o clique no resultado.</p>'+(c7.top_busca&&c7.top_busca.length?tabela(['Mais clicados','Cliques'],c7.top_busca.map(function(x){return[esc(x[0]),n(x[1],0)]})):''))
   +sec('Eventos',tabela(['Evento mais clicado (7 dias)','Cliques'],(c7.top_evento||[]).map(function(x){return[esc(x[0]),n(x[1],0)]}))
-    +'<p class="nota">Página eventos.ARCKHÉ.pro (contador do ARCKHÉpro): '+n(ev.visitas,0)+' visitas, '+n(ev.unicos,0)+' únicos no total.</p>')
+    +'<p class="nota">Página eventos.ARCKHÉ AI (contador do ARCKHÉpro): '+n(ev.visitas,0)+' visitas, '+n(ev.unicos,0)+' únicos no total.</p>')
   +sec('Chat do portal',tabela(['','24 h','7 dias'],[['Conversas',n(h1.conversas,0),n(h7.conversas,0)],['Perguntas',n(h1.perguntas,0),n(h7.perguntas,0)],['Respostas',n(h1.respostas,0),n(h7.respostas,0)],['Erros do modelo',n(h1.erros_modelo,0),n(h7.erros_modelo,0)],['Leads',n(h1.leads,0),n(h7.leads,0)],['Pedidos de construçêo',n(h1.pedidos,0),n(h7.pedidos,0)]])
     +'<p class="nota">Sem conversas de teste. O chat nêo grava tokens nem custo.</p>')
   +usoGitDet(d.git)}};

@@ -117,7 +117,7 @@ export const REGRAS: Regra[] = [
   }) },
   // Pay e bancos (Nei, 14/11): robô de pagamento parado é sempre erro.
   { id: 'pay', grupo: 'pay', avaliar: (g) => alertasPay(g.pay?.dados) },
-  // ARCKHÉ.PRO (Nei, 14/11): rotina do cron com erro ou uso-ARCKHÉ parado.
+  // ARCKHÉ AI (Nei, 14/11): rotina do cron com erro ou uso-ARCKHÉ parado.
   { id: 'ARCKHÉpro', grupo: 'ARCKHÉpro', avaliar: (g) => alertasUso(g.ARCKHÉpro?.dados) },
   { id: 'terminal-interrompido', grupo: 'terminais', avaliar: (g) => (g.terminais.dados?.interrompidos ?? [])
     .map((t) => ({ chave: `terminal-interrompido:${t.session_id}`, nivel: 'aviso' as const, texto: `Terminal interrompido em ${t.projeto}` })) },

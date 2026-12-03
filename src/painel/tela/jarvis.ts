@@ -176,7 +176,7 @@ function hm(t){return t?new Date(t*1000).toLocaleTimeString('pt-BR',{hour:'2-dig
 function ha(t){if(!t)return'ainda nêo rodou';var s=Date.now()/1000-t;if(s<0)return'agora';if(s<90)return'há 1 min';if(s<3600)return'há '+Math.round(s/60)+' min';if(s<86400)return'há '+Math.round(s/3600)+' h';return'há '+Math.round(s/86400)+' d'}
 function plural(q,um,varios){return q+' '+(q===1?um:varios)}
 function idDe(s){s=String(s);var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return'i'+h.toString(36)}
-var NOMES={maquina:'Máquina',v3:'Bot v3',ARCKHÉccbot:'ARCKHÉccbot',v2:'Bot v2',producao:'Produçêo',publicacao:'Publicaçêo',creditos:'Claude e Codex',sites:'Sites',vagas:'Vagas',radar:'Radar Viral',escada:'Minha escada',tendencias:'Tendências de rede',pay:'Pay e bancos',ARCKHÉpro:'ARCKHÉ.PRO',portal:'Portal',terminais:'Terminais',vps:'VPS',apis:'Outras APIs'};
+var NOMES={maquina:'Máquina',v3:'Bot v3',ARCKHÉccbot:'ARCKHÉccbot',v2:'Bot v2',producao:'Produçêo',publicacao:'Publicaçêo',creditos:'Claude e Codex',sites:'Sites',vagas:'Vagas',radar:'Radar Viral',escada:'Minha escada',tendencias:'Tendências de rede',pay:'Pay e bancos',ARCKHÉpro:'ARCKHÉ AI',portal:'Portal',terminais:'Terminais',vps:'VPS',apis:'Outras APIs'};
 var ROT={ok:'ok',erro:'erro',aviso:'atençêo',semdados:'sem dados',rodando:'rodando'};
 function estadoGrupo(nome,g,al){if(!g||!g.ok)return'semdados';var e=al.filter(function(a){return a.grupo===nome});if(e.some(function(a){return a.nivel==='erro'}))return'erro';if(e.length)return'aviso';return'ok'}
 // Uma frase curta por sistema, a partir dos dados de cada grupo.
@@ -274,7 +274,7 @@ document.querySelectorAll('[data-modo]').forEach(function(b){b.addEventListener(
 marcarModo();
 // ---------- detalhe (clique em qualquer item) ----------
 var EXPLICA={
-  ARCKHÉpro:'ARCKHÉ.PRO: o que fizemos (git), rotinas do cron, quem entra logado e uso de IA da curadoria, lidos 1 vez por dia.',
+  ARCKHÉpro:'ARCKHÉ AI: o que fizemos (git), rotinas do cron, quem entra logado e uso de IA da curadoria, lidos 1 vez por dia.',
   portal:'Portal ARCKHÉ AI: visitas, busca, eventos e chat, lidos 1 vez por dia.',
   pay:'Robôs de pagamento (PIX do Nubank na VPS1) vigiados a cada 10 min: falha vira alerta aqui e aviso no v3.',
   tendencias:'Monitor diário (07:15) dos vídeos e assuntos que mais crescem no YouTube nos seus nichos; o painel completo abre em /bombando/.',
@@ -285,7 +285,7 @@ var EXPLICA={
   producao:'As rodadas automáticas de vídeo (finviral, saudeviral, clima…): quantas rodaram hoje, se alguma travou ("presa") ou falhou, as esperas longas (HeyGen) e a agenda dos próximos timers.',
   publicacao:'O que foi publicado no YouTube: quantos vídeos hoje, quantos por canal na semana e os últimos, com link.',
   creditos:'Quanto já foi usado do limite da semana da assinatura: Claude (e o do Fable) e Codex, e quando zera. Os avisos de login estêo em Outras APIs.',
-  sites:'Os sites do ecossistema (ARCKHÉ AI, ARCKHÉ.pro…): se responderam e em quanto tempo. É checado a cada 5 min enquanto o painel está aberto.',
+  sites:'Os sites do ecossistema (ARCKHÉ AI, ARCKHÉ AI…): se responderam e em quanto tempo. É checado a cada 5 min enquanto o painel está aberto.',
   vagas:'As vagas da máquina: quantos trabalhos pesados podem rodar ao mesmo tempo em cada classe (GPU, render, estúdio, Claude, Codex), quem está ocupando e quem espera. Mudar: "vagas <classe> <n>" no terminal.',
   terminais:'As sessões do Claude abertas agora (terminais) e as que foram interrompidas no meio — essas podem ter deixado trabalho pela metade.'
 };
@@ -295,7 +295,7 @@ function bloco(t,linhas){return linhas?'<h4>'+esc(t)+'</h4>'+linhas:''}
 function quando(t){return t?new Date(t*1000).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' ('+ha(t)+')':'–'}
 function emQuanto(t){if(!t)return'–';var s=t-Date.now()/1000;return hm(t)+(s>0?' (daqui a '+(s<3600?Math.round(s/60)+' min':Math.round(s/3600)+' h')+')':'')}
 var DET={
-  ARCKHÉpro:function(d){var a=d.acessos_7d||{},i=d.ia_7d||{};return bloco('ARCKHÉ.PRO',lnt('logados 7 dias',(a.pessoas==null?'–':a.pessoas)+'')+lnt('IA 7 dias',(i.consultas||0)+' consultas')+lnt('rotinas',(d.rotinas||[]).map(function(r){return r.nome+' '+r.estado}).join(', ')))},
+  ARCKHÉpro:function(d){var a=d.acessos_7d||{},i=d.ia_7d||{};return bloco('ARCKHÉ AI',lnt('logados 7 dias',(a.pessoas==null?'–':a.pessoas)+'')+lnt('IA 7 dias',(i.consultas||0)+' consultas')+lnt('rotinas',(d.rotinas||[]).map(function(r){return r.nome+' '+r.estado}).join(', ')))},
   portal:function(d){var v=d.visitas_24h||{},c=d.cliques_7d||{},h=d.chat_7d||{};return bloco('Portal',lnt('visitas 24 h',(v.visitas==null?'–':v.visitas)+'')+lnt('busca 7 dias',(c.busca||0)+' resultados · '+(c.busca_menu||0)+' no menu')+lnt('chat 7 dias',(h.conversas||0)+' conversas'))},
   pay:function(d){return (d.robos||[]).map(function(r){return bloco(r.nome+' · '+r.onde,lnt('estado',r.estado+(r.motivo?' — '+r.motivo:''))+lnt('último sucesso',quando(r.ultimo_ok))+lnt('PIX 7 dias',(r.pix_7d==null?'–':r.pix_7d)+'')+lnt('token vence',r.token_vence?quando(r.token_vence):'sem prazo'))}).join('')||bloco('Pay e bancos',lnt('robôs','sem leitura'))},
   tendencias:function(d){var a='<a href="'+esc(d.link||'/bombando/')+'" target="_blank" rel="noopener">abrir o painel de tendências</a>';if(!d.videos)return bloco('Tendências de rede',lnt('coleta','sem coleta ainda')+ln('painel',a));return bloco('Tendências de rede',ln('painel',a)+lnt('vídeos',String(d.videos))+lnt('coleta',quando(d.gerado_em))+(d.conclusao?'<p class="sub">'+esc(d.conclusao)+'</p>':''))+bloco('Em alta',(d.assuntos||[]).map(function(t){return lnt(t.termo,n(t.peso,0)+' views/h')}).join(''))+bloco('Mais quente por nicho',(d.quentes||[]).map(function(q){return lnt(q.nicho,q.titulo)}).join(''))},
@@ -423,7 +423,7 @@ $('listaEsp').addEventListener('click',function(ev){var v=ev.target.closest('but
   if(m==='visto')marcas[b.dataset.id]={m:'visto',em:Date.now()};else if(m==='depois')marcas[b.dataset.id]={m:'depois',ate:Date.now()+DEPOIS_H*3600e3};else delete marcas[b.dataset.id];
   salvarMarcas();desenhar()});
 // Botêo "Avisos no PC": pede a permissêo do navegador uma vez. Só funciona em https ou 127.0.0.1 (a 3143 por IP da rede nêo deixa).
-function pintarAvisos(){var b=$('bAvisos');if(!b)return;var ok='Notification'in window&&window.isSecureContext;b.disabled=!ok;b.title=ok?'Aviso do sistema quando uma sessêo perguntar algo, o ARCKHÉccbot pedir OK ou der erro':'Este endereço nêo permite aviso (use 127.0.0.1:3142 ou ccc.ARCKHÉ.pro)';
+function pintarAvisos(){var b=$('bAvisos');if(!b)return;var ok='Notification'in window&&window.isSecureContext;b.disabled=!ok;b.title=ok?'Aviso do sistema quando uma sessêo perguntar algo, o ARCKHÉccbot pedir OK ou der erro':'Este endereço nêo permite aviso (use 127.0.0.1:3142 ou ccc.ARCKHÉ AI)';
   var on=ok&&AV.ligado&&Notification.permission==='granted';b.firstChild.textContent='Avisos: '+(on?'ligados':'desligados');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
 // ---------- fala ----------
 // Voz: prefere mulher em pt-BR (Nei, 10/11: "pode ser uma mulher, q saiba falar português correto e termos em inglês").
@@ -475,7 +475,7 @@ var CMDS={
   espera:function(){var ab=esperando().filter(function(x){return!oculto(x.id)});if(!ab.length)return falar('Nada esperando você. Tudo marcado.','livre');
     falar(plural(ab.length,'coisa esperando','coisas esperando')+' você. '+ab.slice(0,3).map(function(x,i){return(i+1)+': '+x.texto}).join('. ')+'.','esperando você')},
   modo:function(){var ms=['lista','icones','graficos'],m=ms[(ms.indexOf(MODO)+1)%3];trocarModo(m);falar('Visêo: '+{lista:'lista',icones:'ícones',graficos:'gráficos'}[m]+'.','visêo')},
-  avisos:function(){if(!('Notification'in window)||!window.isSecureContext)return falar('Este endereço nêo permite aviso do sistema. Abra pelo 127.0.0.1 ou pelo ccc.ARCKHÉ.pro.','avisos');
+  avisos:function(){if(!('Notification'in window)||!window.isSecureContext)return falar('Este endereço nêo permite aviso do sistema. Abra pelo 127.0.0.1 ou pelo ccc.ARCKHÉ AI.','avisos');
     if(AV.ligado&&Notification.permission==='granted'){AV.ligado=false;LS.set('jarvis.avisos','0');pintarAvisos();return falar('Avisos desligados.','avisos')}
     Notification.requestPermission().then(function(p){AV.ligado=p==='granted';LS.set('jarvis.avisos',AV.ligado?'1':'0');pintarAvisos();falar(AV.ligado?'Avisos ligados. Quando uma sessêo perguntar algo, eu aviso mesmo com a aba escondida.':'O navegador bloqueou os avisos. Libere nas permissões do site.','avisos')})},
   foco:function(){var on=document.body.classList.toggle('foco');$('bFoco').classList.toggle('on',on);$('bFoco').setAttribute('aria-pressed',String(on));falar(on?'Modo foco ligado. Escondi os painéis.':'Modo foco desligado.',on?'modo foco':'')}

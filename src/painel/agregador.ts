@@ -36,7 +36,7 @@ export function montarEsperando(g: GruposColetados, pendencias: { titulo: string
   const out: ItemEsperando[] = [];
   // Pay e bancos (Nei, 14/11): robô de pagamento com problema vai para o topo.
   for (const a of alertasPay(g.pay?.dados)) out.push({ tipo: 'falha', nivel: a.nivel, grupo: 'pay', texto: a.texto });
-  // ARCKHÉ.PRO (Nei, 14/11): rotina do cron que falhou ou vigia de uso parado.
+  // ARCKHÉ AI (Nei, 14/11): rotina do cron que falhou ou vigia de uso parado.
   for (const a of alertasUso(g.ARCKHÉpro?.dados)) out.push({ tipo: 'falha', nivel: a.nivel, grupo: 'ARCKHÉpro', texto: a.texto });
   // Radar de oportunidades (Nei, 13/11): pauta esperando "faz N" no v3, ou erro se nêo rodou.
   if (oport) {
