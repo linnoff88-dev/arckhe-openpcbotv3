@@ -73,7 +73,7 @@ Custo válido de `usage.cost` é preservado sem arredondamento adicional. Se a c
 
 Uma chamada real pelo próprio gateway do bot respondeu `direto` e `nenhuma`, de acordo com o exemplo fictício. Modelo `typesafe/jev-1.13-20260917`, custo US$ 0,000068418, latência 619 ms. Isso valida conectividade e contabilizaçêo, nêo qualidade geral de roteamento.
 
-Referências: [Jev no OpenRouter](https://openrouter.ai/~typesafe/jev-latest/api), [laboratório e dez pacotes](https://github.com/linnoff88-dev/jev/tree/main/pacotes).
+Referências: [Jev no OpenRouter](https://openrouter.ai/~typesafe/jev-latest/api), [laboratório e dez pacotes](https://github.com/linnoff88-dev/arckhe-jev//tree/main/pacotes).
 
 ## Estado operacional verificado
 
