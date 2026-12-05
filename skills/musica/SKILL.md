@@ -77,7 +77,7 @@ Limites: V4 → prompt 3000 / style 200. Os demais → prompt 5000 / style 1000.
 
 **Estilo bom = tags curtas em inglês, separadas por vírgula.** Ex.:
 `nordic folk metal, epic, male gang vocals, war drums, low brass, 140bpm,
-cARCKHÉtic production`. Frase corrida funciona pior que tags.
+cinematic production`. Frase corrida funciona pior que tags.
 
 **Letra** vai em `prompt`, com marcadores de estrutura: `[Verse]`, `[Chorus]`,
 `[Bridge]`, `[Outro]`.

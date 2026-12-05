@@ -10,7 +10,7 @@ vídeo via `agnes-video-v2.0` em modo keyframes.
 
 ```bash
 bash skills/agnes-video/agnes.sh ping
-bash skills/agnes-video/agnes.sh imagem "a red fox in a snowy forest, cARCKHÉtic" [dest.png] [--ref url_ou_png]
+bash skills/agnes-video/agnes.sh imagem "a red fox in a snowy forest, cinematic" [dest.png] [--ref url_ou_png]
 bash skills/agnes-video/agnes.sh clipe <img_a.png> "camera pushes in slowly" [segundos] [--para img_b.png] [--out dest.mp4]
 bash skills/agnes-video/agnes.sh filme <historia>
 bash skills/agnes-video/agnes.sh historias
