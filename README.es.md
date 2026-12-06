@@ -59,7 +59,7 @@ Continuar en Claude consume su suscripción, incluso para recibir el contexto. L
 
 El registro duradero del progreso, el cambio automático controlado y las API como agentes completos forman parte de la adaptación completa, que está pendiente de aprobación. En esta etapa no se habilitó ninguna API nueva.
 
-[Paso a paso en la guía](https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/es/#motores) · [Operación y límites (en portugués)](docs/MOTORES-ASSINATURA.md) · [Plan completo (en portugués)](docs/PLANO-MULTIPROVEDORES.md)
+[Paso a paso en la guía](https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/es/#motores/) · [Operación y límites (en portugués)](docs/MOTORES-ASSINATURA.md) · [Plan completo (en portugués)](docs/PLANO-MULTIPROVEDORES.md)
 
 ## Jev para observar el enrutamiento
 

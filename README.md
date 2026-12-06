@@ -1,4 +1,4 @@
-[![arckhe-openpcbotv3 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-openpcbotv3/)
+[![arckhe-openpcbotv3 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/)
 
 # openpcbot v3
 
@@ -61,7 +61,7 @@ Continuar no Claude consome a assinatura dele, inclusive para receber o contexto
 
 O registro durável de progresso, a troca automática controlada e APIs como agentes completos pertencem à adaptação completa, que aguarda aprovação. Nenhuma API nova foi habilitada nesta etapa.
 
-[Passo a passo no guia](https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/#motores) · [Operação e limites](docs/MOTORES-ASSINATURA.md) · [Plano completo](docs/PLANO-MULTIPROVEDORES.md)
+[Passo a passo no guia](https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/#motores/) · [Operação e limites](docs/MOTORES-ASSINATURA.md) · [Plano completo](docs/PLANO-MULTIPROVEDORES.md)
 
 ## Jev para observar o roteamento
 
@@ -352,13 +352,13 @@ Cards de rotina (3.45.25): **Relatórios da manhã** (chegou hoje ou não, com a
 
 **Painel pela rede local / túnel, com senha (3.13.7)**
 
-A porta **3142 nunca sai do loopback**: ela tem o `POST /mensagem`, que chega a um agente com permissão total. Para a LAN ou para o túnel (ccc.https://linnoff88-dev.github.io/arckhe-openpcbotv3) existe a **porta própria do painel, 3143**, que só serve login, painel e vagas (qualquer outra rota → 404).
+A porta **3142 nunca sai do loopback**: ela tem o `POST /mensagem`, que chega a um agente com permissão total. Para a LAN ou para o túnel (ccc.https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/) existe a **porta própria do painel, 3143**, que só serve login, painel e vagas (qualquer outra rota → 404).
 
 1. 🧠 Definir a senha (uma vez): `npm run painel-senha` (pede duas vezes, sem mostrar) ou `npm run painel-senha -- --gerar` (cria uma forte e a escreve UMA vez em `~/.config/arckhe/painel-senha-inicial.txt`; leia, guarde e apague). Só o hash scrypt fica em `~/.config/arckhe/painel-senha.json` (600). Trocar a senha derruba todas as sessões.
 2. ⚙️ Para a rede local, no `.env` do v3: `PAINEL_BIND=0.0.0.0` (porta `PAINEL_PORT=3143`). Sem senha definida o painel recusa sair do loopback. Depois: `bash scripts/instalar-servico.sh`.
 3. 🧠 Abrir `http://<IP-da-máquina>:3143/` → tela de login. O aparelho fica lembrado por 365 dias, renovados a cada uso; o navegador pode guardar a senha. "Sair deste aparelho" e "Sair de todos" no topo do painel.
 4. 🧠 Com sessão, as vagas mudam pelo detalhe de Vagas (sem token Bearer; CSRF por `X-Painel` + Origin).
-5. ⚙️ Túnel (depois): cloudflared aponta `ccc.https://linnoff88-dev.github.io/arckhe-openpcbotv3` para `http://127.0.0.1:3143`. O cookie ganha `Secure` com `X-Forwarded-Proto: https`; o limite de tentativas usa `CF-Connecting-IP`.
+5. ⚙️ Túnel (depois): cloudflared aponta `ccc.https://linnoff88-dev.github.io/arckhe-openpcbotv3/guia/ para `http://127.0.0.1:3143`. O cookie ganha `Secure` com `X-Forwarded-Proto: https`; o limite de tentativas usa `CF-Connecting-IP`.
 6. 🧠 Google (depois): criar a aplicação no Cloudflare Access e definir `PAINEL_CF_ACCESS_AUD`, `PAINEL_CF_ACCESS_TEAM` e `PAINEL_EMAILS` (lista de e-mails aceitos). Sem essas três, o caminho Google fica desligado.
 
 | variável | padrão | |
